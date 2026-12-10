@@ -1,10 +1,12 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Only the app's four collections, and only for signed-in app users.
+    // Signed-in app users can read, add and update. Nothing can ever be hard-deleted:
+    // the app moves things to Trash instead, and daily backups can't be overwritten away.
     match /{col}/{id} {
-      allow read, write: if request.auth != null
-        && col in ['requests', 'jobs', 'orders', 'meta'];
+      allow read, create, update: if request.auth != null
+        && col in ['requests', 'jobs', 'orders', 'pickups', 'meta', 'backups'];
+      allow delete: if false;
     }
   }
 }
