@@ -892,6 +892,7 @@ function vHome() {
   let html = `<div class="hello">${greet()}, ${esc(u.name.split(' ')[0])}</div><div class="mute small">${new Date().toLocaleDateString([], {weekday: 'long', month: 'long', day: 'numeric'})}</div>`;
   const an = settings().announce;
   if (an && an.text && ls.get('mr-ann-seen', 0) !== an.at) html += `<div class="next" style="margin-top:14px"><div class="row" style="align-items:flex-start"><div class="f1"><div class="t">${ic('msg', 16)} Message from ${esc(an.by || 'the office')}</div><div>${esc(an.text)}</div><div class="tiny mute" style="margin-top:4px">${ago(an.at)}</div></div><button class="iconbtn" data-a="anndismiss" aria-label="Got it">${ic('x', 16)}</button></div></div>`;
+  if (!(u.subs || []).length && !ls.get('mr-push-nag', 0) && store.mode !== 'demo') html += `<div class="next blu" style="margin-top:14px"><div class="row" style="align-items:flex-start"><div class="f1"><div class="t">${ic('bell', 16)} Turn on alerts?</div><div class="small mute">Get a buzz on your lock screen when ${isOffice(u) ? 'a request comes in' : 'your order is approved or sent'}.</div></div><button class="iconbtn" data-a="pushnag" aria-label="Not now">${ic('x', 16)}</button></div><button class="btn navy block" data-a="pushon">${ic('bell', 16)}Turn on alerts</button></div>`;
   const countDue = t && lItems(t).length && (!t.lastCount || Date.now() - t.lastCount > 6 * 864e5);
   const truckCard = t ? `<button class="big-act ${countDue ? 'navy' : 'alt'}" data-a="${countDue ? 'count' : 'loc'}" data-id="${t.id}"><span class="ico">${ic(countDue ? 'check' : 'truck', 24)}</span><span class="f1">${countDue ? (new Date().getDay() === 5 ? 'Friday truck count' : 'Quick truck count') : esc(t.name)}<small>${countDue ? 'About 2 minutes. Numbers are already filled in.' : `${locPct(t)}% stocked${lowCount(t) ? ` · ${lowCount(t)} low` : ''}`}</small></span></button>` : '';
   if (!isOffice(u)) {
@@ -1695,12 +1696,35 @@ function vPick() {
   <div class="submitbar"><button class="btn ${got === n ? 'ok' : 'pri'} block big" data-a="pickdone">${ic('check', 19)}${got === n ? 'All grabbed · check it in' : `Done (${n - got} missing)`}</button></div>`;
 }
 
-/* ================= LOCK SCREEN ALERTS (ntfy, free) ================= */
-function pushTo(members, title, body, tag) {
+/* ================= LOCK SCREEN ALERTS (web push through our Cloudflare worker) ================= */
+const PUSH_URL = 'https://loadout-push.jscarp961.workers.dev', PUSH_KEY = 'loadout-7f3k9q2m';
+const b64ToU8 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0));
+function pushTo(members, title, body, tag, includeSelf) {
   const u = me(), url = location.href.split('?')[0].split('#')[0];
-  members.filter(m => m && m.push && (!u || m.id !== u.id)).forEach(m => {
-    fetch('https://ntfy.sh/', {method: 'POST', body: JSON.stringify({topic: m.push, title, message: body, tags: [tag || 'zap'], click: url, priority: 4})}).catch(() => {});
-  });
+  const targets = members.filter(m => m && (includeSelf || !u || m.id !== u.id));
+  const subs = []; targets.forEach(m => (m.subs || []).forEach(sb => subs.push({m: m.id, sb})));
+  if (subs.length) fetch(PUSH_URL + '/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({key: PUSH_KEY, subs: subs.map(x => x.sb), title, body, url, tag: tag === 'test' ? 'test' : ''})})
+    .then(r => r.json()).then(j => { const dead = new Set(); (j.results || []).forEach((st, i) => { if (st === 404 || st === 410) dead.add(subs[i].sb.endpoint); }); if (dead.size) store.patch('meta', 'settings', {team: settings().team.map(m => m.subs ? {...m, subs: m.subs.filter(x => !dead.has(x.endpoint))} : m)}); }).catch(() => {});
+  targets.filter(m => m.push).forEach(m => fetch('https://ntfy.sh/', {method: 'POST', body: JSON.stringify({topic: m.push, title, message: body, priority: 4})}).catch(() => {}));
+}
+async function enablePush() {
+  const standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return toast(IOS && !standalone ? 'First add LoadOut to your home screen (Share > Add to Home Screen), then open it from there.' : 'This browser can\'t get alerts.');
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') return toast('Alerts are blocked. Turn them on in your phone Settings > Notifications > LoadOut.');
+  try {
+    const reg = await navigator.serviceWorker.register('sw.js'); await navigator.serviceWorker.ready;
+    const info = await fetch(PUSH_URL + '/').then(r => r.json());
+    if (!info.vapid) throw new Error('push server not ready');
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToU8(info.vapid)});
+    const j = sub.toJSON(), mine = {endpoint: j.endpoint, keys: j.keys, at: Date.now(), dev: IOS ? 'iPhone' : /Android/.test(navigator.userAgent) ? 'Android' : 'Computer'};
+    const t = settings().team.map(m => m.id === me().id ? {...m, subs: [...(m.subs || []).filter(x => x.endpoint !== mine.endpoint), mine].slice(-4)} : m);
+    store.patch('meta', 'settings', {team: t});
+    ls.set('mr-push-on', j.endpoint); render();
+    setTimeout(() => pushTo([me()], 'LoadOut alerts are on', 'You will get a buzz here when something needs you.', 'test', true), 1200);
+    toast('Alerts are on for this phone');
+  } catch (e) { console.error(e); toast('Could not turn on alerts yet: ' + (e.message || e)); }
 }
 const runners = () => team().filter(m => m.role === 'shop' || (isOwner(m) && can('send', m)));
 
@@ -1770,8 +1794,8 @@ function vMore() {
   <details class="more"><summary>${ic('bell', 18)}Alerts and home screen</summary><div>
   ${notif === 'granted' ? `<div class="small grn">${ic('check', 14)} Pop-up alerts are on</div>` : notif === 'unsupported' ? `<div class="small mute">Add this app to your home screen first to turn on alerts.</div>` : `<button class="btn sm" data-a="notif">${ic('bell', 16)}Turn on pop-up alerts</button>`}
   ${emailOn() && isOffice(u) ? `<label class="check" style="margin-top:10px"><input type="checkbox" data-f="snotify" ${st.notifyEmailOnNew ? 'checked' : ''}><span>Email the office for every new request</span></label>` : ''}
-  <div class="lbl">Lock screen alerts (free)</div>
-  ${u.push ? `<div class="small grn" style="margin-bottom:6px">${ic('check', 14)} Set up. Your code: <b style="user-select:all">${esc(u.push)}</b></div><div class="grid2"><button class="btn sm" data-a="pushtest">${ic('bell', 15)}Send a test</button><button class="btn sm ghost" data-a="pushoff">Turn off</button></div>` : `<p class="small mute" style="margin-top:0">Get a buzz on your lock screen the second something is sent to you, even when the app is closed.</p><button class="btn sm pri" data-a="pushon">${ic('bell', 15)}Set up lock screen alerts</button>`}
+  <div class="lbl">Lock screen alerts</div>
+  ${(u.subs || []).length ? `<div class="small grn" style="margin-bottom:8px">${ic('check', 14)} On for ${u.subs.length} device${u.subs.length > 1 ? 's' : ''}${ls.get('mr-push-on', '') && u.subs.some(x => x.endpoint === ls.get('mr-push-on', '')) ? ', including this one' : ''}</div><div class="grid2"><button class="btn sm" data-a="pushtest">${ic('bell', 15)}Send a test</button><button class="btn sm" data-a="pushon">This phone too</button></div><button class="btn sm ghost block" style="margin-top:6px" data-a="pushoff">Turn alerts off</button>` : `<p class="small mute" style="margin-top:0">Get a buzz on your lock screen the second something needs you, even when the app is closed.</p><button class="btn pri block" data-a="pushon">${ic('bell', 16)}Turn on alerts</button>`}
   <p class="small mute">Add to home screen: iPhone, open in Safari, tap Share, then Add to Home Screen. Android: tap the ⋮ menu, then Install app.</p></div></details>
   ${isOwner(u) ? `
   <details class="more" id="contacts"><summary>${ic('truck', 18)}Company and supply house</summary><div>
@@ -2027,19 +2051,12 @@ const A = {
   cidel(el) { const ci = [...(settings().customItems || [])]; ci.splice(+el.dataset.i, 1); store.patch('meta', 'settings', {customItems: ci}); render(); },
   ciadd() { const n = $('#ci-n').value.trim(); if (!n) return toast('Type the item name'); store.patch('meta', 'settings', {customItems: [...(settings().customItems || []), {n, u: $('#ci-u').value}]}); toast('Added to the catalog'); render(); },
   range(el) { S.range = +el.dataset.d; render(); },
+  pushnag() { ls.set('mr-push-nag', Date.now()); render(); },
   theme() { ls.set('mr-theme', ls.get('mr-theme', 'light') === 'dark' ? 'light' : 'dark'); render(); },
-  pushon() {
-    const topic = 'loadout-' + Array.from({length: 12}, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.random() * 31 | 0]).join('');
-    const t = settings().team.map(m => m.id === me().id ? {...m, push: topic} : m); store.patch('meta', 'settings', {team: t});
-    showSheet(`<h2 class="disp h2">Lock screen alerts</h2><p class="mute">Takes 1 minute. You only do this once.</p>
-    <div class="panel"><b>1. Get the free ntfy app</b><div class="grid2" style="margin-top:8px"><a class="btn sm" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a><a class="btn sm" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a></div></div>
-    <div class="panel"><b>2. Copy your code</b><div class="row" style="margin-top:8px"><input value="${topic}" readonly style="font-weight:700"><button class="btn sm pri" data-a="copytopic" data-t="${topic}">${ic('copy', 15)}Copy</button></div></div>
-    <div class="panel"><b>3. In ntfy, tap + and paste the code</b><div class="small mute" style="margin-top:4px">Leave the server as ntfy.sh, tap Subscribe, and allow notifications.</div></div>
-    <button class="btn navy block big" style="margin-top:14px" data-a="pushtest">${ic('bell', 18)}Send me a test</button>`, 'push');
-  },
+  pushon() { enablePush(); },
   copytopic(el) { copyText(el.dataset.t).then(() => toast('Code copied')); },
-  pushtest() { const u = me(); fetch('https://ntfy.sh/', {method: 'POST', body: JSON.stringify({topic: u.push, title: 'LoadOut alerts are on', message: 'You will get a buzz here when something needs you.', tags: ['white_check_mark'], priority: 4})}).then(() => toast('Test sent. Check your lock screen.')).catch(() => toast('Could not send. Check your signal.')); },
-  pushoff() { const t = settings().team.map(m => m.id === me().id ? {...m, push: ''} : m); store.patch('meta', 'settings', {team: t}); toast('Lock screen alerts off'); render(); },
+  pushtest() { pushTo([me()], 'Test from LoadOut', 'If you can read this on your lock screen, alerts work.', 'test', true); toast('Test sent. Lock your phone and watch for it.'); },
+  pushoff() { const t = settings().team.map(m => m.id === me().id ? {...m, push: '', subs: []} : m); store.patch('meta', 'settings', {team: t}); ls.del('mr-push-on'); toast('Alerts off'); render(); },
   loc(el) { S.loc = el.dataset.id; S.view = 'stock'; S.countVals = null; closeSheet(); render(); },
   addtruck() {
     showSheet(`<h2 class="disp h2">Add a truck</h2><label class="lbl">Name</label><input id="tk-name" placeholder="e.g. Truck 1 - Mike, or Van">
@@ -2293,6 +2310,7 @@ async function boot() {
     store.on(onData);
     await store.init();
     migrate();
+    try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
     autoBackup();
   } catch (e) {
     console.error(e);
