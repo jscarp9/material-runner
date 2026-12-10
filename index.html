@@ -793,7 +793,7 @@ function showSheet(html, type = 'static', id = null) {
 function closeSheet() { S.sheet = null; $('#sheet').innerHTML = ''; document.body.classList.remove('noscroll'); }
 function refreshSheet(force) {
   const sh = $('#sheet .sheet'); if (!sh || !S.sheet) return;
-  const f = {review: sheetReview, xfer: sheetXfer, leftdec: sheetLeftDec, req: () => sheetReq(S.sheet.id), send: sheetSend, job: () => sheetJob(S.sheet.id), order: () => sheetOrder(S.sheet.id), pick: sheetPick, run: () => sheetRun(S.sheet.id)}[S.sheet.type];
+  const f = {item: sheetItem, review: sheetReview, xfer: sheetXfer, leftdec: sheetLeftDec, req: () => sheetReq(S.sheet.id), send: sheetSend, job: () => sheetJob(S.sheet.id), order: () => sheetOrder(S.sheet.id), pick: sheetPick, run: () => sheetRun(S.sheet.id)}[S.sheet.type];
   if (!f) return;
   const ae = document.activeElement;
   if (!force && ae && sh.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.type !== 'checkbox') return;
@@ -1169,10 +1169,10 @@ function sheetPick() {
   const qs = p.unit === 'ft' ? [25, 50, 100, 250, 500, 1000] : p.unit === 'sticks' ? [1, 5, 10, 20, 50, 100] : [1, 2, 5, 10, 25, 50];
   return `<div class="row"><div class="f1"><div class="small mute">${esc(c.label)}</div><h2 class="disp h2">${esc(it.n)}</h2></div><button class="iconbtn ${fav ? 'on' : ''}" data-a="fav" aria-label="Favorite">${ic('star', 18)}</button><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
   ${it.o.map((o, gi) => `<div class="lbl">${esc(o[0])}</div><div class="chips wrap">${o[1].map(v => `<button class="chip ${p.sel[gi] === v ? 'on' : ''}" data-a="pksel" data-g="${gi}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`).join('')}
-  <div class="lbl">${S.pickTarget ? 'How many when the truck is full?' : 'How many?'}</div>
+  <div class="lbl">${S.pickTarget ? 'Always keep this many' : 'How many?'}</div>
   <div class="row"><div class="step big"><button data-a="pkq" data-d="-1">−</button><input data-f="pkqty" inputmode="decimal" value="${fmtNum(p.qty)}" aria-label="Quantity"><button data-a="pkq" data-d="1">+</button></div><select class="unit" data-f="pkunit" aria-label="Unit">${UNITS.map(u => `<option ${u === p.unit ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
   <div class="chips wrap" style="margin-top:10px">${qs.map(q => `<button class="chip ${+p.qty === q ? 'on' : ''}" data-a="pkset" data-q="${q}">${q}</button>`).join('')}</div>
-  <input data-f="pknote" value="${esc(p.note || '')}" placeholder="Note (brand, color, anything)" style="margin-top:12px">
+  ${S.pickTarget ? `<div class="lbl">Restock when it gets down to</div><div class="row"><div class="step"><button data-a="pkre" data-d="-1">−</button><input data-f="pkre" inputmode="decimal" value="${fmtNum(p.re ?? Math.max(1, Math.floor((+p.qty || 1) / 3)))}"><button data-a="pkre" data-d="1">+</button></div></div>${S.pickTarget !== 'template' ? `<div class="lbl">How many are there right now?</div><div class="row"><div class="step"><button data-a="pknow" data-d="-1">−</button><input data-f="pknow" inputmode="decimal" value="${fmtNum(p.now ?? p.qty)}"><button data-a="pknow" data-d="1">+</button></div></div>` : ''}` : `<input data-f="pknote" value="${esc(p.note || '')}" placeholder="Note (brand, color, anything)" style="margin-top:12px">`}
   <div class="note small" style="margin-top:12px"><span class="mute">Adds:</span> <b>${esc(qtyStr({qty: p.qty, unit: p.unit}, true))} · ${esc(optName(it, p.sel))}</b></div>
   <div class="grid2" style="margin-top:12px">${it.o.length ? `<button class="btn" data-a="pkadd" data-more="1" ${ready ? '' : 'disabled'}>Add + another size</button>` : '<span></span>'}<button class="btn pri" data-a="pkadd" ${ready ? '' : 'disabled'}>${ready ? 'Add to list' : 'Pick ' + esc((it.o.find((o, i) => p.sel[i] == null) || [''])[0]).toLowerCase()}</button></div>`;
 }
@@ -1560,9 +1560,11 @@ function vLoc(L) {
   <div class="lvl"><i class="${pctCls(p)}" style="width:${p}%"></i></div>
   ${open ? `<button class="linkrow" data-a="open" data-id="${open.id}">${ic('redo', 16)} Restock #${esc(open.ref)} · ${open.items.length} item${open.items.length === 1 ? '' : 's'} · ${ST[open.status].l}</button>` : ''}</div>
   ${needCount ? `<button class="big-act navy" data-a="count" data-id="${L.id}"><span class="ico">${ic('check', 24)}</span><span>${new Date().getDay() === 5 ? 'Friday 2 minute count' : 'Time for a quick count'}<small>Numbers are prefilled. Just fix what's off.</small></span></button>` : ''}
-  <div class="grid3" style="margin-top:12px"><button class="btn sm" data-a="count" data-id="${L.id}">${ic('check', 16)}Count</button><button class="btn sm" data-a="xfer" data-from="${L.id}">${ic('truck', 16)}Move</button>${office ? `<button class="btn sm" data-a="stockedit" data-id="${L.id}">${ic('edit', 16)}Edit list</button>` : `<button class="btn sm" data-a="leftnew">${ic('redo', 16)}Leftovers</button>`}</div>
-  <div class="sec">Items <span class="n">${its.length}</span></div>
-  ${its.length ? `<div class="tiny mute" style="margin:-4px 0 8px">Running out of something? Tap <b>Low</b>. It goes on the restock list.</div><div class="panel" style="margin-top:0;padding:0">${its.map(i => { const lv = lvl(i), pc = pctOf(i); return `<div class="sitem"><div class="f1"><div class="row"><b class="f1 ell">${esc(i.name)}</b><span class="cnt ${lv === 'red' ? 'red' : ''}">${fmtNum(i.count)}${+i.full ? ` / ${fmtNum(i.full)}` : ''} <span class="tiny mute">${esc(i.unit)}</span></span></div>${+i.full ? `<div class="lvl"><i class="lv-${lv}" style="width:${Math.max(4, pc)}%"></i></div>` : ''}</div><button class="lowbtn ${i.low ? 'on' : ''}" data-a="low" data-loc="${L.id}" data-k="${i.key}">${i.low ? 'Low ✓' : 'Low'}</button></div>`; }).join('')}</div>` : (L.type === 'shop' && office ? `<div class="allgood"><div class="ok">${ic('hat', 26)}</div><b style="color:var(--text)">Set up the shop stock</b><div class="small" style="margin:4px 0 12px">Add what you keep on the shelves. Set <b>Full</b> and <b>Reorder at</b> and LoadOut will restock it for you, just like a truck.</div><button class="btn pri" data-a="stockedit" data-id="${L.id}">${ic('plus', 16)}Add shop items</button></div>` : `<div class="empty small">${office ? 'No items yet. Tap Edit list, or copy the Standard truck list from All trucks.' : 'Nothing on this list yet.'}</div>`)}
+  <div class="grid2" style="margin-top:12px"><button class="btn" data-a="count" data-id="${L.id}">${ic('check', 18)}Count everything</button><button class="btn" data-a="xfer" data-from="${L.id}">${ic('truck', 18)}Move stuff</button></div>
+  ${office ? `<button class="btn pri block" style="margin-top:8px" data-a="stockadd" data-id="${L.id}">${ic('plus', 18)}Add items to ${L.type === 'shop' ? 'the shop' : 'this truck'}</button>` : ''}
+  ${office && lItems(L).filter(stockSug).length ? `<div class="next blu"><div class="t" style="font-size:14px">${ic('chart', 15)} Smarter numbers are ready</div><div class="small mute">LoadOut watched how fast this ${L.type === 'shop' ? 'shop' : 'truck'} uses things and can set better "always keep" numbers.</div><button class="btn sm navy" data-a="sugall" data-id="${L.id}">Use them</button></div>` : ''}
+  <div class="sec">What's on it <span class="n">${its.length}</span></div>
+  ${its.length ? `<div class="tiny mute" style="margin:-4px 0 8px">Tap any item to change the count. Running out? Tap <b>Low</b> and it goes on the restock list.</div><div class="panel" style="margin-top:0;padding:0">${its.map(i => { const lv = lvl(i), pc = pctOf(i); return `<div class="sitem" data-a="item" data-loc="${L.id}" data-k="${i.key}" style="cursor:pointer"><div class="f1"><div class="row"><b class="f1 ell">${esc(i.name)}</b><span class="cnt ${lv === 'red' ? 'red' : ''}">${fmtNum(i.count)}${+i.full ? ` / ${fmtNum(i.full)}` : ''} <span class="tiny mute">${esc(i.unit)}</span></span></div>${+i.full ? `<div class="lvl"><i class="lv-${lv}" style="width:${Math.max(4, pc)}%"></i></div>` : ''}</div><button class="lowbtn ${i.low ? 'on' : ''}" data-a="low" data-loc="${L.id}" data-k="${i.key}">${i.low ? 'Low ✓' : 'Low'}</button></div>`; }).join('')}</div>` : (L.type === 'shop' && office ? `<div class="allgood"><div class="ok">${ic('hat', 26)}</div><b style="color:var(--text)">Set up the shop stock</b><div class="small" style="margin:4px 0 12px">Add what you keep on the shelves. Set <b>Full</b> and <b>Reorder at</b> and LoadOut will restock it for you, just like a truck.</div><button class="btn pri" data-a="stockedit" data-id="${L.id}">${ic('plus', 16)}Add shop items</button></div>` : `<div class="empty small">${office ? 'No items yet. Tap Edit list, or copy the Standard truck list from All trucks.' : 'Nothing on this list yet.'}</div>`)}
   ${office && L.type === 'truck' ? `<button class="btn sm ghost block" style="margin-top:10px" data-a="truckedit" data-id="${L.id}">${ic('sliders', 15)}Truck name and driver</button>` : ''}`;
 }
 function vCount() {
@@ -1571,8 +1573,8 @@ function vCount() {
   const its = lItems(L).sort((a, b) => a.name.localeCompare(b.name));
   const changed = its.filter(i => +S.countVals[i.key] !== (+i.count || 0)).length;
   return `<div id="editor"><div class="row"><button class="iconbtn" data-a="loc" data-id="${L.id}" aria-label="Back">${ic('back')}</button><h1 class="disp h1 f1">Count ${esc(L.name)}</h1></div>
-  <p class="small mute">These are the numbers LoadOut expects. Only fix what's off, then save.</p>
-  <div class="panel" style="padding:0">${its.map(i => { const diff = +S.countVals[i.key] !== (+i.count || 0); return `<div class="sitem" ${diff ? 'style="background:var(--yd)"' : ''}><div class="f1"><b>${esc(i.name)}</b><div class="tiny mute">expected ${fmtNum(i.count)} ${esc(i.unit)}${+i.full ? ' · full is ' + fmtNum(i.full) : ''}</div></div><div class="step sm"><button data-a="cq" data-k="${i.key}" data-d="-1" aria-label="Less">−</button><input data-f="cnt" data-k="${i.key}" inputmode="decimal" value="${fmtNum(S.countVals[i.key])}" aria-label="Count"><button data-a="cq" data-k="${i.key}" data-d="1" aria-label="More">+</button></div></div>`; }).join('') || '<div class="empty small">No items on this list.</div>'}</div></div>
+  <p class="small mute">Look at each item. If the number is right, leave it. If it's off, fix it with + or −. Then tap Save at the bottom.</p>
+  <div class="panel" style="padding:0">${its.map(i => { const diff = +S.countVals[i.key] !== (+i.count || 0); return `<div class="sitem" ${diff ? 'style="background:var(--yd)"' : ''}><div class="f1"><b>${esc(i.name)}</b><div class="tiny mute">should be ${fmtNum(i.count)} ${esc(i.unit)}</div></div><div class="step sm"><button data-a="cq" data-k="${i.key}" data-d="-1" aria-label="Less">−</button><input data-f="cnt" data-k="${i.key}" inputmode="decimal" value="${fmtNum(S.countVals[i.key])}" aria-label="Count"><button data-a="cq" data-k="${i.key}" data-d="1" aria-label="More">+</button></div></div>`; }).join('') || '<div class="empty small">No items on this list.</div>'}</div></div>
   <div class="submitbar"><button class="btn pri block big" data-a="countsave">${ic('check', 19)}Save count${changed ? ` · ${changed} fixed` : ' · all correct'}</button></div>`;
 }
 function stockSug(it) {
@@ -1586,13 +1588,25 @@ function vStockEdit() {
   const list = isT ? (settings().template || []) : lItems(L).sort((a, b) => a.name.localeCompare(b.name));
   const sugs = isT ? 0 : list.filter(stockSug).length;
   return `<div class="row"><button class="iconbtn" data-a="loc" data-id="${isT ? 'fleet' : id}" aria-label="Back">${ic('back')}</button><h1 class="disp h1 f1">${isT ? 'Standard truck list' : esc(L.name) + ' list'}</h1></div>
-  <p class="small mute">${isT ? 'What every truck should carry. Build it once, copy it to every truck, then tweak each one.' : '<b>Full</b> is how many should be on it. <b>Reorder at</b> is when LoadOut adds it to a restock.'}</p>
+  <p class="small mute">${isT ? 'What every truck should carry. Build it once, then copy it to every truck.' : '<b>Keep</b> is how many should always be there. <b>Restock at</b> is when LoadOut puts it on the restock list.'}</p>
   ${sugs ? `<div class="next blu"><div class="t">${ic('chart', 16)} ${sugs} smarter number${sugs > 1 ? 's' : ''} from real use</div><div class="small mute">Based on how fast this location actually uses each item. Full covers about 2 weeks.</div><button class="btn sm navy" data-a="sugall">Use all suggestions</button></div>` : ''}
   <button class="btn block" style="margin-top:12px" data-a="stockadd">${ic('plus', 16)}Add item from the catalog</button>
   <div class="panel" style="padding:0;margin-top:10px">${list.length ? list.map((it, ix) => { const k = isT ? ix : it.key, s = isT ? null : stockSug(it); return `<div class="sitem" style="display:block"><div class="row"><b class="f1">${esc(it.name)}</b><span class="tiny mute">${esc(it.unit)}</span><button class="iconbtn" style="width:34px;height:34px" data-a="stockrm" data-k="${k}" aria-label="Remove">${ic('trash', 15)}</button></div>
-  <div class="row" style="margin-top:8px"><span class="tiny mute">Full</span><input data-f="sfull" data-k="${k}" inputmode="decimal" value="${fmtNum(it.full)}" style="width:68px;padding:8px"><span class="tiny mute">Reorder at</span><input data-f="sre" data-k="${k}" inputmode="decimal" value="${fmtNum(it.reorder)}" style="width:68px;padding:8px">${!isT ? `<span class="tiny mute">$ each</span><input data-f="sprice" data-k="${k}" inputmode="decimal" value="${it.price ? fmtNum(it.price) : ''}" placeholder="opt." style="width:64px;padding:8px">` : ''}</div>
+  <div class="row" style="margin-top:8px"><span class="tiny mute">Keep</span><input data-f="sfull" data-k="${k}" inputmode="decimal" value="${fmtNum(it.full)}" style="width:68px;padding:8px"><span class="tiny mute">Restock at</span><input data-f="sre" data-k="${k}" inputmode="decimal" value="${fmtNum(it.reorder)}" style="width:68px;padding:8px">${!isT ? `<span class="tiny mute">$ each</span><input data-f="sprice" data-k="${k}" inputmode="decimal" value="${it.price ? fmtNum(it.price) : ''}" placeholder="opt." style="width:64px;padding:8px">` : ''}</div>
   ${s ? `<div class="tiny row" style="margin-top:6px;color:var(--blue)">Uses about ${s.w.toFixed(1)} a week. Try full ${s.f}, reorder at ${s.r}. <button class="btn sm ghost" style="min-height:0;padding:2px 8px" data-a="sugone" data-k="${k}">Use</button></div>` : ''}</div>`; }).join('') : '<div class="empty small">Nothing on the list yet.</div>'}</div>
   ${isT ? `<button class="btn pri block big" style="margin-top:14px" data-a="tplcopy" ${list.length ? '' : 'disabled'}>${ic('copy', 18)}Copy to every truck</button><p class="tiny mute">Adds anything missing and sets Full and Reorder at on every truck. Counts on the trucks are kept.</p>` : ''}`;
+}
+function sheetItem() {
+  const st = S.item, L = D().locations[st.loc], i = L && L.items[st.k]; if (!i) return '<div class="empty">Item not found</div>';
+  const office = isOffice(me()), lv = lvl(i), stepOf = i.unit === 'ft' ? 25 : 1;
+  const big = (field, label, help) => `<div class="lbl">${label}</div>${help ? `<div class="tiny mute" style="margin:-4px 0 6px">${help}</div>` : ''}<div class="row"><div class="step big"><button data-a="iq" data-f2="${field}" data-d="-1" aria-label="Less">−</button><input data-f="iqf" data-f2="${field}" inputmode="decimal" value="${fmtNum(st[field])}" aria-label="${label}"><button data-a="iq" data-f2="${field}" data-d="1" aria-label="More">+</button></div><span class="mute">${esc(i.unit)}</span></div>`;
+  return `<div class="row"><div class="f1"><div class="small mute">${esc(L.name)}</div><h2 class="disp h2">${esc(i.name)}</h2></div><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  ${+i.full ? `<div class="lvl" style="height:10px;margin-top:12px"><i class="lv-${lv}" style="width:${Math.max(4, pctOf(i))}%"></i></div><div class="tiny mute" style="margin-top:4px">${lv === 'red' ? 'Low, on the restock list' : lv === 'yellow' ? 'Getting used' : 'Stocked'}</div>` : ''}
+  ${big('count', 'How many are there right now?', 'Use + and − then tap Save.')}
+  <button class="toggle ${st.low ? 'on' : ''}" data-a="itemlow"><span class="sw"></span><div><b>Running low</b><div class="small mute">Puts it on the restock list right away</div></div></button>
+  ${office ? `${big('full', 'Always keep this many', 'LoadOut restocks back up to this number.')}${big('reorder', 'Restock when it gets down to', 'When the count hits this, it goes on the restock list.')}` : ''}
+  <button class="btn pri block big" style="margin-top:18px" data-a="itemsave">${ic('check', 19)}Save</button>
+  ${office ? `<button class="btn danger block" style="margin-top:8px" data-a="itemrm">${ic('trash', 16)}Take it off this list</button>` : ''}`;
 }
 function sheetXfer() {
   const x = S.xfer, from = D().locations[x.from], all = locs();
@@ -1974,7 +1988,7 @@ const A = {
   addmode(el) { S.add = el.dataset.v; render(); },
   cat(el) { S.cat = el.dataset.i === 'fav' || el.dataset.i === 'top' ? el.dataset.i : +el.dataset.i; const a = $('#catarea'); if (a) a.innerHTML = catalogArea(); },
   pick(el) {
-    if (S.view !== 'stockedit') S.pickTarget = null;
+    if (!S.sheet || S.sheet.type !== 'catalog') S.pickTarget = null;
     const ci = +el.dataset.ci, ii = +el.dataset.ii, it = CAT_ALL()[ci].items[ii];
     S.pick = {ci, ii, sel: it.o.map(o => o[2] != null ? o[1][o[2]] : (o[1].length === 1 ? o[1][0] : null)), qty: it.u === 'ft' ? 100 : 1, unit: it.u || 'ea', note: ''};
     showSheet(sheetPick(), 'pick');
@@ -1986,7 +2000,7 @@ const A = {
     const p = S.pick, it = CAT_ALL()[p.ci].items[p.ii];
     if (!it.o.every((o, i) => p.sel[i] != null)) return;
     const name = optName(it, p.sel), q = +p.qty || 1;
-    if (S.pickTarget) { addStockItem(S.pickTarget, name, p.unit, q); toast(`Added ${name} (full ${fmtNum(q)})`); if (el.dataset.more) { p.sel[0] = null; refreshSheet(true); } else { closeSheet(); render(); } return; }
+    if (S.pickTarget) { addStockItem(S.pickTarget, name, p.unit, q, p.re ?? Math.max(1, Math.floor(q / 3)), p.now ?? q); toast(`Added ${name}`); p.re = null; p.now = null; if (el.dataset.more) { p.sel[0] = null; refreshSheet(true); } else { closeSheet(); render(); } return; }
     addItem({qty: q, unit: p.unit, name, note: p.note || ''}); saveDraft();
     toast(`Added ${qtyStr({qty: q, unit: p.unit}, true)} ${name}`);
     if (el.dataset.more) { p.sel[0] = null; p.note = ''; refreshSheet(true); } else { closeSheet(); render(); }
@@ -2060,6 +2074,20 @@ const A = {
   ciadd() { const n = $('#ci-n').value.trim(); if (!n) return toast('Type the item name'); store.patch('meta', 'settings', {customItems: [...(settings().customItems || []), {n, u: $('#ci-u').value}]}); toast('Added to the catalog'); render(); },
   range(el) { S.range = +el.dataset.d; render(); },
   pushnag() { ls.set('mr-push-nag', Date.now()); render(); },
+  item(el, e) { if (e && e.target.closest('.lowbtn')) return; const L = D().locations[el.dataset.loc], i = L.items[el.dataset.k]; S.item = {loc: L.id, k: i.key, count: +i.count || 0, full: +i.full || 0, reorder: +i.reorder || 0, low: !!i.low}; showSheet(sheetItem(), 'item'); },
+  iq(el) { const f = el.dataset.f2, i = D().locations[S.item.loc].items[S.item.k], st = i.unit === 'ft' ? (f === 'count' ? 10 : 25) : 1; S.item[f] = Math.max(0, (+S.item[f] || 0) + st * +el.dataset.d); refreshSheet(true); },
+  itemlow() { S.item.low = !S.item.low; refreshSheet(true); },
+  itemsave() {
+    const st = S.item, L = D().locations[st.loc], i = L.items[st.k], f = {}, old = +i.count || 0, mk = mkey();
+    if (st.count !== old) { f.count = st.count; if (st.count < old) { f.used = (+i.used || 0) + (old - st.count); f.usedM = {...(i.usedM || {}), [mk]: ((i.usedM || {})[mk] || 0) + (old - st.count)}; } }
+    f.low = !!st.low;
+    if (isOffice(me())) { f.full = st.full; f.reorder = st.reorder; }
+    locSet(L.id, i.key, f, `${i.name}: ${st.count !== old ? `count ${fmtNum(old)} → ${fmtNum(st.count)}` : 'updated'}`);
+    checkRestock(L.id); closeSheet(); render(); toast('Saved');
+  },
+  itemrm() { const st = S.item, i = D().locations[st.loc].items[st.k]; askConfirm(`Take ${i.name} off?`, 'It will not be counted or restocked anymore. You can add it back anytime.', 'Take it off', () => { locSet(st.loc, st.k, {removed: true}, `Removed ${i.name}`); render(); }); },
+  pkre(el) { const p = S.pick; p.re = Math.max(0, (+(p.re ?? Math.floor((+p.qty || 1) / 3)) || 0) + +el.dataset.d * (p.unit === 'ft' ? 25 : 1)); refreshSheet(true); },
+  pknow(el) { const p = S.pick; p.now = Math.max(0, (+(p.now ?? p.qty) || 0) + +el.dataset.d * (p.unit === 'ft' ? 25 : 1)); refreshSheet(true); },
   theme() { ls.set('mr-theme', ls.get('mr-theme', 'light') === 'dark' ? 'light' : 'dark'); render(); },
   pushon() { enablePush(); },
   copytopic(el) { copyText(el.dataset.t).then(() => toast('Code copied')); },
@@ -2097,10 +2125,10 @@ const A = {
   },
   low(el) { const L = D().locations[el.dataset.loc], i = L.items[el.dataset.k], v = !i.low; locSet(L.id, i.key, {low: v}, v ? `Flagged ${i.name} low` : `Unflagged ${i.name}`); if (v) { checkRestock(L.id); toast('Got it. Added to the restock list.'); } render(); },
   stockedit(el) { S.editLoc = el.dataset.id; S.view = 'stockedit'; scrollTopMain(); render(); },
-  stockadd() { S.pickTarget = S.editLoc; S.cat = 0; showSheet(`<div class="row"><h2 class="disp h2 f1">Add from the catalog</h2><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div><div class="search" style="margin-top:12px">${ic('search', 18)}<input data-f="cq" value="${esc(S.cq)}" placeholder="Search the catalog" type="search" autocomplete="off"></div><div id="catarea">${catalogArea()}</div>`, 'catalog'); },
+  stockadd(el) { if (el && el.dataset.id) S.editLoc = el.dataset.id; S.pickTarget = S.editLoc; S.cat = 0; showSheet(`<div class="row"><h2 class="disp h2 f1">Add from the catalog</h2><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div><div class="search" style="margin-top:12px">${ic('search', 18)}<input data-f="cq" value="${esc(S.cq)}" placeholder="Search the catalog" type="search" autocomplete="off"></div><div id="catarea">${catalogArea()}</div>`, 'catalog'); },
   stockrm(el) { const k = el.dataset.k; if (S.editLoc === 'template') { const t = [...(settings().template || [])]; t.splice(+k, 1); store.patch('meta', 'settings', {template: t}); } else locSet(S.editLoc, k, {removed: true}); render(); },
   sugone(el) { const L = D().locations[S.editLoc], it = L.items[el.dataset.k], sg = stockSug(it); if (sg) locSet(L.id, it.key, {full: sg.f, reorder: sg.r}, `Updated ${it.name} to suggested numbers`); render(); },
-  sugall() { const L = D().locations[S.editLoc], f = {}; let n = 0; lItems(L).forEach(it => { const sg = stockSug(it); if (sg) { f[`items.${it.key}.full`] = sg.f; f[`items.${it.key}.reorder`] = sg.r; n++; } }); store.patch('locations', L.id, f, logE(`Applied ${n} suggested numbers`)); toast(`Updated ${n} items`); render(); },
+  sugall(el) { if (el && el.dataset.id) S.editLoc = el.dataset.id; const L = D().locations[S.editLoc], f = {}; let n = 0; lItems(L).forEach(it => { const sg = stockSug(it); if (sg) { f[`items.${it.key}.full`] = sg.f; f[`items.${it.key}.reorder`] = sg.r; n++; } }); store.patch('locations', L.id, f, logE(`Applied ${n} suggested numbers`)); toast(`Updated ${n} items`); render(); },
   tplcopy() {
     const tpl = settings().template || [];
     askConfirm('Copy to every truck?', `Adds the ${tpl.length} standard items to all ${trucks().length} trucks and sets Full and Reorder at. Counts already on trucks stay the same.`, 'Copy', () => {
@@ -2213,11 +2241,11 @@ const A = {
   resetdemo() { askConfirm('Reset the demo?', 'Demo data on this device goes back to the samples.', 'Reset', () => { store.reset(); ls.del('mr-draft'); S.draft = null; S.seen = null; toast('Demo reset'); }); }
 };
 function canPin(m, u = me()) { return isAdmin(u) || (isOwner(u) && (m.id === u.id || !isOwner(m))); }
-function addStockItem(target, name, unit, full) {
-  const reorder = Math.max(1, Math.floor(full / 3));
+function addStockItem(target, name, unit, full, reorder, now) {
+  reorder = reorder ?? Math.max(1, Math.floor(full / 3)); now = now ?? full;
   if (target === 'template') { const t = [...(settings().template || [])]; const ex = t.find(x => norm(x.name) === norm(name) && x.unit === unit); if (ex) { ex.full = full; ex.reorder = reorder; } else t.push({name, unit, full, reorder}); store.patch('meta', 'settings', {template: t}); return; }
   const k = keyOf(name, unit), L = D().locations[target], ex = L.items && L.items[k];
-  if (ex && !ex.removed) locSet(target, k, {full, reorder}); else store.patch('locations', target, {[`items.${k}`]: {key: k, name, unit, full, reorder, count: 0, low: false, since: Date.now()}, updatedAt: Date.now()});
+  if (ex && !ex.removed) locSet(target, k, {full, reorder, count: now, removed: false}); else store.patch('locations', target, {[`items.${k}`]: {key: k, name, unit, full, reorder, count: now, low: false, since: Date.now()}, updatedAt: Date.now()}, logE(`Added ${name}`));
 }
 function stockField(k, field, v) {
   const id = S.editLoc;
@@ -2237,6 +2265,9 @@ document.addEventListener('input', e => {
   const t = e.target, f = t.dataset && t.dataset.f; if (!f) return;
   const d = S.draft, v = t.value, item = () => d && d.items.find(i => i.id === t.dataset.id);
   if (f === 'cnt') { S.countVals[t.dataset.k] = parseFloat(v) || 0; return; }
+  if (f === 'iqf') { S.item[t.dataset.f2] = parseFloat(v) || 0; return; }
+  if (f === 'pkre') { S.pick.re = parseFloat(v) || 0; return; }
+  if (f === 'pknow') { S.pick.now = parseFloat(v) || 0; return; }
   if (f === 'xqty') { S.xfer.q[t.dataset.k] = parseFloat(v) || 0; return; }
   if (f === 'lqty') { const i = S.left.items.find(x => x.id === t.dataset.id); if (i) i.qty = parseFloat(v) || 0; return; }
   if (f === 'q') { S.q = v; const b = $('#boardlist'); if (b) b.innerHTML = boardList(); return; }
