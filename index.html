@@ -947,6 +947,8 @@ function vHome() {
   if (short.length) html += `<div class="sec">Came up short this week <span class="n">${short.length}</span></div>` + short.slice(0, 3).map(r => miniCard(r)).join('');
   if (!todo) html += `<div class="allgood"><div class="ok">${ic('check', 28)}</div><b style="color:var(--text);font-size:17px">All caught up</b><div class="small">Nothing to approve or send right now.</div></div>`;
   html += truckCard;
+  const sh = shopLoc();
+  if (sh && isOffice(u)) { const lc = lowCount(sh), n = lItems(sh).length; html += `<button class="big-act ${u.role === 'shop' && lc ? 'navy' : 'alt'}" data-a="loc" data-id="${sh.id}"><span class="ico">${ic('hat', 22)}</span><span class="f1">Shop stock<small>${n ? `${n} items · ${locPct(sh)}% stocked${lc ? ` · <b>${lc} low</b>` : ''}` : 'Set up what you keep on the shelves'}</small></span><span class="mute">›</span></button>`; }
   html += `<div class="grid2" style="margin-top:14px"><button class="btn" data-a="newrun">${ic('cam', 18)}I bought material</button><button class="btn" data-a="leftnew">${ic('redo', 18)}Leftovers</button></div>`;
   if (isOwner(u)) html += `<button class="big-act alt" data-a="go" data-v="owner" style="margin-top:10px"><span class="ico">${ic('chart', 22)}</span><span class="f1">Owner dashboard<small>Spending, top material, trucks, returns, history</small></span><span class="mute">›</span></button>`;
   return html;
@@ -1485,7 +1487,7 @@ function jobReport(id) {
 /* ================= TRUCK STOCK ================= */
 function hashStr(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
 const keyOf = (name, unit) => 'k' + hashStr(norm(name) + '|' + (unit || 'ea'));
-const locs = () => Object.values(D().locations || {}).filter(l => !l.deleted).sort((a, b) => (a.type === 'shop') - (b.type === 'shop') || a.name.localeCompare(b.name));
+const locs = () => Object.values(D().locations || {}).filter(l => !l.deleted).sort((a, b) => (b.type === 'shop') - (a.type === 'shop') || a.name.localeCompare(b.name));
 const trucks = () => locs().filter(l => l.type === 'truck');
 const shopLoc = () => locs().find(l => l.type === 'shop');
 const myTruck = (u = me()) => u && trucks().find(l => l.driverId === u.id);
@@ -1532,7 +1534,7 @@ const availTag = (name, unit, excl) => { const a = availOf(name, unit, excl); re
 
 function vStock() {
   const u = me(), office = isOffice(u), all = locs();
-  if (!S.loc || (S.loc !== 'fleet' && !D().locations[S.loc])) S.loc = (myTruck() && myTruck().id) || (office ? 'fleet' : (shopLoc() || {}).id) || 'fleet';
+  if (!S.loc || (S.loc !== 'fleet' && !D().locations[S.loc])) S.loc = (myTruck() && myTruck().id) || (u.role === 'shop' && shopLoc() ? shopLoc().id : office ? 'fleet' : (shopLoc() || {}).id) || 'fleet';
   let html = `<div class="row"><h1 class="disp h1 f1">Stock</h1>${office ? `<button class="btn sm" data-a="go" data-v="returns">${ic('redo', 16)}Returns</button>` : ''}</div>
   <div class="chips" style="margin:8px -16px 4px">${office ? `<button class="chip ${S.loc === 'fleet' ? 'on' : ''}" data-a="loc" data-id="fleet">${ic('board', 14)}All trucks</button>` : ''}${all.map(l => `<button class="chip ${S.loc === l.id ? 'on' : ''}" data-a="loc" data-id="${l.id}">${esc(l.name)}${lowCount(l) ? `<span class="n" style="background:var(--redb);color:var(--red)">${lowCount(l)}</span>` : ''}</button>`).join('')}${office ? `<button class="chip" data-a="addtruck">${ic('plus', 14)}Add truck</button>` : ''}</div>`;
   if (S.loc === 'fleet') return html + vFleet();
@@ -1560,7 +1562,7 @@ function vLoc(L) {
   ${needCount ? `<button class="big-act navy" data-a="count" data-id="${L.id}"><span class="ico">${ic('check', 24)}</span><span>${new Date().getDay() === 5 ? 'Friday 2 minute count' : 'Time for a quick count'}<small>Numbers are prefilled. Just fix what's off.</small></span></button>` : ''}
   <div class="grid3" style="margin-top:12px"><button class="btn sm" data-a="count" data-id="${L.id}">${ic('check', 16)}Count</button><button class="btn sm" data-a="xfer" data-from="${L.id}">${ic('truck', 16)}Move</button>${office ? `<button class="btn sm" data-a="stockedit" data-id="${L.id}">${ic('edit', 16)}Edit list</button>` : `<button class="btn sm" data-a="leftnew">${ic('redo', 16)}Leftovers</button>`}</div>
   <div class="sec">Items <span class="n">${its.length}</span></div>
-  ${its.length ? `<div class="tiny mute" style="margin:-4px 0 8px">Running out of something? Tap <b>Low</b>. It goes on the restock list.</div><div class="panel" style="margin-top:0;padding:0">${its.map(i => { const lv = lvl(i), pc = pctOf(i); return `<div class="sitem"><div class="f1"><div class="row"><b class="f1 ell">${esc(i.name)}</b><span class="cnt ${lv === 'red' ? 'red' : ''}">${fmtNum(i.count)}${+i.full ? ` / ${fmtNum(i.full)}` : ''} <span class="tiny mute">${esc(i.unit)}</span></span></div>${+i.full ? `<div class="lvl"><i class="lv-${lv}" style="width:${Math.max(4, pc)}%"></i></div>` : ''}</div><button class="lowbtn ${i.low ? 'on' : ''}" data-a="low" data-loc="${L.id}" data-k="${i.key}">${i.low ? 'Low ✓' : 'Low'}</button></div>`; }).join('')}</div>` : `<div class="empty small">${office ? 'No items yet. Tap Edit list, or copy the Standard truck list from All trucks.' : 'Nothing on this list yet.'}</div>`}
+  ${its.length ? `<div class="tiny mute" style="margin:-4px 0 8px">Running out of something? Tap <b>Low</b>. It goes on the restock list.</div><div class="panel" style="margin-top:0;padding:0">${its.map(i => { const lv = lvl(i), pc = pctOf(i); return `<div class="sitem"><div class="f1"><div class="row"><b class="f1 ell">${esc(i.name)}</b><span class="cnt ${lv === 'red' ? 'red' : ''}">${fmtNum(i.count)}${+i.full ? ` / ${fmtNum(i.full)}` : ''} <span class="tiny mute">${esc(i.unit)}</span></span></div>${+i.full ? `<div class="lvl"><i class="lv-${lv}" style="width:${Math.max(4, pc)}%"></i></div>` : ''}</div><button class="lowbtn ${i.low ? 'on' : ''}" data-a="low" data-loc="${L.id}" data-k="${i.key}">${i.low ? 'Low ✓' : 'Low'}</button></div>`; }).join('')}</div>` : (L.type === 'shop' && office ? `<div class="allgood"><div class="ok">${ic('hat', 26)}</div><b style="color:var(--text)">Set up the shop stock</b><div class="small" style="margin:4px 0 12px">Add what you keep on the shelves. Set <b>Full</b> and <b>Reorder at</b> and LoadOut will restock it for you, just like a truck.</div><button class="btn pri" data-a="stockedit" data-id="${L.id}">${ic('plus', 16)}Add shop items</button></div>` : `<div class="empty small">${office ? 'No items yet. Tap Edit list, or copy the Standard truck list from All trucks.' : 'Nothing on this list yet.'}</div>`)}
   ${office && L.type === 'truck' ? `<button class="btn sm ghost block" style="margin-top:10px" data-a="truckedit" data-id="${L.id}">${ic('sliders', 15)}Truck name and driver</button>` : ''}`;
 }
 function vCount() {
