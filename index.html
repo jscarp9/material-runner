@@ -20,8 +20,9 @@
 :root{--bg:#F3F5F9;--p1:#FFFFFF;--p2:#F7F9FC;--p3:#E9EEF5;--line:#E4E9F0;--line2:#D4DBE5;--text:#0E1A2B;--mute:#637085;--y:#FFC41F;--yd:#FFF6D9;--yb:#F6D77A;--ink:#0B1F3A;--ink2:#17396A;--qty:#0B1F3A;--blue:#2563EB;--green:#15803D;--greenb:#DCFCE7;--red:#DC2626;--redb:#FEE2E2;--orange:#C2410C;--orangeb:#FFEDD5;--purple:#6D28D9;--purpleb:#EDE9FE;--blueb:#DBEAFE;--in:#FFFFFF;--shadow:0 1px 2px rgba(14,26,43,.05),0 4px 14px rgba(14,26,43,.05);--chipOn:#0B1F3A;--chipOnT:#FFFFFF;--sb:env(safe-area-inset-bottom)}
 body.dark{--bg:#0B0E13;--p1:#141821;--p2:#1A1F2A;--p3:#232938;--line:#232937;--line2:#2F3646;--text:#EEF2F7;--mute:#8C96A9;--yd:rgba(255,196,31,.12);--yb:rgba(255,196,31,.35);--qty:#FFC41F;--blue:#60A5FA;--green:#34D399;--greenb:rgba(52,211,153,.12);--red:#F87171;--redb:rgba(248,113,113,.12);--orange:#FB923C;--orangeb:rgba(251,146,60,.12);--purple:#A78BFA;--purpleb:rgba(167,139,250,.12);--blueb:rgba(96,165,250,.12);--in:#0F131A;--shadow:none;--chipOn:#FFC41F;--chipOnT:#111}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-text-size-adjust:100%}
-body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+html{background:#0B1F3A}
+html,body{margin:0;height:100%;color:var(--text);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
 #app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
 #app>main,#app>.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -115,6 +116,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .chip .n{font-size:11px;background:var(--p3);padding:1px 6px;border-radius:9px}.chip.on .n{background:rgba(255,255,255,.18)}
 .seg3{display:flex;background:var(--p3);border-radius:13px;padding:4px;gap:4px}
 .seg3 button{flex:1;border:0;background:none;padding:10px 6px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px}
+.segtabs{margin-top:2px}.segtabs button{padding:9px 2px;font-size:13px;gap:3px;white-space:nowrap}.segtabs .n{font-size:10.5px;background:var(--redb);color:var(--red);border-radius:8px;padding:0 5px}
 .seg3 button.on{background:var(--p1);color:var(--text);box-shadow:0 1px 3px rgba(14,26,43,.12)}
 .search{position:relative}.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute)}.search input{padding-left:40px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
@@ -955,11 +957,13 @@ function vBoard() {
   const u = me(), all = reqs();
   if (!S.tab) S.tab = 'all';
   const cnt = k => k === 'all' ? all.filter(r => r.status !== 'received').length : k === 'mine' ? all.filter(r => r.byId === u.id && r.status !== 'received').length : k === 'due' ? all.filter(isDue).length : all.filter(r => r.status === k).length;
-  const tabs = [['all', 'Open'], ['new', 'Approval'], ['approved', 'Approved'], ['ordered', 'Ordered'], ['mine', 'Mine'], ['due', 'Due today'], ['hold', 'On hold'], ['received', 'Picked up'], ['orders', 'Sent orders'], ['runs', 'Supply runs']];
-  if (can('trash')) tabs.push(['trash', 'Trash']);
+  const main = [['all', 'Open'], ['new', 'To approve'], ['ordered', 'Ordered'], ['received', 'Done']];
+  const extra = {hold: 'On hold', due: 'Due today', mine: 'Mine', orders: 'Sent orders', runs: 'Supply runs', trash: 'Trash'};
+  if (!S.tab || (!main.some(m => m[0] === S.tab) && !extra[S.tab])) S.tab = 'all';
+  const n = k => '';
   let html = `<h1 class="disp h1">Requests</h1>
   <div class="search" style="margin:10px 0">${ic('search', 18)}<input data-f="q" value="${esc(S.q)}" placeholder="Search job, person, item or #ref" type="search"></div>
-  <div class="chips">${tabs.map(([k, l]) => `<button class="chip ${S.tab === k ? 'on' : ''}" data-a="tab" data-t="${k}">${l}${!['received', 'orders', 'trash', 'runs'].includes(k) ? `<span class="n">${cnt(k)}</span>` : ''}</button>`).join('')}</div><div id="boardlist">${boardList()}</div>`;
+  <div class="seg3 segtabs">${main.map(([k, l]) => `<button class="${S.tab === k ? 'on' : ''}" data-a="tab" data-t="${k}">${l}${n(k)}</button>`).join('')}<button class="${extra[S.tab] ? 'on' : ''}" data-a="tabmore">${extra[S.tab] ? esc(extra[S.tab]) : 'More'} ▾</button></div><div class="small mute" style="margin:10px 2px 0">${{all: 'Everything still in progress, from just asked for to waiting at the counter.', new: 'Requests from the crew waiting for the office to OK them before they get ordered.', ordered: 'Sent to the supply house. Waiting to be picked up and checked in.', received: 'Picked up and checked in. Anything missing was re-ordered automatically.', hold: 'Paused by the office. Open one to see why.', due: 'Needed today or overdue and not picked up yet.', mine: 'Requests you sent.', orders: 'Every order that went to the supply house.', runs: 'Material the crew bought themselves, with receipts.', trash: 'Deleted requests. Restore anything deleted by mistake.'}[S.tab]}</div><div id="boardlist">${boardList()}</div>`;
   return html;
 }
 function matchQ(r, q) { if (!q) return true; const s = (r.ref + ' ' + r.jobName + ' ' + r.by + ' ' + r.items.map(i => i.name).join(' ') + ' ' + (r.notes || '')).toLowerCase(); return q.toLowerCase().split(/\s+/).every(w => s.includes(w.replace(/^#/, ''))); }
@@ -1911,7 +1915,9 @@ function loginAs(id) { ls.set('mr-me', id); S.loc = null; S.draft = null; S.tab 
 const A = {
   go(el) { S.keepScroll = false; S.view = el.dataset.v; if (S.view !== 'more') { S.teamDraft = null; S.openTeam = false; } if (S.view === 'new' && !S.draft) S.draft = ls.get('mr-draft', null) || newDraft(); scrollTopMain(); render(); },
   board(el) { S.view = 'board'; S.tab = el.dataset.t; closeSheet(); scrollTopMain(); render(); },
-  tab(el) { S.tab = el.dataset.t; render(); },
+  tab(el) { S.tab = el.dataset.t; closeSheet(); render(); },
+  tabmore() { const all = reqs(), u = me(); const items = [['due', 'Due today', all.filter(isDue).length], ['hold', 'On hold', all.filter(r => r.status === 'hold').length], ['mine', 'My requests', all.filter(r => r.byId === u.id && r.status !== 'received').length], ['orders', 'Sent orders', 0], ['runs', 'Supply runs', 0]]; if (can('trash')) items.push(['trash', 'Trash', 0]);
+    showSheet(`<h2 class="disp h2">Show me</h2><div style="margin-top:12px">${items.map(([k, l, c]) => `<button class="linkrow" data-a="tab" data-t="${k}"><span class="f1">${l}</span>${c ? `<span class="pill st-new">${c}</span>` : ''}<span class="mute">›</span></button>`).join('')}</div>`, 'tabmore'); },
   open(el) { openReq(el.dataset.id); },
   close() { closeSheet(); if (S.view === 'new') render(); },
   closelater() { setTimeout(closeSheet, 300); },
