@@ -5,7 +5,7 @@ service cloud.firestore {
     // the app moves things to Trash instead, and daily backups can't be overwritten away.
     match /{col}/{id} {
       allow read, create, update: if request.auth != null
-        && col in ['requests', 'jobs', 'orders', 'pickups', 'meta', 'backups'];
+        && col in ['requests', 'jobs', 'orders', 'pickups', 'locations', 'leftovers', 'returns', 'meta', 'backups'];
       allow delete: if false;
     }
   }

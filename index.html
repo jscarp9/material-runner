@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#0b0d11">
+<meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,206 +16,234 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0d11;--p1:#13161c;--p2:#1a1e26;--p3:#222733;--line:#232833;--line2:#2e3441;--text:#f1f3f7;--mute:#8a93a6;--y:#ffc41f;--yd:rgba(255,196,31,.12);--blue:#5aa9ff;--green:#34d399;--red:#ff5c5c;--orange:#ff9f43;--purple:#a78bfa;--sb:env(safe-area-inset-bottom)}
+/* LoadOut design: bright, professional. Light by default, dark optional. */
+:root{--bg:#F3F5F9;--p1:#FFFFFF;--p2:#F7F9FC;--p3:#E9EEF5;--line:#E4E9F0;--line2:#D4DBE5;--text:#0E1A2B;--mute:#637085;--y:#FFC41F;--yd:#FFF6D9;--yb:#F6D77A;--ink:#0B1F3A;--ink2:#17396A;--qty:#0B1F3A;--blue:#2563EB;--green:#15803D;--greenb:#DCFCE7;--red:#DC2626;--redb:#FEE2E2;--orange:#C2410C;--orangeb:#FFEDD5;--purple:#6D28D9;--purpleb:#EDE9FE;--blueb:#DBEAFE;--in:#FFFFFF;--shadow:0 1px 2px rgba(14,26,43,.05),0 4px 14px rgba(14,26,43,.05);--chipOn:#0B1F3A;--chipOnT:#FFFFFF;--sb:env(safe-area-inset-bottom)}
+body.dark{--bg:#0B0E13;--p1:#141821;--p2:#1A1F2A;--p3:#232938;--line:#232937;--line2:#2F3646;--text:#EEF2F7;--mute:#8C96A9;--yd:rgba(255,196,31,.12);--yb:rgba(255,196,31,.35);--qty:#FFC41F;--blue:#60A5FA;--green:#34D399;--greenb:rgba(52,211,153,.12);--red:#F87171;--redb:rgba(248,113,113,.12);--orange:#FB923C;--orangeb:rgba(251,146,60,.12);--purple:#A78BFA;--purpleb:rgba(167,139,250,.12);--blueb:rgba(96,165,250,.12);--in:#0F131A;--shadow:none;--chipOn:#FFC41F;--chipOnT:#111}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
-html,body{margin:0;touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;background:var(--bg);color:var(--text);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-body.noscroll{overflow:hidden}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none}
+#app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+#app>main,#app>.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-body.big #app{zoom:1.16}
-body.big .chip,body.big .btn{font-weight:800}
 a{color:inherit}
-.disp{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em;text-transform:uppercase;font-weight:800}
-.h1{font-size:30px;margin:2px 0 4px;line-height:1.02}
-.h2{font-size:22px;margin:0;line-height:1.08}
-.sec{font-size:13px;font-weight:700;color:var(--mute);margin:26px 0 10px;display:flex;align-items:center;gap:8px}
-.sec .n{background:var(--p3);color:var(--text);border-radius:8px;padding:1px 7px;font-size:12px}
+body.big main,body.big header.top,body.big nav.bot{zoom:1.15}
+.disp{font-family:Inter,-apple-system,sans-serif;letter-spacing:-.025em;font-weight:800}
+.h1{font-size:27px;margin:2px 0 4px;line-height:1.1}
+.h2{font-size:20px;margin:0;line-height:1.15}
+.sec{font-size:13px;font-weight:700;color:var(--mute);margin:24px 0 10px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em}
+.sec .n{background:var(--p3);color:var(--text);border-radius:8px;padding:1px 7px;font-size:12px;letter-spacing:0}
 .mute{color:var(--mute)}.small{font-size:13px}.tiny{font-size:12px}.red{color:var(--red)!important}.warn{color:var(--orange)}.grn{color:var(--green)}
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;align-items:center;gap:8px}.wrap{flex-wrap:wrap}.f1{flex:1}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:rgba(11,13,17,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.logo{width:34px;height:34px;flex:none;border-radius:10px;background:var(--y);color:#111;display:grid;place-items:center}
-.logo.big{width:68px;height:68px;border-radius:20px;margin:0 auto;box-shadow:0 12px 34px rgba(255,196,31,.28)}
-.brand{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;letter-spacing:.04em;line-height:1}.brand i{font-style:normal;color:var(--y)}
-.co{font-weight:800;font-size:15.5px;line-height:1.1}
-.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute);padding:5px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
-.sync i{width:7px;height:7px;border-radius:50%;background:var(--green)}
-.sync.saving i{background:var(--y);animation:blink 1s infinite}.sync.off i{background:var(--orange)}.sync.demo i{background:var(--purple)}
+header.top{flex:none;z-index:20;display:flex;align-items:center;gap:11px;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;background:linear-gradient(135deg,#0B1F3A 0%,#17396A 100%);color:#fff;box-shadow:0 2px 12px rgba(11,31,58,.18)}
+.logo{width:36px;height:36px;flex:none;border-radius:11px;background:var(--y);color:#111;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.logo.big{width:72px;height:72px;border-radius:21px;margin:0 auto;box-shadow:0 14px 34px rgba(255,196,31,.35)}
+.brand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;letter-spacing:.05em;line-height:1}.brand i{font-style:normal;color:var(--y)}
+.login .brand{color:var(--ink)}body.dark .login .brand{color:#fff}
+header .tiny{color:rgba(255,255,255,.7)!important}
+.sync{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:rgba(255,255,255,.85);padding:5px 10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:999px;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:#4ADE80}
+.sync.saving i{background:var(--y);animation:blink 1s infinite}.sync.off i{background:#FB923C}.sync.demo i{background:#C4B5FD}
 @keyframes blink{50%{opacity:.3}}
-.avatar{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid var(--line2);background:var(--p2);font-weight:800;font-size:13px}
-main{max-width:720px;margin:0 auto;padding:14px 16px calc(120px + var(--sb))}
-.banner{background:rgba(167,139,250,.09);border:1px solid rgba(167,139,250,.35);color:#d9ccff;border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:12px}
-nav.bot{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;align-items:flex-end;padding:8px 6px calc(8px + var(--sb));background:rgba(15,17,22,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.avatar{width:36px;height:36px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:13px}
+main{padding:16px 16px 28px}
+main>*{max-width:720px;margin-left:auto;margin-right:auto}
+.banner{background:var(--purpleb);border:1px solid rgba(109,40,217,.2);color:var(--purple);border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:12px;font-weight:500}
+nav.bot{flex:none;z-index:30;display:flex;justify-content:space-around;align-items:flex-end;padding:8px 6px calc(8px + var(--sb));background:var(--p1);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(14,26,43,.05)}
 nav.bot>button{position:relative;flex:1;max-width:88px;background:none;border:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:4px 0}
-nav.bot>button.on{color:var(--text)}nav.bot>button.on svg{color:var(--y)}
-nav.bot .fab{flex:none;width:58px;height:58px;max-width:none;border-radius:19px;background:var(--y);color:#111;justify-content:center;margin:-28px 4px 0;box-shadow:0 10px 26px rgba(255,196,31,.3),0 0 0 6px var(--bg)}
+nav.bot>button.on{color:var(--ink)}body.dark nav.bot>button.on{color:#fff}nav.bot>button.on svg{color:var(--ink2)}body.dark nav.bot>button.on svg{color:var(--y)}
+nav.bot .fab{flex:none;width:56px;height:56px;max-width:none;border-radius:18px;background:var(--y);color:#111;justify-content:center;margin:-26px 4px 0;box-shadow:0 8px 22px rgba(255,180,0,.42),0 0 0 5px var(--p1)}
 .badge{position:absolute;top:-3px;right:calc(50% - 21px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-style:normal;font-weight:800;display:grid;place-items:center}
-.hello{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
-.big-act{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border-radius:18px;border:0;background:var(--y);color:#111;font-weight:800;font-size:17px;text-align:left;margin-top:14px}
-.big-act .ico{width:44px;height:44px;border-radius:14px;background:rgba(0,0,0,.1);display:grid;place-items:center;flex:none}
-.big-act small{display:block;font-weight:600;font-size:13px;opacity:.7}
-.allgood{text-align:center;padding:30px 16px;border:1px dashed var(--line2);border-radius:18px;color:var(--mute);margin-top:16px}
-.allgood .ok{width:54px;height:54px;border-radius:50%;background:rgba(52,211,153,.12);color:var(--green);display:grid;place-items:center;margin:0 auto 10px}
-.card{display:block;width:100%;text-align:left;background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px 16px;position:relative;overflow:hidden;margin-bottom:10px;cursor:pointer;transition:border-color .12s,transform .12s}
+.hello{font-size:25px;font-weight:800;letter-spacing:-.03em;margin:4px 0 2px}
+.big-act{display:flex;align-items:center;gap:14px;width:100%;padding:17px;border-radius:18px;border:0;background:var(--y);color:#0B1F3A;font-weight:800;font-size:17px;text-align:left;margin-top:14px;box-shadow:0 6px 18px rgba(255,180,0,.25)}
+.big-act.alt{background:var(--p1);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
+.big-act.navy{background:linear-gradient(135deg,#0B1F3A,#17396A);color:#fff;box-shadow:0 6px 18px rgba(11,31,58,.25)}
+.big-act .ico{width:44px;height:44px;border-radius:13px;background:rgba(0,0,0,.08);display:grid;place-items:center;flex:none}
+.big-act.alt .ico{background:var(--p3)}.big-act.navy .ico{background:rgba(255,255,255,.12);color:var(--y)}
+.big-act small{display:block;font-weight:500;font-size:13px;opacity:.75}
+.allgood{text-align:center;padding:28px 16px;border:1px dashed var(--line2);border-radius:18px;color:var(--mute);margin-top:16px;background:var(--p1)}
+.allgood .ok{width:54px;height:54px;border-radius:50%;background:var(--greenb);color:var(--green);display:grid;place-items:center;margin:0 auto 10px}
+.card{display:block;width:100%;text-align:left;background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px 16px;position:relative;overflow:hidden;margin-bottom:10px;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s}
 .card:active{transform:scale(.988)}
-.card.urgent{border-color:rgba(255,196,31,.45)}
+.card.urgent{border-color:var(--yb)}
 .card.urgent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:repeating-linear-gradient(45deg,var(--y) 0 6px,#111 6px 12px)}
-.ref{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.04em}
-.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid;white-space:nowrap}
-.st-new{color:var(--y);border-color:rgba(255,196,31,.4);background:var(--yd)}
-.st-ap{color:var(--blue);border-color:rgba(90,169,255,.4);background:rgba(90,169,255,.08)}
-.st-or{color:var(--purple);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)}
-.st-rc{color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
-.st-hd{color:var(--orange);border-color:rgba(255,159,67,.4);background:rgba(255,159,67,.08)}
-.st-del{color:var(--mute);border-color:var(--line2)}
-.urg{color:#111;background:var(--y);border-color:var(--y)}
+.ref{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.05em}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid transparent;white-space:nowrap}
+.st-new{color:#8A5A00;background:var(--yd);border-color:var(--yb)}body.dark .st-new{color:var(--y)}
+.st-ap{color:var(--blue);background:var(--blueb)}
+.st-or{color:var(--purple);background:var(--purpleb)}
+.st-rc{color:var(--green);background:var(--greenb)}
+.st-hd{color:var(--orange);background:var(--orangeb)}
+.st-del{color:var(--mute);background:var(--p3)}
+.st-rs{color:#0E7490;background:#CFFAFE}body.dark .st-rs{color:#67E8F9;background:rgba(103,232,249,.12)}
+.urg{color:#111;background:var(--y)}
 .ilist{list-style:none;margin:10px 0 8px;padding:0;font-size:14.5px}
 .ilist li{padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ilist b{display:inline-block;min-width:64px;margin-right:8px;color:var(--y)}
+.ilist b{display:inline-block;min-width:64px;margin-right:8px;color:var(--qty)}
 .meta{flex-wrap:wrap;gap:4px 6px}.meta svg{vertical-align:-3px}
-.mini-step{display:flex;gap:4px;margin-top:10px}.mini-step i{flex:1;height:4px;border-radius:2px;background:var(--p3)}.mini-step i.on{background:var(--y)}.mini-step i.done{background:var(--green)}
+.mini-step{display:flex;gap:4px;margin-top:10px}.mini-step i{flex:1;height:4px;border-radius:2px;background:var(--p3)}.mini-step i.on{background:var(--y)}.mini-step i.done{background:#22C55E}
 .inl{display:flex;gap:8px;margin-top:10px}.inl .btn{flex:1}
-.jobrow{display:flex;align-items:center;gap:12px;background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.jobrow{display:flex;align-items:center;gap:12px;background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow)}
 .empty{text-align:center;color:var(--mute);padding:34px 12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:13px;border:1px solid var(--line2);background:var(--p2);color:var(--text);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;min-height:46px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--p1);color:var(--text);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;min-height:46px}
 .btn:disabled{opacity:.4}
-.btn.sm{padding:8px 12px;font-size:13.5px;border-radius:11px;min-height:38px}
-.btn.big{padding:16px;font-size:16.5px;border-radius:15px;min-height:56px}
+.btn.sm{padding:8px 12px;font-size:13.5px;border-radius:10px;min-height:38px}
+.btn.big{padding:16px;font-size:16.5px;border-radius:14px;min-height:56px}
 .btn.block{width:100%}
-.btn.pri{background:var(--y);border-color:var(--y);color:#111}
-.btn.ok{background:var(--green);border-color:var(--green);color:#052b1d}
+.btn.pri{background:var(--y);border-color:var(--y);color:#0B1F3A}
+.btn.navy{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.ok{background:#16A34A;border-color:#16A34A;color:#fff}
 .btn.danger{color:var(--red)}
 .btn.dangerfill{background:var(--red);border-color:var(--red);color:#fff}
 .btn.ghost{background:transparent}
 .btn.rec{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,92,92,.18)}}
-.iconbtn{width:40px;height:40px;flex:none;border-radius:12px;border:1px solid var(--line2);background:var(--p2);color:var(--mute);display:grid;place-items:center}
-.iconbtn.on{color:var(--y);border-color:rgba(255,196,31,.5)}
-input,select,textarea{width:100%;background:#0e1116;border:1px solid var(--line2);color:var(--text);border-radius:13px;padding:12px 13px;font:inherit;font-size:16px;outline:none;transition:border-color .12s}
-input:focus,select:focus,textarea:focus{border-color:var(--y)}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(220,38,38,.18)}}
+.iconbtn{width:40px;height:40px;flex:none;border-radius:12px;border:1px solid var(--line2);background:var(--p1);color:var(--mute);display:grid;place-items:center}
+.iconbtn.on{color:#B45309;border-color:var(--yb);background:var(--yd)}
+input,select,textarea{width:100%;background:var(--in);border:1px solid var(--line2);color:var(--text);border-radius:12px;padding:12px 13px;font:inherit;font-size:16px;outline:none;transition:border-color .12s,box-shadow .12s}
+input:focus,select:focus,textarea:focus{border-color:var(--ink2);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
 textarea{resize:vertical}
-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a93a6' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
-.lbl{display:block;font-size:12px;color:var(--mute);font-weight:700;margin:18px 0 7px}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23637085' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.lbl{display:block;font-size:12.5px;color:var(--mute);font-weight:700;margin:18px 0 7px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 16px 4px;margin:0 -16px}
 .chips::-webkit-scrollbar{display:none}
 .chips.wrap{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0}
-.chip{flex:none;padding:9px 13px;border-radius:999px;background:var(--p1);border:1px solid var(--line2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px}
-.chip.on{background:var(--y);color:#111;border-color:var(--y)}
-.chip .n{font-size:11px;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:9px}.chip.on .n{background:rgba(0,0,0,.14)}
-.seg3{display:flex;background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.chip{flex:none;padding:8px 13px;border-radius:999px;background:var(--p1);border:1px solid var(--line2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:38px}
+.chip.on{background:var(--chipOn);color:var(--chipOnT);border-color:var(--chipOn)}
+.chip .n{font-size:11px;background:var(--p3);padding:1px 6px;border-radius:9px}.chip.on .n{background:rgba(255,255,255,.18)}
+.seg3{display:flex;background:var(--p3);border-radius:13px;padding:4px;gap:4px}
 .seg3 button{flex:1;border:0;background:none;padding:10px 6px;border-radius:10px;font-weight:700;font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px}
-.seg3 button.on{background:var(--p3);color:var(--text)}
+.seg3 button.on{background:var(--p1);color:var(--text);box-shadow:0 1px 3px rgba(14,26,43,.12)}
 .search{position:relative}.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mute)}.search input{padding-left:40px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
-.tile{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:3px;min-height:64px;position:relative}
+.tile{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font-weight:700;font-size:14px;display:flex;flex-direction:column;gap:3px;min-height:64px;position:relative;box-shadow:var(--shadow)}
 .tile .tiny{font-weight:500}
-.tile .star{position:absolute;top:8px;right:8px;color:var(--y)}
-.tile:active{border-color:var(--y)}
-.count{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:9px;background:var(--y);color:#111;font-size:15px;margin-left:6px}
-.irow{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px;animation:pop .2s}
+.tile .star{position:absolute;top:8px;right:8px;color:#D97706}
+.tile:active{border-color:var(--ink2)}
+.count{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:9px;background:var(--ink);color:#fff;font-size:14px;margin-left:6px;letter-spacing:0}
+.irow{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;animation:pop .2s;box-shadow:var(--shadow)}
 @keyframes pop{from{transform:scale(.97);opacity:.4}}
 .irow .iname{font-weight:600;padding:10px}
-.step{display:flex;align-items:center;border:1px solid var(--line2);border-radius:12px;overflow:hidden;flex:none;background:#0e1116}
+.step{display:flex;align-items:center;border:1px solid var(--line2);border-radius:12px;overflow:hidden;flex:none;background:var(--in)}
 .step button{width:40px;height:44px;background:var(--p2);border:0;font-size:20px;font-weight:600}
-.step input{width:58px;text-align:center;border:0;border-radius:0;padding:8px 2px;font-weight:800;background:transparent}
+.step input{width:58px;text-align:center;border:0;border-radius:0;padding:8px 2px;font-weight:800;background:transparent;box-shadow:none!important}
 .step.big button{width:54px;height:54px;font-size:24px}.step.big input{width:90px;font-size:22px}
+.step.sm button{width:36px;height:38px;font-size:18px}.step.sm input{width:46px;padding:6px 2px}
 .unit{width:98px;flex:none;padding:10px 28px 10px 10px}
 .inote{flex:1;padding:10px}
-.seg{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:13px;border:1px solid var(--line2);background:var(--p1);font-weight:700}
-.seg.on{border-color:var(--y);background:var(--yd);color:var(--y)}
-.toggle{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px;border-radius:13px;border:1px solid var(--line2);background:var(--p1);text-align:left}
-.sw{width:46px;height:28px;border-radius:14px;background:#2a303d;position:relative;flex:none;transition:.15s}
-.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
-.toggle.on{border-color:var(--y)}.toggle.on .sw{background:var(--y)}.toggle.on .sw::after{left:21px;background:#111}
-.datein{width:auto;flex:none;padding:8px 12px;border-radius:999px;font-size:14px;min-height:40px}
-.datein.on{border-color:var(--y);color:var(--y)}
+.seg{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:12px;border:1px solid var(--line2);background:var(--p1);font-weight:700}
+.seg.on{border-color:var(--ink);background:var(--ink);color:#fff}body.dark .seg.on{background:var(--yd);color:var(--y);border-color:var(--y)}
+.toggle{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line2);background:var(--p1);text-align:left}
+.sw{width:46px;height:28px;border-radius:14px;background:var(--line2);position:relative;flex:none;transition:.15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle.on{border-color:var(--yb);background:var(--yd)}.toggle.on .sw{background:var(--y)}.toggle.on .sw::after{left:21px}
+.datein{width:auto;flex:none;padding:7px 12px;border-radius:999px;font-size:14px;min-height:38px}
+.datein.on{border-color:var(--ink);color:var(--ink);font-weight:700}
 .photos{display:flex;gap:8px;flex-wrap:wrap}
-.ph{position:relative;width:88px;height:88px;border-radius:13px;overflow:hidden;border:1px solid var(--line2);background:var(--p1);cursor:pointer}
+.ph{position:relative;width:88px;height:88px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:var(--p2);cursor:pointer}
 .ph img{width:100%;height:100%;object-fit:cover}
-.ph button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;display:grid;place-items:center}
+.ph button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;display:grid;place-items:center}
 .ph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);border-style:dashed}
-details.more{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-top:12px}
+details.more{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:0 14px;margin-top:10px;box-shadow:var(--shadow)}
 details.more>summary{list-style:none;padding:14px 0;font-weight:700;display:flex;align-items:center;gap:10px;cursor:pointer}
 details.more>summary::-webkit-details-marker{display:none}
+details.more>summary svg{color:var(--ink2)}body.dark details.more>summary svg{color:var(--y)}
 details.more>summary::after{content:"›";margin-left:auto;font-size:22px;color:var(--mute);transition:.15s}
 details.more[open]>summary::after{transform:rotate(90deg)}
 details.more>div{padding-bottom:14px}
-.submitbar{position:fixed;left:0;right:0;bottom:calc(76px + var(--sb));z-index:25;padding:10px 16px;background:linear-gradient(180deg,transparent,var(--bg) 40%)}
-.submitbar .btn{max-width:688px;margin:0 auto;display:flex;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
-.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--p1);border:1px solid var(--line2);border-bottom:0;border-radius:26px 26px 0 0;padding:8px 18px calc(26px + var(--sb));animation:up .24s cubic-bezier(.2,.9,.3,1)}
-@media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:26px;border-bottom:1px solid var(--line2);max-height:86vh}}
+.submitbar{flex:none;padding:10px 16px;background:var(--p1);border-top:1px solid var(--line)}
+.submitbar .btn{max-width:688px;margin:0 auto;display:flex}
+.sheet-bg{position:fixed;inset:0;background:rgba(11,20,35,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{width:100%;max-width:640px;max-height:92%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--p1);border-radius:24px 24px 0 0;padding:8px 18px calc(26px + var(--sb));animation:up .24s cubic-bezier(.2,.9,.3,1);box-shadow:0 -10px 40px rgba(11,20,35,.18)}
+@media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:24px;max-height:86%}}
 @keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:.3}}
-.grab{width:42px;height:5px;border-radius:9px;background:#363d4c;margin:4px auto 12px}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line2);margin:4px auto 12px}
 .stepper{display:flex;margin:16px 0 4px}
 .stepper div{flex:1;text-align:center;font-size:11.5px;font-weight:700;color:var(--mute);position:relative;padding-top:24px}
 .stepper div::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--p3);border:2px solid var(--p3);z-index:1}
 .stepper div::after{content:"";position:absolute;top:12px;left:-50%;width:100%;height:2px;background:var(--p3)}
 .stepper div:first-child::after{display:none}
-.stepper .done{color:var(--green)}.stepper .done::before{background:var(--green);border-color:var(--green)}.stepper .done::after{background:var(--green)}
-.stepper .cur{color:var(--y)}.stepper .cur::before{background:var(--bg);border-color:var(--y);box-shadow:0 0 0 4px var(--yd)}.stepper .cur::after{background:var(--green)}
-.next{background:var(--yd);border:1px solid rgba(255,196,31,.35);border-radius:16px;padding:14px;margin-top:14px}
-.next.grn{background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.35)}
+.stepper .done{color:var(--green)}.stepper .done::before{background:#22C55E;border-color:#22C55E}.stepper .done::after{background:#22C55E}
+.stepper .cur{color:var(--text)}.stepper .cur::before{background:var(--p1);border-color:var(--y);box-shadow:0 0 0 4px var(--yd)}.stepper .cur::after{background:#22C55E}
+.next{background:var(--yd);border:1px solid var(--yb);border-radius:14px;padding:14px;margin-top:14px}
+.next.grn{background:var(--greenb);border-color:rgba(22,163,74,.25)}
 .next.gry{background:var(--p2);border-color:var(--line2)}
+.next.blu{background:var(--blueb);border-color:rgba(37,99,235,.2)}
 .next .t{font-weight:800;font-size:16px;margin-bottom:2px}
 .next .btn{margin-top:12px}
 .metas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
-.metas div{background:var(--p2);border:1px solid var(--line);border-radius:13px;padding:9px 10px}
+.metas div{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
 .metas span{display:block;font-size:11px;color:var(--mute);font-weight:700}
 .metas b{font-size:14px}
-.ilist2{border:1px solid var(--line);border-radius:15px;overflow:hidden}
-.ilist2 .li{display:flex;gap:10px;padding:11px 12px;border-top:1px solid var(--line);background:var(--p2)}
+.ilist2{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ilist2 .li{display:flex;gap:10px;padding:11px 12px;border-top:1px solid var(--line);background:var(--p1)}
 .ilist2 .li:first-child{border-top:0}
-.q{min-width:70px;flex:none;color:var(--y);font-weight:700}
-.check{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line2);border-radius:13px;background:var(--p2);margin-bottom:6px;cursor:pointer}
-.check input{width:24px;height:24px;flex:none;accent-color:var(--y);margin:0}
-.check.done{border-color:rgba(52,211,153,.5)}.check.done span{text-decoration:line-through;color:var(--mute)}
-.note{background:var(--p2);border:1px solid var(--line);border-radius:13px;padding:12px;white-space:pre-wrap}
-.alert{margin-top:12px;padding:11px 12px;border-radius:13px;background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.4);color:#ffb8b8;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.q{min-width:70px;flex:none;color:var(--qty);font-weight:800}
+.check{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line2);border-radius:12px;background:var(--p1);margin-bottom:6px;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;accent-color:#16A34A;margin:0}
+.check.done{border-color:rgba(22,163,74,.4);background:var(--greenb)}.check.done span{text-decoration:line-through;color:var(--mute)}
+.note{background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap}
+.alert{margin-top:12px;padding:11px 12px;border-radius:12px;background:var(--redb);border:1px solid rgba(220,38,38,.25);color:var(--red);font-size:14px;display:flex;gap:8px;align-items:flex-start}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .acts .btn{flex:1 1 calc(50% - 4px)}
 .log{font-size:13.5px;display:flex;flex-direction:column;gap:7px;border-left:2px solid var(--line2);padding-left:12px}
-.linkrow{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:12px;border-radius:13px;border:1px solid var(--line2);background:var(--p2);font-weight:700;text-align:left}
+.linkrow{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line2);background:var(--p1);font-weight:700;text-align:left}
 .link{color:var(--blue);text-decoration:none;display:inline-flex;gap:4px;align-items:center;margin-top:4px}
 .sendgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
 .sendgrid .wide{grid-column:1/-1}
 .preview{margin-top:14px}.preview summary{color:var(--mute);font-weight:600;cursor:pointer}
-.preview pre{white-space:pre-wrap;background:#0e1116;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:13px;margin-top:8px}
-.login{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 40px) 18px 40px;text-align:center}
+.preview pre{white-space:pre-wrap;background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;margin-top:8px}
+.login{max-width:440px;margin:0 auto;width:100%;padding:calc(env(safe-area-inset-top) + 40px) 18px 40px;text-align:center}
 .login .lbl,.login .sec{text-align:left}
 .names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.namebtn{display:flex;align-items:center;gap:10px;padding:12px;border-radius:15px;border:1px solid var(--line2);background:var(--p1);font-weight:700;text-align:left;min-height:58px}
-.av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--p3);font-size:13px;font-weight:800}
-.panel{background:var(--p1);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px}
+.namebtn{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--p1);font-weight:700;text-align:left;min-height:58px;box-shadow:var(--shadow)}
+.av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:13px;font-weight:800}
+.panel{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px;box-shadow:var(--shadow)}
 .tm{border:1px solid var(--line2);border-radius:14px;padding:10px;margin-top:8px;background:var(--p2)}
 .tm .grid2{margin-top:8px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.kpi{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:12px}
-.kpi b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:30px;line-height:1.05}
+.kpi{background:var(--p1);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
 .kpi span{font-size:12px;color:var(--mute);font-weight:600}
 .bars .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line)}
 .bars .r:first-child{border-top:0}
 .bars .bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--p3);overflow:hidden}
-.bars .bar i{display:block;height:100%;background:var(--y);border-radius:3px}
+.bars .bar i{display:block;height:100%;background:var(--ink2);border-radius:3px}body.dark .bars .bar i{background:var(--y)}
 table.t{width:100%;border-collapse:collapse;font-size:14px}
 table.t td,table.t th{padding:9px 8px;border-top:1px solid var(--line);text-align:left}
 table.t th{font-size:12px;color:var(--mute);font-weight:700;border-top:0}
 table.t .num{text-align:right;white-space:nowrap}
 .perm{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
 .perm:first-child{border-top:0}
-.perm input{width:22px;height:22px;flex:none;accent-color:var(--y)}
-.toast{position:fixed;left:50%;bottom:calc(150px + var(--sb));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:90;background:#f4f6fa;color:#111;border-radius:15px;padding:12px 14px;font-weight:600;font-size:14px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:.2s;max-width:calc(100% - 28px);width:max-content}
+.perm input{width:22px;height:22px;flex:none;accent-color:#0B1F3A}
+.toast{position:fixed;left:50%;bottom:calc(100px + var(--sb));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:90;background:#0B1F3A;color:#fff;border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px rgba(11,20,35,.3);transition:.2s;max-width:calc(100% - 28px);width:max-content}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.toast button{background:#111;color:var(--y);border:0;border-radius:9px;padding:7px 11px;font-weight:800}
+.toast button{background:var(--y);color:#111;border:0;border-radius:9px;padding:7px 11px;font-weight:800}
 .shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .loading{display:grid;place-items:center;min-height:80vh;color:var(--mute)}
 .pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
 .pinpad button{height:62px;border-radius:16px;border:1px solid var(--line2);background:var(--p2);font-size:24px;font-weight:700}
 .dots{display:flex;justify-content:center;gap:12px;margin:18px 0 4px}
-.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2)}.dots i.on{background:var(--y);border-color:var(--y)}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2)}.dots i.on{background:var(--ink);border-color:var(--ink)}
+/* stock */
+.lvl{height:8px;border-radius:4px;background:var(--p3);overflow:hidden;margin-top:8px}.lvl i{display:block;height:100%;border-radius:4px}
+.lv-green{background:#22C55E}.lv-yellow{background:#F59E0B}.lv-red{background:#EF4444}
+.sitem{display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid var(--line)}
+.sitem:first-child{border-top:0}
+.cnt{font-weight:800;font-size:15px;white-space:nowrap}
+.lowbtn{flex:none;padding:7px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--p1);font-size:12.5px;font-weight:700;color:var(--mute)}
+.lowbtn.on{background:var(--redb);border-color:rgba(220,38,38,.35);color:var(--red)}
+.fleet{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.tcard{background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left;box-shadow:var(--shadow)}
+.tcard .pct{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.dest{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dest button{padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--p1);font-size:13px;font-weight:700}
+.dest button.on{background:var(--ink);color:#fff;border-color:var(--ink)}body.dark .dest button.on{background:var(--y);color:#111;border-color:var(--y)}
+.avail{display:inline-flex;gap:4px;align-items:center;font-size:11.5px;font-weight:700;color:var(--green);background:var(--greenb);padding:2px 8px;border-radius:999px;margin-left:4px;white-space:nowrap}
 #print{display:none}
-@media print{body{background:#fff}body>*:not(#print){display:none!important}#print{display:block;padding:10px}}
+@media print{html,body{position:static;height:auto;overflow:visible;background:#fff}body>*:not(#print){display:none!important}#print{display:block;padding:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -614,15 +642,48 @@ function demoSeed() {
   const orders = {o1: {id: 'o1', ref: 'ZT8E', jobId: 'j1', jobName: jobs.j1.name, requestIds: ['r5'], items: r.r5.items.map(i => ({name: i.name, unit: i.unit, qty: i.qty, note: ''})), need: r.r5.need, delivery: 'pickup', urgent: false, note: 'Will grab it first thing', reqNotes: [], requesters: ['Jake'], sentBy: 'Dad', sentAt: now - 24 * H, via: ['text'], to: ['Supply House']}};
   const settings = {company: 'Your Company Name', team, supply: {name: 'Supply House', contact: 'Counter', phone: '', email: ''}, notifyEmailOnNew: true, perms: {}, customItems: [], stock: ['1/2" EMT set screw connector', '1/2" 1-hole strap', 'Wire nuts'], announce: {text: 'Shop closes at 2 on Friday. Get your orders in early.', by: 'Dad', at: now - 3 * H}, createdAt: now};
   const pickups = {p1: {id: 'p1', ref: 'RN4C', jobId: 'j2', jobName: jobs.j2.name, by: 'Tony', byId: 'u6', at: now - 20 * H, place: 'Supply House', photos: [], items: [it(2, 'ea', '20A GFCI TR White'), it(1, 'box', 'Wire nuts Yellow')], notes: 'Ran out of GFCIs on site', total: ''}};
-  return {requests: r, jobs, orders, pickups, meta: {settings}};
+  settings.returnDays = 30;
+  settings.template = [
+    {name: '1/2" EMT', unit: 'sticks', full: 20, reorder: 6}, {name: '3/4" EMT', unit: 'sticks', full: 10, reorder: 3},
+    {name: '1/2" EMT set screw connector', unit: 'ea', full: 50, reorder: 15}, {name: '1/2" EMT set screw coupling', unit: 'ea', full: 50, reorder: 15},
+    {name: '1/2" 1-hole strap steel', unit: 'ea', full: 50, reorder: 15}, {name: '#12 THHN Black stranded', unit: 'ft', full: 500, reorder: 150},
+    {name: '#12 THHN White stranded', unit: 'ft', full: 500, reorder: 150}, {name: '12/2 MC cable aluminum armor', unit: 'ft', full: 250, reorder: 75},
+    {name: '4" sq box 1-1/2" deep 1/2" & 3/4" KO', unit: 'ea', full: 10, reorder: 3}, {name: '1-gang mud ring 1/2"', unit: 'ea', full: 10, reorder: 3},
+    {name: 'Wire nuts Red', unit: 'box', full: 2, reorder: 1}, {name: 'Wire nuts Yellow', unit: 'box', full: 2, reorder: 1},
+    {name: '20A GFCI TR White', unit: 'ea', full: 4, reorder: 1}, {name: 'Electrical tape Black', unit: 'roll', full: 6, reorder: 2}];
+  const mkLoc = (id, name, type, driverId, counts, extra = {}) => { const items = {}; settings.template.forEach((t, ix) => { const k = keyOf(t.name, t.unit); const c = counts[ix] ?? t.full; items[k] = {key: k, name: t.name, unit: t.unit, full: type === 'shop' ? 0 : t.full, reorder: type === 'shop' ? 0 : t.reorder, count: c, low: false, since: now - 30 * D, used: type === 'shop' ? 0 : Math.round(t.full * 1.6), usedM: {[today().slice(0, 7)]: Math.round(t.full * 0.4)}, price: [3.2, 4.8, .45, .5, .18, .14, .14, 1.05, 2.9, 1.4, 12, 11, 22, 4][ix]}; }); return {id, name, type, driverId, items, lastCount: extra.lastCount || null, createdAt: now - 30 * D, log: []}; };
+  const locations = {
+    shop: mkLoc('shop', 'Shop', 'shop', '', [40, 12, 120, 80, 100, 1000, 1000, 500, 25, 20, 6, 4, 6, 10]),
+    t1: mkLoc('t1', 'Truck 1 - Mike', 'truck', 'u5', [14, 2, 40, 12, 45, 420, 380, 200, 8, 9, 1, 2, 3, 5], {lastCount: now - 8 * D}),
+    t2: mkLoc('t2', 'Van - Tony', 'truck', 'u6', [18, 9, 48, 44, 50, 480, 500, 240, 9, 10, 2, 2, 4, 6], {lastCount: now - 2 * D})
+  };
+  locations.t2.items[keyOf('20A GFCI TR White', 'ea')].low = true;
+  const leftovers = {l1: {id: 'l1', ref: 'LF7A', jobId: 'j2', jobName: jobs.j2.name, by: 'Tony', byId: 'u6', at: now - 5 * H, photos: [], notes: '', items: [{id: 'li1', name: '12/2 MC cable aluminum armor', unit: 'ft', qty: 60, dest: 'later', destId: '', status: 'pending'}, {id: 'li2', name: '1-gang plastic old work box', unit: 'ea', qty: 2, dest: 'later', destId: '', status: 'pending'}]}};
+  const returns = {
+    x1: {id: 'x1', kind: 'item', name: '3/4" EMT', unit: 'sticks', qty: 4, jobId: 'j1', jobName: jobs.j1.name, supply: 'Supply House', boughtAt: now - 26 * D, status: 'waiting', by: 'Mike', at: now - 2 * D},
+    x2: {id: 'x2', kind: 'item', name: '20A GFCI TR White', unit: 'ea', qty: 2, jobId: 'j2', jobName: jobs.j2.name, supply: 'Supply House', boughtAt: now - 6 * D, status: 'waiting', by: 'Tony', at: now - D},
+    x3: {id: 'x3', kind: 'item', name: '12/2 MC cable aluminum armor', unit: 'ft', qty: 100, jobId: 'j3', jobName: jobs.j3.name, supply: 'Supply House', boughtAt: now - 20 * D, status: 'dropped', tripId: 'tr1', by: 'Mike', at: now - 6 * D},
+    tr1: {id: 'tr1', kind: 'trip', at: now - 4 * D, by: 'Shop', supply: 'Supply House', itemIds: ['x3'], amount: 84.5, photo: '', jobs: {j3: 84.5}}
+  };
+  return {requests: r, jobs, orders, pickups, locations, leftovers, returns, meta: {settings}};
 }
 
 /* ---------------- data stores ---------------- */
+function applyFields(d, fields) {
+  for (const [k, v] of Object.entries(fields)) {
+    const val = v === undefined ? null : clone(v);
+    if (!k.includes('.')) { d[k] = val; continue; }
+    const ps = k.split('.'); let o = d;
+    for (let i = 0; i < ps.length - 1; i++) { if (!o[ps[i]] || typeof o[ps[i]] !== 'object') o[ps[i]] = {}; o = o[ps[i]]; }
+    o[ps[ps.length - 1]] = val;
+  }
+}
+const COLS = ['requests', 'jobs', 'orders', 'pickups', 'locations', 'leftovers', 'returns', 'meta'];
 class LocalStore {
   constructor() {
-    this.mode = 'demo'; this.key = 'mr-demo-v2'; this.listeners = []; this.pending = 0;
+    this.mode = 'demo'; this.key = 'mr-demo-v3'; this.listeners = []; this.pending = 0;
     this.data = ls.get(this.key, null) || demoSeed();
-    if (!this.data.pickups) this.data.pickups = {};
+    COLS.forEach(c => { if (!this.data[c]) this.data[c] = {}; });
     try { this.bc = new BroadcastChannel('mr-demo'); this.bc.onmessage = () => { this.data = ls.get(this.key, this.data); this.emit(); }; } catch (e) {}
     this.save();
   }
@@ -631,13 +692,13 @@ class LocalStore {
   emit() { this.listeners.forEach(f => f()); }
   save() { if (!ls.set(this.key, this.data)) toast('Phone storage is full. Remove some photos.'); try { this.bc && this.bc.postMessage(1); } catch (e) {} }
   put(col, id, obj) { this.data[col][id] = clone(obj); this.save(); this.emit(); }
-  patch(col, id, fields, log) { const d = this.data[col][id]; if (!d) return; Object.assign(d, clone(fields)); if (log) (d.log = d.log || []).push(log); this.save(); this.emit(); }
+  patch(col, id, fields, log) { const d = this.data[col][id]; if (!d) return; applyFields(d, fields); if (log) (d.log = d.log || []).push(log); this.save(); this.emit(); }
   async putBackup(id, obj) { const b = ls.get('mr-demo-backups', {}); b[id] = obj; ls.set('mr-demo-backups', b); }
   async getBackup(date) { const b = ls.get('mr-demo-backups', {}); return Object.values(b).filter(x => x.date === date); }
   reset() { this.data = demoSeed(); ls.del('mr-demo-backups'); this.save(); this.emit(); }
 }
 class FireStore {
-  constructor(cfg) { this.mode = 'live'; this.cfg = cfg; this.listeners = []; this.pending = 0; this.data = {requests: {}, jobs: {}, orders: {}, pickups: {}, meta: {}}; }
+  constructor(cfg) { this.mode = 'live'; this.cfg = cfg; this.listeners = []; this.pending = 0; this.data = Object.fromEntries(COLS.map(c => [c, {}])); }
   async init() {
     const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
     const [{initializeApp}, {getAuth, signInAnonymously}, fs] = await Promise.all([
@@ -649,8 +710,8 @@ class FireStore {
     this.fs = fs; this.db = db;
     await signInAnonymously(getAuth(app));
     await new Promise(res => {
-      let pending = 5;
-      ['requests', 'jobs', 'orders', 'pickups', 'meta'].forEach(col => {
+      let pending = COLS.length;
+      COLS.forEach(col => {
         let first = true;
         fs.onSnapshot(fs.collection(db, col), {includeMetadataChanges: false}, snap => {
           const m = {}; snap.forEach(d => { m[d.id] = d.data(); }); this.data[col] = m;
@@ -665,7 +726,7 @@ class FireStore {
   track(p) { this.pending++; syncUI(); p.catch(e => { console.error(e); toast('Not saved: ' + (e.code || e.message) + '. Check signal and try again.'); }).finally(() => { this.pending--; syncUI(); }); }
   put(col, id, obj) { this.data[col][id] = clone(obj); this.track(this.fs.setDoc(this.fs.doc(this.db, col, id), clone(obj))); this.emit(); }
   patch(col, id, fields, log) {
-    const d = this.data[col][id]; if (d) { Object.assign(d, clone(fields)); if (log) (d.log = d.log || []).push(log); }
+    const d = this.data[col][id]; if (d) { applyFields(d, fields); if (log) (d.log = d.log || []).push(log); }
     const u = clone(fields); if (log) u.log = this.fs.arrayUnion(log);
     this.track(this.fs.updateDoc(this.fs.doc(this.db, col, id), u)); this.emit();
   }
@@ -675,7 +736,7 @@ class FireStore {
 
 /* ---------------- state & permissions ---------------- */
 let store;
-const S = {view: 'home', tab: null, draft: null, seen: null, recv: {}, sheet: null, cat: 0, add: 'catalog', q: '', cq: '', online: navigator.onLine, showArch: false, range: 30};
+const S = {recvDest: {}, view: 'home', tab: null, draft: null, seen: null, recv: {}, sheet: null, cat: 0, add: 'catalog', q: '', cq: '', online: navigator.onLine, showArch: false, range: 30};
 const D = () => store.data;
 const settings = () => D().meta && D().meta.settings;
 const team = () => (settings() && settings().team) || [];
@@ -684,7 +745,7 @@ const isAdmin = u => !!u && u.role === 'admin';
 const isOwner = u => !!u && (u.role === 'owner' || u.role === 'admin');
 const isOffice = u => !!u && (isOwner(u) || u.role === 'shop');
 const ROLE = {admin: 'Admin', owner: 'Owner / boss', shop: 'Shop', field: 'Crew'};
-const PERM_DEF = {shopApprove: true, shopSend: true, shopDelete: false, shopJobs: true, shopTeam: false, fieldApproval: true, fieldEdit: true};
+const PERM_DEF = {shopApprove: true, shopSend: true, shopDelete: true, shopJobs: true, shopTeam: false, fieldApproval: true, fieldEdit: true};
 const perms = () => ({...PERM_DEF, ...((settings() && settings().perms) || {})});
 function can(a, u = me()) {
   if (!u) return false;
@@ -716,6 +777,7 @@ function toast(msg, act, fn) {
   if (act) t.querySelector('button').onclick = () => { t.className = 'toast'; fn(); };
   clearTimeout(S.tt); S.tt = setTimeout(() => { t.className = 'toast'; }, act ? 7000 : 3600);
 }
+function scrollTopMain(smooth) { const m = $('main'); if (m) m.scrollTo({top: 0, behavior: smooth ? 'smooth' : 'auto'}); S.keepScroll = false; }
 function syncUI() {
   const el = $('#syncpill'); if (!el || !store) return;
   const [cls, txt] = store.mode === 'demo' ? ['demo', 'Demo'] : !S.online ? ['off', store.pending ? 'Offline, saved on phone' : 'Offline'] : store.pending ? ['saving', 'Saving…'] : ['', 'Saved'];
@@ -729,7 +791,7 @@ function showSheet(html, type = 'static', id = null) {
 function closeSheet() { S.sheet = null; $('#sheet').innerHTML = ''; document.body.classList.remove('noscroll'); }
 function refreshSheet(force) {
   const sh = $('#sheet .sheet'); if (!sh || !S.sheet) return;
-  const f = {req: () => sheetReq(S.sheet.id), send: sheetSend, job: () => sheetJob(S.sheet.id), order: () => sheetOrder(S.sheet.id), pick: sheetPick, run: () => sheetRun(S.sheet.id)}[S.sheet.type];
+  const f = {review: sheetReview, xfer: sheetXfer, leftdec: sheetLeftDec, req: () => sheetReq(S.sheet.id), send: sheetSend, job: () => sheetJob(S.sheet.id), order: () => sheetOrder(S.sheet.id), pick: sheetPick, run: () => sheetRun(S.sheet.id)}[S.sheet.type];
   if (!f) return;
   const ae = document.activeElement;
   if (!force && ae && sh.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.type !== 'checkbox') return;
@@ -762,18 +824,26 @@ function compress(file) {
 /* ---------------- shell ---------------- */
 function render() {
   const app = $('#app');
-  if (!settings()) { app.innerHTML = vSetup(); return; }
+  document.body.classList.toggle('dark', ls.get('mr-theme', 'light') === 'dark');
+  if (!settings()) { document.body.classList.remove('big'); app.innerHTML = `<div class="scroll">${vSetup()}</div>`; return; }
   const u = me();
-  if (!u) { document.body.classList.remove('big'); app.innerHTML = vLogin(); return; }
+  if (!u) { document.body.classList.remove('big'); app.innerHTML = `<div class="scroll">${vLogin()}</div>`; return; }
   if (S.view === 'new' && !S.draft) S.draft = ls.get('mr-draft', null) || newDraft();
   if (S.view === 'owner' && !isOwner(u)) S.view = 'home';
   document.body.classList.toggle('big', !!u.simple);
-  const views = {home: vHome, board: vBoard, jobs: vJobs, more: vMore, new: vNew, owner: vOwner, run: vRun};
+  const views = {home: vHome, board: vBoard, jobs: vJobs, more: vMore, new: vNew, owner: vOwner, run: vRun, stock: vStock, count: vCount, stockedit: vStockEdit, left: vLeft, returns: vReturns, pick: vPick};
   const nNew = can('approve') ? reqs().filter(r => r.status === 'new').length : 0;
-  const nb = (v, i, l, b) => `<button class="${S.view === v ? 'on' : ''}" data-a="go" data-v="${v}">${ic(i, 23)}<span>${l}</span>${b ? `<i class="badge">${b}</i>` : ''}</button>`;
-  app.innerHTML = `<header class="top"><div class="logo">${LOGO(22)}</div><div class="f1">${WORDMARK}<div class="tiny mute ell" style="margin-top:2px">${esc(settings().company || '')}</div></div><span id="syncpill" class="sync"></span><button class="avatar" data-a="go" data-v="more" aria-label="Profile">${esc(initials(u.name))}</button></header>
-  <main>${store.mode === 'demo' && S.view === 'home' ? `<div class="banner">Demo mode: practice data on this device only. Nothing here goes to the real crew.</div>` : ''}${(views[S.view] || vHome)()}</main>
-  <nav class="bot">${nb('home', 'home', 'Home', nNew)}${nb('board', 'list', 'Requests')}<button class="fab" data-a="go" data-v="new" aria-label="New request">${ic('plus', 30)}</button>${nb('jobs', 'hat', 'Jobs')}${nb('more', 'sliders', 'More')}</nav>`;
+  const nLow = (() => { const t = myTruck(u); return t ? lowCount(t) : 0; })();
+  const tabOf = {home: 'home', owner: 'home', board: 'board', new: 'new', stock: 'stock', count: 'stock', stockedit: 'stock', returns: 'stock', jobs: 'jobs', left: 'jobs', run: 'home', pick: 'home', more: 'more'}[S.view];
+  const nb = (v, i, l, b) => `<button class="${tabOf === v ? 'on' : ''}" data-a="go" data-v="${v}">${ic(i, 23)}<span>${l}</span>${b ? `<i class="badge">${b}</i>` : ''}</button>`;
+  const old = $('main'), keep = old && S.lastView === S.view && S.keepScroll !== false ? old.scrollTop : 0;
+  let body = (views[S.view] || vHome)(), bar = '';
+  const bi = body.indexOf('<div class="submitbar">'); if (bi >= 0) { bar = body.slice(bi); body = body.slice(0, bi); }
+  app.innerHTML = `<header class="top"><div class="logo">${LOGO(22)}</div><div class="f1">${WORDMARK}<div class="tiny ell" style="margin-top:2px">${esc(settings().company || '')}</div></div><span id="syncpill" class="sync"></span><button class="avatar" data-a="go" data-v="more" aria-label="My account and settings">${esc(initials(u.name))}</button></header>
+  <main>${store.mode === 'demo' && S.view === 'home' ? `<div class="banner">Practice mode: fake data on this phone only. Nothing here goes to the real crew.</div>` : ''}${body}</main>${bar}
+  <nav class="bot">${nb('home', 'home', 'Home', nNew)}${nb('board', 'list', 'Requests')}<button class="fab" data-a="go" data-v="new" aria-label="New material request">${ic('plus', 30)}</button>${nb('stock', 'truck', 'Stock', nLow)}${nb('jobs', 'hat', 'Jobs')}</nav>`;
+  const m = $('main'); if (m && keep) m.scrollTop = keep;
+  S.lastView = S.view; S.keepScroll = true;
   syncUI();
   refreshSheet();
 }
@@ -793,7 +863,7 @@ function vLogin() {
   const btn = m => `<button class="namebtn" data-a="login" data-id="${m.id}"><span class="av">${esc(initials(m.name))}</span><span class="f1 ell">${esc(m.name)}</span>${isOffice(m) && pinOf(m) ? `<span class="mute">${ic('lock', 16)}</span>` : ''}</button>`;
   const field = t.filter(x => !isOffice(x)), office = t.filter(isOffice).sort((a, b) => (b.role === 'admin') - (a.role === 'admin'));
   return `<div class="login"><div class="logo big">${LOGO(42)}</div><div style="margin-top:16px;font-size:36px">${WORDMARK}</div><div style="font-weight:700;margin-top:6px">${esc(st.company || '')}</div><p class="mute" style="margin-top:4px">Tap your name to get started</p>
-  ${store.mode === 'demo' ? `<div class="banner" style="text-align:left">Demo PINs: <b>Jake</b> (admin) 0000, <b>Dad</b> 1234, <b>Shop</b> 1111. Tap <b>Mike</b> for the crew side or <b>Sal</b> for simple mode.</div>` : ''}
+  ${store.mode === 'demo' ? `<div class="banner" style="text-align:left">Demo PINs: <b>Jake</b> (admin) 0000, <b>Dad</b> 1234, <b>Shop</b> 1111. Tap <b>Mike</b> for the crew side or <b>Sal</b> for 20/20 mode.</div>` : ''}
   ${field.length ? `<div class="sec">Crew</div><div class="names">${field.map(btn).join('')}</div>` : ''}
   <div class="sec">Office</div><div class="names">${office.map(btn).join('')}</div>
   <button class="btn ghost block" style="margin-top:20px" data-a="joinself">I'm not on the list</button></div>`;
@@ -810,7 +880,7 @@ function miniCard(r, inline) {
   const n = r.items.length, si = stepIdx(r.status);
   const prev = r.items.slice(0, 3).map(i => `<li><b>${esc(qtyStr(i))}</b>${esc(i.name)}</li>`).join('') + (n > 3 ? `<li class="mute">+ ${n - 3} more</li>` : '');
   return `<div class="card ${r.urgent && r.status !== 'received' ? 'urgent' : ''}" data-a="open" data-id="${r.id}" role="button" tabindex="0">
-  <div class="row"><span class="ref">#${esc(r.ref)}</span>${stPill(r.status)}${r.urgent && r.status !== 'received' ? '<span class="pill urg">URGENT</span>' : ''}<span class="f1"></span><span class="small mute">${ago(r.createdAt)}</span></div>
+  <div class="row"><span class="ref">#${esc(r.ref)}</span>${stPill(r.status)}${r.kind === 'restock' ? '<span class="pill st-rs">Restock</span>' : ''}${r.urgent && r.status !== 'received' ? '<span class="pill urg">URGENT</span>' : ''}<span class="f1"></span><span class="small mute">${ago(r.createdAt)}</span></div>
   <div style="font-weight:700;margin-top:8px" class="ell">${esc(r.jobName)}</div>
   <ul class="ilist">${prev}</ul>
   <div class="row small mute meta">${ic('user', 14)} ${esc(r.by)} · ${ic('clock', 14)} <span class="${isOver(r) ? 'red' : ''}">${needLabel(r.need)}</span> · ${r.delivery === 'deliver' ? 'Deliver' : 'Pickup'}${r.photos && r.photos.length ? ' · ' + ic('cam', 14) : ''}${r.received && r.received.missing && r.received.missing.length ? ` · <span class="red">${r.received.missing.length} short</span>` : ''}</div>
@@ -818,47 +888,64 @@ function miniCard(r, inline) {
   ${inline || ''}</div>`;
 }
 function vHome() {
-  const u = me(), all = reqs();
-  let html = `<div class="hello">${greet()}, ${esc(u.name)}</div><div class="mute small">${new Date().toLocaleDateString([], {weekday: 'long', month: 'long', day: 'numeric'})}</div>`;
+  const u = me(), all = reqs(), t = myTruck(u);
+  let html = `<div class="hello">${greet()}, ${esc(u.name.split(' ')[0])}</div><div class="mute small">${new Date().toLocaleDateString([], {weekday: 'long', month: 'long', day: 'numeric'})}</div>`;
   const an = settings().announce;
-  if (an && an.text && ls.get('mr-ann-seen', 0) !== an.at) html += `<div class="next" style="margin-top:14px"><div class="row" style="align-items:flex-start"><div class="f1"><div class="t">${ic('msg', 16)} ${esc(an.by || 'Office')}</div><div>${esc(an.text)}</div><div class="tiny mute" style="margin-top:4px">${ago(an.at)}</div></div><button class="iconbtn" data-a="anndismiss" aria-label="Dismiss">${ic('x', 16)}</button></div></div>`;
-  const recentRuns = runs().filter(p => Date.now() - p.at < 2 * 864e5).sort((a, b) => b.at - a.at);
+  if (an && an.text && ls.get('mr-ann-seen', 0) !== an.at) html += `<div class="next" style="margin-top:14px"><div class="row" style="align-items:flex-start"><div class="f1"><div class="t">${ic('msg', 16)} Message from ${esc(an.by || 'the office')}</div><div>${esc(an.text)}</div><div class="tiny mute" style="margin-top:4px">${ago(an.at)}</div></div><button class="iconbtn" data-a="anndismiss" aria-label="Got it">${ic('x', 16)}</button></div></div>`;
+  const countDue = t && lItems(t).length && (!t.lastCount || Date.now() - t.lastCount > 6 * 864e5);
+  const truckCard = t ? `<button class="big-act ${countDue ? 'navy' : 'alt'}" data-a="${countDue ? 'count' : 'loc'}" data-id="${t.id}"><span class="ico">${ic(countDue ? 'check' : 'truck', 24)}</span><span class="f1">${countDue ? (new Date().getDay() === 5 ? 'Friday truck count' : 'Quick truck count') : esc(t.name)}<small>${countDue ? 'About 2 minutes. Numbers are already filled in.' : `${locPct(t)}% stocked${lowCount(t) ? ` · ${lowCount(t)} low` : ''}`}</small></span></button>` : '';
   if (!isOffice(u)) {
-    const mine = all.filter(r => r.byId === u.id);
+    const mine = all.filter(r => r.byId === u.id && r.kind !== 'restock');
     const open = mine.filter(r => r.status !== 'received').sort((a, b) => b.updatedAt - a.updatedAt);
     const pick = open.filter(r => r.status === 'ordered');
-    html += `<button class="big-act" data-a="go" data-v="new"><span class="ico">${ic('plus', 26)}</span><span>Order material<small>Pick from the catalog, type it or say it</small></span></button>
-    <button class="big-act" data-a="newrun" style="background:var(--p2);color:var(--text);border:1px solid var(--line2);margin-top:10px"><span class="ico" style="background:var(--p3)">${ic('cam', 24)}</span><span>I picked up material myself<small>Snap the receipt so the office knows</small></span></button>`;
-    if (pick.length) html += `<div class="sec">Ready to check in at pickup <span class="n">${pick.length}</span></div>` + pick.map(r => miniCard(r, `<div class="inl"><button class="btn pri" data-a="open" data-id="${r.id}">${ic('check', 18)}Check in</button></div>`)).join('');
+    html += `<button class="big-act" data-a="go" data-v="new"><span class="ico">${ic('plus', 26)}</span><span>Order material<small>Tap items, type them, or say them</small></span></button>
+    ${truckCard}
+    <div class="grid2" style="margin-top:10px"><button class="btn" data-a="newrun" style="min-height:58px">${ic('cam', 20)}I bought material</button><button class="btn" data-a="leftnew" style="min-height:58px">${ic('redo', 20)}Leftovers</button></div>`;
+    if (pick.length) html += `<div class="sec">Ready to pick up <span class="n">${pick.length}</span></div>` + pick.map(r => miniCard(r, `<div class="inl"><button class="btn pri" data-a="open" data-id="${r.id}">${ic('check', 18)}Check it in</button></div>`)).join('');
     const rest = open.filter(r => r.status !== 'ordered');
-    html += `<div class="sec">Your open requests <span class="n">${rest.length}</span></div>` + (rest.length ? rest.map(r => miniCard(r)).join('') : `<div class="small mute">Nothing open. Tap the yellow button to request material.</div>`);
+    html += `<div class="sec">My open requests <span class="n">${rest.length}</span></div>` + (rest.length ? rest.map(r => miniCard(r)).join('') : `<div class="small mute">Nothing open right now.</div>`);
     const done = mine.filter(r => r.status === 'received').sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 3);
     if (done.length) html += `<div class="sec">Recently picked up</div>` + done.map(r => miniCard(r)).join('');
     return html;
   }
   const newR = all.filter(r => r.status === 'new').sort((a, b) => (b.urgent - a.urgent) || a.createdAt - b.createdAt);
   const apR = all.filter(r => r.status === 'approved');
-  const orR = all.filter(r => r.status === 'ordered');
+  const openOrders = orders().filter(o => (o.requestIds || []).some(id => D().requests[id] && D().requests[id].status === 'ordered' && !D().requests[id].deleted)).sort((a, b) => b.sentAt - a.sentAt);
   const short = all.filter(r => r.received && r.received.missing && r.received.missing.length && Date.now() - r.received.at < 7 * 864e5);
+  const lp = leftPending(), rw = retItems().filter(r => r.status === 'waiting'), win = +(settings().returnDays || 30);
+  const nearRet = rw.filter(r => win - Math.floor((Date.now() - r.boughtAt) / 864e5) <= 7).length;
+  let todo = 0;
   if (can('approve') && newR.length) {
-    html += `<div class="sec">Step 1 · Needs your OK <span class="n">${newR.length}</span></div>` +
+    todo++;
+    html += `<div class="sec">1 · Approve <span class="n">${newR.length}</span></div>` +
       newR.map(r => miniCard(r, `<div class="inl"><button class="btn ok" data-a="approve" data-id="${r.id}">${ic('check', 18)}Approve</button><button class="btn" data-a="open" data-id="${r.id}">Look it over</button></div>`)).join('');
   }
   if (can('send') && apR.length) {
+    todo++;
     const byJob = {}; apR.forEach(r => (byJob[r.jobId] = byJob[r.jobId] || []).push(r));
-    html += `<div class="sec">Step 2 · Send to the supply house <span class="n">${Object.keys(byJob).length}</span></div>` +
+    html += `<div class="sec">2 · Send to the supply house <span class="n">${Object.keys(byJob).length}</span></div>` +
       Object.entries(byJob).map(([jid, rs]) => {
         const lines = rs.reduce((a, r) => a + r.items.length, 0), urgent = rs.some(r => r.urgent);
         const need = rs.map(r => r.need).sort((a, b) => needKey(a).localeCompare(needKey(b)))[0];
-        return `<div class="jobrow" ${urgent ? 'style="border-color:rgba(255,196,31,.45)"' : ''}><div class="f1"><div style="font-weight:800" class="ell">${esc(rs[0].jobName)}</div><div class="small mute">${rs.length} request${rs.length > 1 ? 's' : ''} · ${lines} lines · ${needLabel(need)}${urgent ? ' · <span style="color:var(--y)">urgent</span>' : ''}</div></div><button class="btn pri" data-a="send" data-job="${jid}">${ic('send', 18)}Send</button></div>`;
+        const name = jid === '__stock' ? 'Truck restock' : rs[0].jobName;
+        return `<div class="jobrow" ${urgent ? 'style="border-color:var(--yb)"' : ''}><div class="f1" data-a="board" data-t="approved" style="cursor:pointer"><div style="font-weight:800" class="ell">${jid === '__stock' ? ic('truck', 16) + ' ' : ''}${esc(name)}</div><div class="small mute">${rs.length} request${rs.length > 1 ? 's' : ''} · ${lines} item${lines > 1 ? 's' : ''} · ${needLabel(need)}${urgent ? ' · <b style="color:var(--orange)">urgent</b>' : ''}</div></div>${can('delete') ? `<button class="iconbtn" data-a="delgroup" data-job="${jid}" aria-label="Delete these requests">${ic('trash', 17)}</button>` : ''}<button class="btn pri" data-a="send" data-job="${jid}">${ic('send', 18)}Send</button></div>`;
       }).join('');
   }
-  if (orR.length) html += `<div class="sec">Step 3 · On order, waiting for pickup <span class="n">${orR.length}</span></div>` + orR.sort((a, b) => needKey(a.need).localeCompare(needKey(b.need))).slice(0, 6).map(r => miniCard(r)).join('') + (orR.length > 6 ? `<button class="btn ghost block sm" data-a="board" data-t="ordered">See all ${orR.length}</button>` : '');
-  if (recentRuns.length) html += `<div class="sec">Crew supply runs (last 2 days) <span class="n">${recentRuns.length}</span></div>` + recentRuns.slice(0, 4).map(runCard).join('');
-  if (short.length) html += `<div class="sec">Came up short this week <span class="n">${short.length}</span></div>` + short.slice(0, 4).map(r => miniCard(r)).join('');
-  if (!(can('approve') && newR.length) && !(can('send') && apR.length)) html += `<div class="allgood"><div class="ok">${ic('check', 28)}</div><b style="color:var(--text)">All caught up</b><div class="small">Nothing needs approving or sending right now.</div></div>`;
-  html += `<div class="grid2" style="margin-top:16px"><button class="btn" data-a="go" data-v="new">${ic('plus', 18)}New request</button><button class="btn" data-a="newrun">${ic('cam', 18)}Log supply run</button></div><button class="btn block" style="margin-top:8px" data-a="board" data-t="all">${ic('list', 18)}All requests</button>`;
-  if (isOwner(u)) html += `<button class="btn block" style="margin-top:8px" data-a="go" data-v="owner">${ic('chart', 18)}Owner dashboard</button>`;
+  if (openOrders.length) {
+    html += `<div class="sec">3 · Pick up <span class="n">${openOrders.length}</span></div>` + openOrders.slice(0, 8).map(o => {
+      const n = o.items.length, got = o.items.filter((_, i) => (o.picked || {})[i]).length;
+      return `<div class="jobrow"><div class="f1" data-a="order" data-id="${o.id}" style="cursor:pointer"><div style="font-weight:800" class="ell">${esc(o.jobName)}</div><div class="small mute">Order #${esc(o.ref)} · sent ${ago(o.sentAt)} · ${got ? `${got} of ${n} grabbed` : n + ' items'}</div></div><button class="btn navy" data-a="picklist" data-id="${o.id}">${ic('list', 18)}Pick list</button></div>`;
+    }).join('');
+  }
+  if (lp.length) { todo++; html += `<div class="sec">Leftovers to decide <span class="n">${lp.length}</span></div>` + lp.map(({L, n}) => `<div class="jobrow"><div class="f1"><div style="font-weight:800" class="ell">${esc(L.jobName)}</div><div class="small mute">${n} item${n > 1 ? 's' : ''} from ${esc(L.by)} · ${ago(L.at)}</div></div><button class="btn pri" data-a="leftdec" data-id="${L.id}">Decide</button></div>`).join(''); }
+  if (rw.length) html += `<button class="jobrow" data-a="go" data-v="returns" style="width:100%;text-align:left;margin-top:10px"><span class="iconbtn" style="background:var(--orangeb);color:var(--orange);border:0">${ic('redo', 18)}</span><div class="f1"><b>${rw.length} item${rw.length > 1 ? 's' : ''} to return</b><div class="small ${nearRet ? 'warn' : 'mute'}">${nearRet ? nearRet + ' close to the return deadline' : 'Take them back on the next run'}</div></div><span class="mute">›</span></button>`;
+  const lowT = trucks().filter(l => lowCount(l));
+  if (lowT.length) html += `<button class="jobrow" data-a="go" data-v="stock" style="width:100%;text-align:left"><span class="iconbtn" style="background:var(--redb);color:var(--red);border:0">${ic('truck', 18)}</span><div class="f1"><b>${lowT.map(l => l.name).join(', ')}</b><div class="small mute">${lowT.reduce((a, l) => a + lowCount(l), 0)} items low · restock is on the list</div></div><span class="mute">›</span></button>`;
+  if (short.length) html += `<div class="sec">Came up short this week <span class="n">${short.length}</span></div>` + short.slice(0, 3).map(r => miniCard(r)).join('');
+  if (!todo) html += `<div class="allgood"><div class="ok">${ic('check', 28)}</div><b style="color:var(--text);font-size:17px">All caught up</b><div class="small">Nothing to approve or send right now.</div></div>`;
+  html += truckCard;
+  html += `<div class="grid2" style="margin-top:14px"><button class="btn" data-a="newrun">${ic('cam', 18)}I bought material</button><button class="btn" data-a="leftnew">${ic('redo', 18)}Leftovers</button></div>`;
+  if (isOwner(u)) html += `<button class="big-act alt" data-a="go" data-v="owner" style="margin-top:10px"><span class="ico">${ic('chart', 22)}</span><span class="f1">Owner dashboard<small>Spending, top material, trucks, returns, history</small></span><span class="mute">›</span></button>`;
   return html;
 }
 
@@ -924,15 +1011,16 @@ function sheetReq(id) {
   else if (r.status === 'hold') next = `<div class="next gry"><div class="t">On hold</div><div class="small mute">${esc(r.holdReason || 'Paused by the office.')}</div>${can('approve') ? `<button class="btn ok block" data-a="approve" data-id="${id}">${ic('check', 18)}Approve it now</button>` : ''}</div>`;
   else if (r.status === 'approved') next = can('send') ? `<div class="next"><div class="t">Next: send it to the supply house</div><div class="small mute">This sends every approved request for this job as one order.</div><button class="btn pri block big" data-a="send" data-job="${r.jobId}">${ic('send', 20)}Send order</button></div>` : `<div class="next gry"><div class="t">Approved</div><div class="small mute">The office will send it to the supply house.</div></div>`;
   else if (r.status === 'ordered') next = `<div class="next"><div class="t">Next: check it in at pickup</div><div class="small mute">Tap each item you actually got. Anything left unchecked gets re-ordered automatically.</div></div>`;
-  else if (r.status === 'received') next = `<div class="next grn"><div class="t">${ic('check', 18)} Picked up ${r.received ? 'by ' + esc(r.received.by) + ' ' + ago(r.received.at) : ''}</div>${r.received && r.received.missing && r.received.missing.length ? `<div class="small" style="color:#ffb8b8;margin-top:4px">Came up short: ${esc(r.received.missing.map(m => qtyStr(m, true) + ' ' + m.name).join(', '))}. Already re-ordered.</div>` : '<div class="small mute">Everything came in.</div>'}</div>`;
+  else if (r.status === 'received') next = `<div class="next grn"><div class="t">${ic('check', 18)} Picked up ${r.received ? 'by ' + esc(r.received.by) + ' ' + ago(r.received.at) : ''}</div>${r.received && r.received.missing && r.received.missing.length ? `<div class="small" style="color:var(--red);margin-top:4px">Came up short: ${esc(r.received.missing.map(m => qtyStr(m, true) + ' ' + m.name).join(', '))}. Already re-ordered.</div>` : '<div class="small mute">Everything came in.</div>'}</div>`;
   let items;
   if (r.status === 'ordered' && !r.deleted) {
     items = r.items.map(i => `<label class="check ${recv.includes(i.id) ? 'done' : ''}"><input type="checkbox" data-f="recv" data-r="${id}" value="${i.id}" ${recv.includes(i.id) ? 'checked' : ''}><b class="q">${esc(qtyStr(i))}</b><span class="f1">${esc(i.name)}${i.note ? ` <span class="mute small">(${esc(i.note)})</span>` : ''}</span></label>`).join('') +
-      `<label class="btn block" style="margin-top:8px">${ic('cam', 18)}Snap the packing slip or receipt (optional)<input type="file" accept="image/*" data-f="recvphoto" data-r="${id}" hidden></label>` +
+      (() => { const dd = S.recvDest[id] || (S.recvDest[id] = r.kind === 'restock' ? {mode: 'loc', locId: r.locId} : {mode: 'job', locId: (myTruck() || trucks()[0] || shopLoc() || {}).id}); return locs().length ? `<div class="lbl">Where is it going?</div><div class="dest" style="margin-top:0"><button class="${dd.mode === 'job' ? 'on' : ''}" data-a="rdest" data-id="${id}" data-v="job">${ic('hat', 14)} To the job</button><button class="${dd.mode === 'loc' ? 'on' : ''}" data-a="rdest" data-id="${id}" data-v="loc">${ic('truck', 14)} Onto a truck / shop</button></div>${dd.mode === 'loc' ? `<select data-f="rdestloc" data-id="${id}" style="margin-top:8px">${locs().map(l => `<option value="${l.id}" ${l.id === dd.locId ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>` : ''}` : ''; })() +
+      `<label class="btn block" style="margin-top:10px">${ic('cam', 18)}Snap the packing slip or receipt (optional)<input type="file" accept="image/*" data-f="recvphoto" data-r="${id}" hidden></label>` +
       `<div class="grid2" style="margin-top:10px"><button class="btn ok" data-a="gotall" data-id="${id}">${ic('check', 18)}Got it all</button><button class="btn pri" data-a="recv" data-id="${id}">Confirm (${recv.length}/${r.items.length})</button></div>`;
-  } else items = `<div class="ilist2">${r.items.map(i => `<div class="li"><b class="q">${esc(qtyStr(i))}</b><span>${esc(i.name)}${i.note ? `<span class="mute small"> · ${esc(i.note)}</span>` : ''}${['new', 'hold', 'approved'].includes(r.status) ? shopTag(i.name) : ''}</span></div>`).join('')}</div>`;
-  const nShop = ['new', 'hold', 'approved'].includes(r.status) && isOffice(u) ? r.items.filter(i => inShop(i.name)).length : 0;
-  if (nShop) next += `<div class="next grn" style="margin-top:8px"><div class="t" style="font-size:14px">${nShop} item${nShop > 1 ? 's are' : ' is'} stocked in the shop</div><div class="small mute">Pull ${nShop > 1 ? 'them' : 'it'} from the shop and tap Edit to take ${nShop > 1 ? 'them' : 'it'} off before sending.</div></div>`;
+  } else items = `<div class="ilist2">${r.items.map(i => `<div class="li"><b class="q">${esc(qtyStr(i))}</b><span>${esc(i.name)}${i.note ? `<span class="mute small"> · ${esc(i.note)}</span>` : ''}${['new', 'hold', 'approved'].includes(r.status) && isOffice(u) ? availTag(i.name, i.unit, r.locId) : ''}</span></div>`).join('')}</div>`;
+  const nShop = ['new', 'hold', 'approved'].includes(r.status) && isOffice(u) ? r.items.filter(i => availOf(i.name, i.unit, r.locId).some(x => x.shop || x.res)).length : 0;
+  if (nShop) next += `<div class="next grn" style="margin-top:8px"><div class="t" style="font-size:14px">${ic('check', 15)} You already have ${nShop} of these</div><div class="small mute">Look for the green tags below. Pull them from the Shop or reserved leftovers first, then tap Edit to take them off before sending.</div>${shopLoc() ? `<button class="btn sm block" data-a="xfer" data-from="${shopLoc().id}" data-to="${r.locId || ''}">${ic('truck', 16)}Move from Shop</button>` : ''}</div>`;
   const B = (a, l, cls = '', i = '') => `<button class="btn ${cls}" data-a="${a}" data-id="${id}">${i ? ic(i, 18) : ''}${l}</button>`;
   const acts = [];
   if (!r.deleted) {
@@ -960,19 +1048,23 @@ function sheetReq(id) {
 function approve(id) {
   const r = D().requests[id]; if (!r || r.status === 'approved') return;
   store.patch('requests', id, {status: 'approved', updatedAt: Date.now(), holdReason: ''}, logE('Approved'));
+  const who = team().find(t => t.id === r.byId); if (who) pushTo([who], `Approved: #${r.ref}`, `${r.jobName} · ${r.items.length} items`, 'white_check_mark');
 }
-function receive(id, got) {
+function receive(id, got, quiet) {
   const r = D().requests[id], u = me(), now = Date.now();
   const missing = r.items.filter(i => !got.includes(i.id));
+  const dd = S.recvDest[id] || (r.kind === 'restock' ? {mode: 'loc', locId: r.locId} : {mode: 'job'});
+  if (dd.mode === 'loc' && dd.locId && D().locations[dd.locId]) r.items.filter(i => got.includes(i.id)).forEach(i => locAdd(dd.locId, i, +i.qty, `#${r.ref} checked in: ${qtyStr(i, true)} ${i.name}`));
   store.patch('requests', id, {status: 'received', updatedAt: now, received: {at: now, by: u.name, missing: missing.map(i => ({name: i.name, qty: i.qty, unit: i.unit}))}}, logE(missing.length ? `Picked up. ${missing.length} item${missing.length > 1 ? 's' : ''} missing` : 'Picked up everything'));
-  delete S.recv[id];
-  closeSheet();
+  delete S.recv[id]; delete S.recvDest[id];
+  if (!quiet) closeSheet();
   if (missing.length) {
-    const nr = {id: uid(), ref: mkRef(), jobId: r.jobId, jobName: r.jobName, by: u.name, byId: u.id, items: missing.map(i => ({...clone(i), id: uid()})), need: {date: today(), slot: 'ASAP'}, delivery: r.delivery, urgent: true, notes: `Missing from #${r.ref}`, photos: [], status: 'approved', createdAt: now, updatedAt: now, log: [{t: now, who: u.name, a: `Auto re-order: ${missing.length} item${missing.length > 1 ? 's' : ''} short on #${r.ref}`}]};
+    const nr = {id: uid(), ref: mkRef(), kind: r.kind || '', locId: r.locId || '', jobId: r.jobId, jobName: r.jobName, by: u.name, byId: u.id, items: missing.map(i => ({...clone(i), id: uid()})), need: {date: today(), slot: 'ASAP'}, delivery: r.delivery, urgent: r.kind !== 'restock', notes: `Missing from #${r.ref}`, photos: [], status: 'approved', createdAt: now, updatedAt: now, log: [{t: now, who: u.name, a: `Auto re-order: ${missing.length} item${missing.length > 1 ? 's' : ''} short on #${r.ref}`}]};
     store.put('requests', nr.id, nr);
-    toast(`${missing.length} missing item${missing.length > 1 ? 's' : ''} re-ordered as #${nr.ref}`);
-  } else toast('Checked in. Nice.');
-  render();
+    if (!quiet) toast(`${missing.length} missing item${missing.length > 1 ? 's' : ''} re-ordered as #${nr.ref}`);
+  } else if (!quiet) toast(dd.mode === 'loc' ? `Checked in and added to ${(D().locations[dd.locId] || {}).name || 'stock'}` : 'Checked in. Nice.');
+  if (!quiet) render();
+  return missing.length;
 }
 
 /* ---------------- new / edit request ---------------- */
@@ -996,7 +1088,7 @@ function itemRow(i) {
   return `<div class="irow"><div class="row"><input class="iname" data-f="iname" data-id="${i.id}" value="${esc(i.name)}" aria-label="Item"><button class="iconbtn" data-a="idel" data-id="${i.id}" aria-label="Remove">${ic('trash', 18)}</button></div>
   <div class="row" style="margin-top:8px"><div class="step"><button data-a="qty" data-d="-1" data-id="${i.id}" aria-label="Less">−</button><input data-f="iqty" data-id="${i.id}" inputmode="decimal" value="${fmtNum(i.qty)}" aria-label="Quantity"><button data-a="qty" data-d="1" data-id="${i.id}" aria-label="More">+</button></div>
   <select class="unit" data-f="iunit" data-id="${i.id}" aria-label="Unit">${UNITS.map(u => `<option ${u === i.unit ? 'selected' : ''}>${u}</option>`).join('')}</select>
-  <input class="inote" data-f="inote" data-id="${i.id}" value="${esc(i.note || '')}" placeholder="Note"></div></div>`;
+  <input class="inote" data-f="inote" data-id="${i.id}" value="${esc(i.note || '')}" placeholder="Note"></div>${(() => { const a = availOf(i.name, i.unit); return a.length ? `<div class="tiny" style="margin-top:8px;color:var(--green);font-weight:600">${ic('check', 12)} You have ${a.slice(0, 3).map(x => `${fmtNum(x.q)} ${x.shop ? 'in the Shop' : x.res ? 'reserved' : 'on ' + esc(x.n)}`).join(', ')}</div>` : ''; })()}</div>`;
 }
 function tileFor(ci, ii, it, fav) {
   const opts = it.o.map(o => o[1].length + ' ' + o[0].toLowerCase() + (o[1].length > 1 && !/s$/.test(o[0]) ? 's' : '')).join(' · ');
@@ -1051,7 +1143,17 @@ function vNew() {
   <div class="photos" style="margin-top:10px">${d.photos.map((p, i) => `<div class="ph"><img src="${p}" alt=""><button data-a="phdel" data-i="${i}" aria-label="Remove photo">${ic('x', 14)}</button></div>`).join('')}${d.photos.length < 3 ? `<label class="ph add">${ic('cam', 22)}<span class="small">Add photo</span><input type="file" accept="image/*" data-f="photo" hidden></label>` : ''}</div>
   <div class="small mute" style="margin-top:8px">Snap a handwritten list, a label, or the part you need matched.</div></div></details>
   <div style="height:80px"></div></div>
-  <div class="submitbar"><button class="btn pri block big" data-a="submit">${ic('send', 19)}${d.editingId ? 'Save changes' : 'Send request'}${n ? ` · ${n} item${n > 1 ? 's' : ''}` : ''}</button></div>`;
+  <div class="submitbar"><button class="btn pri block big" data-a="review">${ic('list', 19)}${n ? `Review my list · ${n} item${n > 1 ? 's' : ''}` : 'Review my list'}</button></div>`;
+}
+function sheetReview() {
+  const d = S.draft, n = d.items.length, job = D().jobs[d.jobId];
+  return `<div class="row"><h2 class="disp h2 f1">Check your list</h2><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  <div class="small mute" style="margin-top:4px">Look it over. Fix anything here, then send.</div>
+  ${job ? `<div class="metas"><div><span>Job</span><b class="ell" style="display:block">${esc(job.name)}</b></div><div><span>Needed</span><b>${needLabel(d.need)}</b></div><div><span>How</span><b>${d.delivery === 'deliver' ? 'Deliver' : 'Pickup'}${d.urgent ? ' · urgent' : ''}</b></div></div>` : `<div class="alert">${ic('x', 16)} Pick a job first (step 1 at the top).</div>`}
+  <div class="lbl">${n} item${n === 1 ? '' : 's'}</div>
+  ${n ? `<div class="ilist2">${d.items.map(i => `<div class="sitem"><div class="f1"><b>${esc(i.name)}</b>${i.note ? `<div class="tiny mute">${esc(i.note)}</div>` : ''}<div class="tiny mute">${esc(i.unit)}</div></div><div class="step sm"><button data-a="qty" data-d="-1" data-id="${i.id}" aria-label="Less">−</button><input data-f="iqty" data-id="${i.id}" inputmode="decimal" value="${fmtNum(i.qty)}" aria-label="Quantity"><button data-a="qty" data-d="1" data-id="${i.id}" aria-label="More">+</button></div><button class="iconbtn" style="width:36px;height:36px" data-a="idel" data-id="${i.id}" aria-label="Remove">${ic('trash', 16)}</button></div>`).join('')}</div>` : '<div class="empty small">Your list is empty.</div>'}
+  ${d.notes ? `<div class="lbl">Notes</div><div class="note small">${esc(d.notes)}</div>` : ''}
+  <div class="grid2" style="margin-top:16px"><button class="btn" data-a="close">${ic('plus', 18)}Add more</button><button class="btn pri" data-a="submit" ${n && job ? '' : 'disabled'}>${ic('send', 18)}${d.editingId ? 'Save' : 'Send it'}</button></div>`;
 }
 function sheetPick() {
   const p = S.pick, c = CAT_ALL()[p.ci], it = c.items[p.ii];
@@ -1060,7 +1162,7 @@ function sheetPick() {
   const qs = p.unit === 'ft' ? [25, 50, 100, 250, 500, 1000] : p.unit === 'sticks' ? [1, 5, 10, 20, 50, 100] : [1, 2, 5, 10, 25, 50];
   return `<div class="row"><div class="f1"><div class="small mute">${esc(c.label)}</div><h2 class="disp h2">${esc(it.n)}</h2></div><button class="iconbtn ${fav ? 'on' : ''}" data-a="fav" aria-label="Favorite">${ic('star', 18)}</button><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
   ${it.o.map((o, gi) => `<div class="lbl">${esc(o[0])}</div><div class="chips wrap">${o[1].map(v => `<button class="chip ${p.sel[gi] === v ? 'on' : ''}" data-a="pksel" data-g="${gi}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`).join('')}
-  <div class="lbl">How many?</div>
+  <div class="lbl">${S.pickTarget ? 'How many when the truck is full?' : 'How many?'}</div>
   <div class="row"><div class="step big"><button data-a="pkq" data-d="-1">−</button><input data-f="pkqty" inputmode="decimal" value="${fmtNum(p.qty)}" aria-label="Quantity"><button data-a="pkq" data-d="1">+</button></div><select class="unit" data-f="pkunit" aria-label="Unit">${UNITS.map(u => `<option ${u === p.unit ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
   <div class="chips wrap" style="margin-top:10px">${qs.map(q => `<button class="chip ${+p.qty === q ? 'on' : ''}" data-a="pkset" data-q="${q}">${q}</button>`).join('')}</div>
   <input data-f="pknote" value="${esc(p.note || '')}" placeholder="Note (brand, color, anything)" style="margin-top:12px">
@@ -1069,7 +1171,7 @@ function sheetPick() {
 }
 function submitDraft() {
   const d = S.draft, u = me(), now = Date.now();
-  if (!d.jobId || !D().jobs[d.jobId]) { toast('Pick a job first'); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+  if (!d.jobId || !D().jobs[d.jobId]) { toast('Pick a job first'); scrollTopMain(true); return; }
   const pending = $('#qt') && $('#qt').value.trim();
   if (pending) { parseList(pending).forEach(addItem); d.text = ''; }
   const items = d.items.filter(i => String(i.name).trim() && +i.qty > 0).map(i => ({...i, name: String(i.name).trim(), qty: +i.qty}));
@@ -1085,9 +1187,11 @@ function submitDraft() {
     const r = {id: uid(), ref: mkRef(), jobId: d.jobId, jobName: job.name, by: u.name, byId: u.id, items, need: d.need, delivery: d.delivery, urgent: d.urgent, notes: d.notes.trim(), photos: d.photos, status: auto ? 'approved' : 'new', createdAt: now, updatedAt: now, log: [{t: now, who: u.name, a: `Requested ${items.length} item${items.length > 1 ? 's' : ''}${auto ? ' (auto-approved)' : ''}`}]};
     store.put('requests', r.id, r);
     notifyNewEmail(r);
+    if (r.status === 'new') pushTo(team().filter(m => can('approve', m)), `New request from ${u.name}`, `${r.jobName} · ${items.length} item${items.length > 1 ? 's' : ''}${r.urgent ? ' · URGENT' : ''}`, r.urgent ? 'rotating_light' : 'zap');
+    else pushTo(runners(), `Ready to send: ${r.jobName}`, `${u.name} added ${items.length} item${items.length > 1 ? 's' : ''}`, 'zap');
     toast(auto ? `#${r.ref} saved and ready to send` : `Request #${r.ref} sent to the office`);
   }
-  S.draft = null; ls.del('mr-draft'); S.view = 'home'; window.scrollTo(0, 0); render();
+  S.draft = null; ls.del('mr-draft'); closeSheet(); S.view = 'home'; scrollTopMain(); render();
 }
 
 /* ---------------- voice ---------------- */
@@ -1125,34 +1229,41 @@ function recipUI() {
 }
 const sendBtns = () => `<div class="sendgrid"><button class="btn pri" data-a="dosend" data-m="text">${ic('msg', 18)}Text</button><button class="btn pri" data-a="dosend" data-m="email">${ic('mail', 18)}Email</button><button class="btn pri wide" data-a="dosend" data-m="both">${ic('send', 18)}Text + Email</button><button class="btn" data-a="dosend" data-m="copy">${ic('copy', 18)}Copy</button><button class="btn" data-a="dosend" data-m="print">${ic('print', 18)}Print / PDF</button></div>
   <p class="small mute">Text opens your Messages app with the order filled in, from your own number. Email ${emailOn() ? 'goes out automatically.' : 'opens your mail app ready to send.'}</p>`;
+const restockApproved = () => reqs().filter(r => r.kind === 'restock' && r.status === 'approved');
+const jobLabel = id => id === '__stock' ? 'Truck restock' : (D().jobs[id] || {}).name || '(job)';
 function openSend(jobId) {
   const rs = reqs().filter(r => r.jobId === jobId && r.status === 'approved');
-  S.send = {jobId, sel: new Set(rs.map(r => r.id)), to: defaultTo(), note: '', ref: mkRef()};
+  const extra = jobId === '__stock' ? [] : restockApproved();
+  S.send = {jobId, sel: new Set([...rs, ...extra].map(r => r.id)), to: defaultTo(), note: '', ref: mkRef()};
   showSheet(sheetSend(), 'send');
 }
 function buildOrder() {
-  const s = S.send, job = D().jobs[s.jobId] || {name: '(job)'};
+  const s = S.send, job = D().jobs[s.jobId] || {name: jobLabel(s.jobId)};
   const rs = [...s.sel].map(id => D().requests[id]).filter(r => r && !r.deleted && r.status === 'approved');
   const map = new Map();
   rs.forEach(r => r.items.forEach(i => {
-    const k = norm(i.name) + '|' + i.unit, e = map.get(k);
-    if (e) { e.qty += +i.qty; if (i.note && !e.note.includes(i.note)) e.note = (e.note ? e.note + '; ' : '') + i.note; }
-    else map.set(k, {name: i.name, unit: i.unit, qty: +i.qty, note: i.note || ''});
+    const rest = r.kind === 'restock' && s.jobId !== '__stock';
+    const k = (rest ? 'R:' : '') + norm(i.name) + '|' + i.unit, e = map.get(k);
+    const note = rest ? 'truck stock' : (s.jobId === '__stock' ? 'for ' + ((D().locations[r.locId] || {}).name || 'stock') : '');
+    if (e) { e.qty += +i.qty; [i.note, note].filter(Boolean).forEach(nn => { if (!e.note.includes(nn)) e.note = (e.note ? e.note + '; ' : '') + nn; }); }
+    else map.set(k, {name: i.name, unit: i.unit, qty: +i.qty, note: [i.note, note].filter(Boolean).join('; ')});
   }));
   const need = rs.map(r => r.need).sort((a, b) => needKey(a).localeCompare(needKey(b)))[0] || null;
   const order = {id: uid(), ref: s.ref, jobId: s.jobId, jobName: job.name, po: job.po || '', requestIds: rs.map(r => r.id), items: [...map.values()], need, delivery: rs.some(r => r.delivery === 'deliver') ? 'deliver' : 'pickup', urgent: rs.some(r => r.urgent), note: s.note.trim(), reqNotes: rs.filter(r => r.notes).map(r => `${r.by}: ${r.notes}`), requesters: [...new Set(rs.map(r => r.by))], sentBy: me().name, sentAt: Date.now()};
   return {order, job, rs};
 }
 function sheetSend() {
-  const s = S.send, job = D().jobs[s.jobId] || {};
+  const s = S.send, job = D().jobs[s.jobId] || {name: jobLabel(s.jobId)};
   const rs = reqs().filter(r => r.jobId === s.jobId && r.status === 'approved');
+  const extra = s.jobId === '__stock' ? [] : restockApproved();
   if (!rs.length) return `<div class="row"><h2 class="disp h2 f1">${esc(job.name)}</h2><button class="iconbtn" data-a="close">${ic('x')}</button></div><div class="empty">Nothing approved for this job right now.</div>`;
   const {order} = buildOrder();
   return `<div class="row"><div class="f1"><div class="ref">ORDER #${esc(s.ref)}${job.po ? ' · PO ' + esc(job.po) : ''}</div><h2 class="disp h2" style="font-size:26px">${esc(job.name)}</h2></div><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
   <div class="lbl">Requests in this order</div>
-  ${rs.map(r => `<label class="check"><input type="checkbox" data-f="sendreq" value="${r.id}" ${s.sel.has(r.id) ? 'checked' : ''}><div class="f1"><b>#${esc(r.ref)}</b> ${esc(r.by)}${r.urgent ? ' <span class="pill urg">URGENT</span>' : ''}<div class="small mute">${r.items.length} items · ${needLabel(r.need)} · ${r.delivery === 'deliver' ? 'Deliver' : 'Pickup'}</div></div></label>`).join('')}
+  ${rs.map(r => `<label class="check"><input type="checkbox" data-f="sendreq" value="${r.id}" ${s.sel.has(r.id) ? 'checked' : ''}><div class="f1"><b>#${esc(r.ref)}</b> ${esc(r.kind === 'restock' ? r.jobName.replace('Restock · ', '') : r.by)}${r.urgent ? ' <span class="pill urg">URGENT</span>' : ''}<div class="small mute">${r.items.length} items · ${needLabel(r.need)} · ${r.delivery === 'deliver' ? 'Deliver' : 'Pickup'}</div></div></label>`).join('')}
+  ${extra.length ? `<div class="lbl">${ic('truck', 14)} Add truck restock to this order too?</div>` + extra.map(r => `<label class="check"><input type="checkbox" data-f="sendreq" value="${r.id}" ${s.sel.has(r.id) ? 'checked' : ''}><div class="f1"><b>${esc(r.jobName.replace('Restock · ', ''))}</b> <span class="pill st-rs">Restock</span><div class="small mute">${r.items.length} items</div></div></label>`).join('') : ''}
   <div class="lbl">Combined order · ${order.items.length} line${order.items.length === 1 ? '' : 's'} (matching items are added together)</div>
-  <div class="ilist2">${order.items.map(i => `<div class="li"><b class="q">${esc(qtyStr(i, true))}</b><span>${esc(i.name)}${i.note ? `<span class="small mute"> · ${esc(i.note)}</span>` : ''}${shopTag(i.name)}</span></div>`).join('') || '<div class="li mute">Nothing selected</div>'}</div>
+  <div class="ilist2">${order.items.map(i => `<div class="li"><b class="q">${esc(qtyStr(i, true))}</b><span>${esc(i.name)}${i.note ? `<span class="small mute"> · ${esc(i.note)}</span>` : ''}${availTag(i.name, i.unit)}</span></div>`).join('') || '<div class="li mute">Nothing selected</div>'}</div>
   <div class="metas"><div><span>Needed</span><b>${needLabel(order.need)}</b></div><div><span>How</span><b>${order.delivery === 'deliver' ? 'Deliver' : 'Pickup'}</b></div><div><span>Urgent</span><b>${order.urgent ? 'Yes' : 'No'}</b></div></div>
   <div class="lbl">Note to the supply house</div><textarea data-f="sendnote" rows="2" placeholder="Call when it's ready, etc.">${esc(s.note)}</textarea>
   <div class="lbl">Send to</div>${recipUI()}
@@ -1236,6 +1347,8 @@ function doSend(m) {
   store.put('orders', order.id, order);
   list.forEach(r => store.patch('requests', r.id, {status: 'ordered', orderId: order.id, updatedAt: now}, logE(`Ordered on #${order.ref} via ${p.via.join(' + ')}`)));
   closeSheet(); render();
+  const reqers = [...new Set(list.map(r => r.byId))].map(id => team().find(t => t.id === id)).filter(Boolean);
+  pushTo([...new Map([...runners(), ...reqers].map(m => [m.id, m])).values()], `Order #${order.ref} sent`, `${order.jobName} · ${order.items.length} items. Open the pick list at the counter.`, 'package');
   toast(`Order #${order.ref} marked as sent`, 'Undo', () => {
     store.patch('orders', order.id, {voided: true, voidedBy: me().name, voidedAt: Date.now()});
     list.forEach(r => store.patch('requests', r.id, {status: 'approved', orderId: '', updatedAt: Date.now()}, logE(`Undid order #${order.ref}`)));
@@ -1258,6 +1371,7 @@ function sheetOrder(id) {
   <div class="lbl">Items (${o.items.length})</div>
   <div class="ilist2">${o.items.map(i => `<div class="li"><b class="q">${esc(qtyStr(i, true))}</b><span>${esc(i.name)}${i.note ? `<span class="small mute"> · ${esc(i.note)}</span>` : ''}</span></div>`).join('')}</div>
   ${o.note ? `<div class="lbl">Note</div><div class="note">${esc(o.note)}</div>` : ''}
+  ${(o.requestIds || []).some(id => D().requests[id] && D().requests[id].status === 'ordered') ? `<button class="btn navy block big" style="margin-top:14px" data-a="picklist" data-id="${o.id}">${ic('list', 20)}Open the pick list</button>` : ''}
   <div class="lbl">Requests on this order</div>
   ${(o.requestIds || []).map(rid => D().requests[rid]).filter(Boolean).map(r => `<button class="linkrow" data-a="open" data-id="${r.id}">#${esc(r.ref)} · ${esc(r.by)} <span class="f1"></span>${stPill(r.status)}</button>`).join('') || '<div class="small mute">None</div>'}
   ${can('send') ? `<div class="lbl">Send it again</div>${recipUI()}${sendBtns()}` : `<div class="acts"><button class="btn" data-a="dosend" data-m="copy">${ic('copy', 18)}Copy</button><button class="btn" data-a="dosend" data-m="print">${ic('print', 18)}Print</button></div>`}
@@ -1281,9 +1395,9 @@ function vJobs() {
 }
 function jobMaterials(id) {
   const map = new Map();
-  reqs().filter(r => r.jobId === id && (r.status === 'ordered' || r.status === 'received')).forEach(r => r.items.forEach(i => {
-    const k = norm(i.name) + '|' + i.unit, e = map.get(k); if (e) e.qty += +i.qty; else map.set(k, {name: i.name, unit: i.unit, qty: +i.qty});
-  }));
+  const add = i => { const k = norm(i.name) + '|' + i.unit, e = map.get(k); if (e) e.qty += +i.qty; else map.set(k, {name: i.name, unit: i.unit, qty: +i.qty}); };
+  reqs().filter(r => r.jobId === id && (r.status === 'ordered' || r.status === 'received')).forEach(r => r.items.forEach(add));
+  runs().filter(p => p.jobId === id).forEach(p => p.items.forEach(add));
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 function sheetJob(id) {
@@ -1294,12 +1408,13 @@ function sheetJob(id) {
   return `<div class="row"><div class="f1">${j.po ? `<div class="ref">JOB # ${esc(j.po)}</div>` : ''}<h2 class="disp h2" style="font-size:26px">${esc(j.name)}</h2></div><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
   ${j.address ? `<a class="small link" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(j.address)}">${ic('pin', 14)} ${esc(j.address)}</a>` : ''}
   ${j.notes ? `<div class="note small" style="margin-top:10px">${esc(j.notes)}</div>` : ''}
-  <div class="acts"><button class="btn pri" data-a="reqforjob" data-id="${id}">${ic('plus', 18)}New request</button>${can('jobs') ? `<button class="btn" data-a="jobedit" data-id="${id}">${ic('edit', 18)}Edit</button><button class="btn" data-a="jobarch" data-id="${id}">${j.active === false ? 'Reopen job' : 'Archive job'}</button>` : ''}</div>
-  <button class="btn block" style="margin-top:8px" data-a="jobprint" data-id="${id}">${ic('print', 18)}Print job material report</button>
+  <div class="acts"><button class="btn pri" data-a="reqforjob" data-id="${id}">${ic('plus', 18)}New request</button>${can('jobs') ? `<button class="btn" data-a="jobedit" data-id="${id}">${ic('edit', 18)}Edit</button><button class="btn" data-a="jobarch" data-id="${id}">${j.active === false ? 'Reopen job' : 'Job is done'}</button>` : ''}</div>
+  <div class="grid2" style="margin-top:8px"><button class="btn" data-a="leftnew" data-job="${id}">${ic('redo', 18)}Log leftovers</button><button class="btn" data-a="jobprint" data-id="${id}">${ic('print', 18)}Print report</button></div>
+  ${(() => { const res = leftoversReserved().filter(x => x.destId === id); return res.length ? `<div class="next grn" style="margin-top:12px"><div class="t" style="font-size:14px">${ic('check', 15)} Leftovers saved for this job</div>${res.map(x => `<div class="row" style="margin-top:6px"><span class="f1 small"><b>${esc(qtyStr(x, true))}</b> ${esc(x.name)} <span class="mute">from ${esc(D().leftovers[x.lid].jobName)}</span></span><button class="btn sm" data-a="resused" data-lid="${x.lid}" data-id="${x.id}">Used it</button></div>`).join('')}<div class="tiny mute" style="margin-top:6px">Use these before ordering new.</div></div>` : ''; })()}
   <div class="lbl">Open requests (${open.length})</div>${open.length ? open.map(r => miniCard(r)).join('') : '<div class="small mute">Nothing open.</div>'}
   ${(() => { const rn = runs().filter(p => p.jobId === id).sort((a, b) => b.at - a.at); return rn.length ? `<div class="lbl">Supply runs (${rn.length})</div>` + rn.map(runCard).join('') : ''; })()}
-  <div class="row"><div class="lbl f1">Material sent to this job (${mat.length} lines)</div>${mat.length && isOffice(me()) ? `<button class="btn sm ghost" data-a="jobcsv" data-id="${id}">${ic('download', 15)}CSV</button>` : ''}</div>
-  ${mat.length ? `<div class="ilist2"><table class="t">${mat.map(i => `<tr><td class="num" style="color:var(--y);font-weight:700">${esc(qtyStr(i, true))}</td><td>${esc(i.name)}</td></tr>`).join('')}</table></div>` : '<div class="small mute">Nothing ordered yet.</div>'}`;
+  <div class="row"><div class="lbl f1">Material for this job (${mat.length} lines)</div>${mat.length && isOffice(me()) ? `<button class="btn sm ghost" data-a="jobcsv" data-id="${id}">${ic('download', 15)}CSV</button>` : ''}</div>
+  ${(() => { const left = leftQtyByJob(id), cr = jobCredit(id), rt = runs().filter(p => p.jobId === id).reduce((a, p) => a + (parseFloat(String(p.total).replace(/[^\d.]/g, '')) || 0), 0); return (mat.length ? `<div class="ilist2"><table class="t"><tr><th>Item</th><th class="num">Sent</th><th class="num">Left</th><th class="num">Used</th></tr>${mat.map(i => { const l = left.get(keyOf(i.name, i.unit)) || 0; return `<tr><td>${esc(i.name)} <span class="tiny mute">${esc(i.unit)}</span></td><td class="num">${fmtNum(i.qty)}</td><td class="num ${l ? 'warn' : 'mute'}">${l ? fmtNum(l) : '-'}</td><td class="num" style="font-weight:800">${fmtNum(Math.max(0, i.qty - l))}</td></tr>`; }).join('')}</table></div>` : '<div class="small mute">Nothing ordered yet.</div>') + (rt || cr ? `<div class="metas"><div><span>Bought by crew</span><b>${rt ? '$' + rt.toFixed(2) : '-'}</b></div><div><span>Return credits</span><b class="grn">${cr ? '−$' + cr.toFixed(2) : '-'}</b></div><div><span>Net receipts</span><b>$${(rt - cr).toFixed(2)}</b></div></div>` : ''); })()}`;
 }
 function openJobEdit(id, fromDraft) {
   const j = id ? D().jobs[id] : {name: '', address: '', notes: '', po: ''};
@@ -1362,6 +1477,234 @@ function jobReport(id) {
   <p style="font-size:11px;color:#888;margin-top:18px">Generated by LoadOut</p></div>`;
 }
 
+/* ================= TRUCK STOCK ================= */
+function hashStr(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+const keyOf = (name, unit) => 'k' + hashStr(norm(name) + '|' + (unit || 'ea'));
+const locs = () => Object.values(D().locations || {}).filter(l => !l.deleted).sort((a, b) => (a.type === 'shop') - (b.type === 'shop') || a.name.localeCompare(b.name));
+const trucks = () => locs().filter(l => l.type === 'truck');
+const shopLoc = () => locs().find(l => l.type === 'shop');
+const myTruck = (u = me()) => u && trucks().find(l => l.driverId === u.id);
+const lItems = l => Object.values((l && l.items) || {}).filter(i => i && !i.removed);
+function lvl(it) { const c = +it.count || 0, f = +it.full || 0, r = +it.reorder || 0; if (it.low || (f > 0 && c <= r)) return 'red'; if (f > 0 && c < f) return 'yellow'; return 'green'; }
+const pctOf = it => { const f = +it.full || 0; return f ? Math.min(100, Math.round((+it.count || 0) / f * 100)) : 100; };
+function locPct(l) { let a = 0, b = 0; lItems(l).forEach(i => { if (+i.full > 0) { a += Math.min(+i.count || 0, +i.full); b += +i.full; } }); return b ? Math.round(a / b * 100) : 100; }
+const pctCls = p => p >= 90 ? 'lv-green' : p >= 60 ? 'lv-yellow' : 'lv-red';
+const lowCount = l => lItems(l).filter(i => lvl(i) === 'red').length;
+const mkey = () => today().slice(0, 7);
+function locSet(locId, key, fields, log) { const f = {updatedAt: Date.now()}; for (const [k, v] of Object.entries(fields)) f[`items.${key}.${k}`] = v; store.patch('locations', locId, f, log ? logE(log) : null); }
+function locAdd(locId, item, qty, why) {
+  const L = D().locations[locId]; if (!L || !(+qty > 0)) return;
+  const k = keyOf(item.name, item.unit), ex = L.items && L.items[k];
+  if (ex && !ex.removed) locSet(locId, k, {count: (+ex.count || 0) + (+qty), low: false}, why);
+  else store.patch('locations', locId, {[`items.${k}`]: {key: k, name: item.name, unit: item.unit || 'ea', full: (ex && ex.full) || 0, reorder: (ex && ex.reorder) || 0, count: +qty, low: false, since: Date.now()}, updatedAt: Date.now()}, why ? logE(why) : null);
+}
+function ensureShop() { if (settings() && !Object.values(D().locations || {}).some(l => l.type === 'shop')) store.put('locations', 'shop', {id: 'shop', name: 'Shop', type: 'shop', items: {}, createdAt: Date.now(), log: []}); }
+function checkRestock(locId) {
+  const L = D().locations[locId]; if (!L) return;
+  const transit = new Set();
+  reqs().filter(r => r.kind === 'restock' && r.locId === locId && r.status === 'ordered').forEach(r => r.items.forEach(i => transit.add(keyOf(i.name, i.unit))));
+  const need = lItems(L).filter(it => +it.full > 0 && (it.low || +it.count <= +it.reorder) && +it.full > +it.count && !transit.has(it.key)).map(it => ({id: uid(), name: it.name, unit: it.unit, qty: +it.full - (+it.count || 0), note: ''}));
+  if (!need.length) return;
+  const open = reqs().find(r => r.kind === 'restock' && r.locId === locId && ['new', 'hold', 'approved'].includes(r.status));
+  if (open) {
+    const map = new Map(open.items.map(i => [keyOf(i.name, i.unit), i])); let changed = false;
+    need.forEach(n => { const k = keyOf(n.name, n.unit), e = map.get(k); if (e) { if (+e.qty < n.qty) { e.qty = n.qty; changed = true; } } else { map.set(k, n); changed = true; } });
+    if (changed) store.patch('requests', open.id, {items: [...map.values()], updatedAt: Date.now()}, {t: Date.now(), who: 'LoadOut', a: 'Restock list updated'});
+    return;
+  }
+  const now = Date.now(), u = me();
+  const r = {id: uid(), ref: mkRef(), kind: 'restock', locId, jobId: '__stock', jobName: 'Restock · ' + L.name, by: u ? u.name : 'LoadOut', byId: u ? u.id : '', items: need, need: {date: dstr(now + 2 * 864e5), slot: 'Any'}, delivery: 'pickup', urgent: false, notes: 'Auto restock: items at or below their reorder point', photos: [], status: 'new', createdAt: now, updatedAt: now, log: [{t: now, who: 'LoadOut', a: `Auto restock for ${L.name}: ${need.length} item${need.length > 1 ? 's' : ''}`}]};
+  store.put('requests', r.id, r);
+  pushTo(team().filter(m => can('approve', m)), `${L.name} needs restock`, `${need.length} item${need.length > 1 ? 's' : ''} hit the reorder point`, 'truck');
+}
+function availOf(name, unit, excl) {
+  const k = keyOf(name, unit), out = [];
+  locs().forEach(l => { if (l.id === excl) return; const i = l.items && l.items[k]; if (i && !i.removed && +i.count > 0) out.push({n: l.type === 'shop' ? 'Shop' : l.name, q: +i.count, shop: l.type === 'shop'}); });
+  leftoversReserved().forEach(x => { if (keyOf(x.name, x.unit) === k) out.push({n: 'Reserved', q: +x.qty, res: true}); });
+  return out.sort((a, b) => (b.shop || b.res ? 1 : 0) - (a.shop || a.res ? 1 : 0));
+}
+const availTag = (name, unit, excl) => { const a = availOf(name, unit, excl); return a.length ? ` <span class="avail">${ic('check', 12)}${a.slice(0, 2).map(x => `${esc(x.n)} ${fmtNum(x.q)}`).join(' · ')}${a.length > 2 ? ' +' + (a.length - 2) : ''}</span>` : ''; };
+
+function vStock() {
+  const u = me(), office = isOffice(u), all = locs();
+  if (!S.loc || (S.loc !== 'fleet' && !D().locations[S.loc])) S.loc = (myTruck() && myTruck().id) || (office ? 'fleet' : (shopLoc() || {}).id) || 'fleet';
+  let html = `<div class="row"><h1 class="disp h1 f1">Stock</h1>${office ? `<button class="btn sm" data-a="go" data-v="returns">${ic('redo', 16)}Returns</button>` : ''}</div>
+  <div class="chips" style="margin:8px -16px 4px">${office ? `<button class="chip ${S.loc === 'fleet' ? 'on' : ''}" data-a="loc" data-id="fleet">${ic('board', 14)}All trucks</button>` : ''}${all.map(l => `<button class="chip ${S.loc === l.id ? 'on' : ''}" data-a="loc" data-id="${l.id}">${esc(l.name)}${lowCount(l) ? `<span class="n" style="background:var(--redb);color:var(--red)">${lowCount(l)}</span>` : ''}</button>`).join('')}${office ? `<button class="chip" data-a="addtruck">${ic('plus', 14)}Add truck</button>` : ''}</div>`;
+  if (S.loc === 'fleet') return html + vFleet();
+  return html + vLoc(D().locations[S.loc]);
+}
+function vFleet() {
+  const ts = locs(), low = [];
+  ts.forEach(l => lItems(l).forEach(i => { if (lvl(i) === 'red') low.push({l, i}); }));
+  if (!trucks().length) return `<div class="allgood"><div class="ok">${ic('truck', 26)}</div><b style="color:var(--text)">Set up your trucks</b><div class="small" style="margin:4px 0 12px">1. Build the Standard truck list. 2. Add each truck. 3. Drivers do a quick count.</div><div class="grid2"><button class="btn" data-a="stockedit" data-id="template">${ic('list', 16)}Standard list</button><button class="btn pri" data-a="addtruck">${ic('plus', 16)}Add a truck</button></div></div>`;
+  return `<div class="fleet" style="margin-top:10px">${ts.map(l => { const p = locPct(l), lc = lowCount(l), drv = team().find(t => t.id === l.driverId); return `<button class="tcard" data-a="loc" data-id="${l.id}"><div class="row"><b class="f1 ell">${esc(l.name)}</b></div><div class="small mute ell">${drv ? esc(drv.name) : l.type === 'shop' ? 'Shop stock' : 'No driver'}</div><div class="pct" style="margin-top:8px">${p}%</div><div class="lvl"><i class="${pctCls(p)}" style="width:${p}%"></i></div><div class="tiny mute" style="margin-top:6px">${lc ? `<span class="red">${lc} low</span> · ` : ''}${l.type === 'shop' ? lItems(l).length + ' items' : l.lastCount ? 'counted ' + ago(l.lastCount) : 'never counted'}</div></button>`; }).join('')}</div>
+  <div class="sec">Low across the fleet <span class="n">${low.length}</span></div>
+  ${low.length ? `<div class="panel" style="margin-top:0;padding:0">${low.sort((a, b) => a.i.name.localeCompare(b.i.name)).map(({l, i}) => `<div class="sitem"><div class="f1"><b>${esc(i.name)}</b><div class="small mute">${esc(l.name)}${i.low ? ' · flagged low' : ''}</div></div><span class="cnt red">${fmtNum(i.count)}${+i.full ? ' / ' + fmtNum(i.full) : ''}</span></div>`).join('')}</div>` : `<div class="small mute">Every truck is above its reorder point.</div>`}
+  <div class="grid2" style="margin-top:14px"><button class="btn" data-a="stockedit" data-id="template">${ic('list', 16)}Standard truck list</button><button class="btn" data-a="xfer">${ic('truck', 16)}Move material</button></div>`;
+}
+function vLoc(L) {
+  const u = me(), office = isOffice(u), mine = L.driverId === u.id;
+  const order = {red: 0, yellow: 1, green: 2};
+  const its = lItems(L).sort((a, b) => order[lvl(a)] - order[lvl(b)] || a.name.localeCompare(b.name));
+  const drv = team().find(t => t.id === L.driverId), p = locPct(L);
+  const open = reqs().find(r => r.kind === 'restock' && r.locId === L.id && OPEN.includes(r.status));
+  const needCount = (mine || office) && L.type === 'truck' && its.length && (!L.lastCount || Date.now() - L.lastCount > 6 * 864e5);
+  return `<div class="panel"><div class="row"><div class="f1"><b style="font-size:18px">${esc(L.name)}</b><div class="small mute">${L.type === 'shop' ? 'Shop stock' : drv ? 'Driver: ' + esc(drv.name) : 'No driver set'} · ${L.lastCount ? 'counted ' + ago(L.lastCount) : 'never counted'}</div></div><div style="text-align:right"><div style="font-size:24px;font-weight:800">${p}%</div><div class="tiny mute">stocked</div></div></div>
+  <div class="lvl"><i class="${pctCls(p)}" style="width:${p}%"></i></div>
+  ${open ? `<button class="linkrow" data-a="open" data-id="${open.id}">${ic('redo', 16)} Restock #${esc(open.ref)} · ${open.items.length} item${open.items.length === 1 ? '' : 's'} · ${ST[open.status].l}</button>` : ''}</div>
+  ${needCount ? `<button class="big-act navy" data-a="count" data-id="${L.id}"><span class="ico">${ic('check', 24)}</span><span>${new Date().getDay() === 5 ? 'Friday 2 minute count' : 'Time for a quick count'}<small>Numbers are prefilled. Just fix what's off.</small></span></button>` : ''}
+  <div class="grid3" style="margin-top:12px"><button class="btn sm" data-a="count" data-id="${L.id}">${ic('check', 16)}Count</button><button class="btn sm" data-a="xfer" data-from="${L.id}">${ic('truck', 16)}Move</button>${office ? `<button class="btn sm" data-a="stockedit" data-id="${L.id}">${ic('edit', 16)}Edit list</button>` : `<button class="btn sm" data-a="leftnew">${ic('redo', 16)}Leftovers</button>`}</div>
+  <div class="sec">Items <span class="n">${its.length}</span></div>
+  ${its.length ? `<div class="tiny mute" style="margin:-4px 0 8px">Running out of something? Tap <b>Low</b>. It goes on the restock list.</div><div class="panel" style="margin-top:0;padding:0">${its.map(i => { const lv = lvl(i), pc = pctOf(i); return `<div class="sitem"><div class="f1"><div class="row"><b class="f1 ell">${esc(i.name)}</b><span class="cnt ${lv === 'red' ? 'red' : ''}">${fmtNum(i.count)}${+i.full ? ` / ${fmtNum(i.full)}` : ''} <span class="tiny mute">${esc(i.unit)}</span></span></div>${+i.full ? `<div class="lvl"><i class="lv-${lv}" style="width:${Math.max(4, pc)}%"></i></div>` : ''}</div><button class="lowbtn ${i.low ? 'on' : ''}" data-a="low" data-loc="${L.id}" data-k="${i.key}">${i.low ? 'Low ✓' : 'Low'}</button></div>`; }).join('')}</div>` : `<div class="empty small">${office ? 'No items yet. Tap Edit list, or copy the Standard truck list from All trucks.' : 'Nothing on this list yet.'}</div>`}
+  ${office && L.type === 'truck' ? `<button class="btn sm ghost block" style="margin-top:10px" data-a="truckedit" data-id="${L.id}">${ic('sliders', 15)}Truck name and driver</button>` : ''}`;
+}
+function vCount() {
+  const L = D().locations[S.countLoc]; if (!L) return '<div class="empty">Not found</div>';
+  if (!S.countVals) S.countVals = Object.fromEntries(lItems(L).map(i => [i.key, +i.count || 0]));
+  const its = lItems(L).sort((a, b) => a.name.localeCompare(b.name));
+  const changed = its.filter(i => +S.countVals[i.key] !== (+i.count || 0)).length;
+  return `<div id="editor"><div class="row"><button class="iconbtn" data-a="loc" data-id="${L.id}" aria-label="Back">${ic('back')}</button><h1 class="disp h1 f1">Count ${esc(L.name)}</h1></div>
+  <p class="small mute">These are the numbers LoadOut expects. Only fix what's off, then save.</p>
+  <div class="panel" style="padding:0">${its.map(i => { const diff = +S.countVals[i.key] !== (+i.count || 0); return `<div class="sitem" ${diff ? 'style="background:var(--yd)"' : ''}><div class="f1"><b>${esc(i.name)}</b><div class="tiny mute">expected ${fmtNum(i.count)} ${esc(i.unit)}${+i.full ? ' · full is ' + fmtNum(i.full) : ''}</div></div><div class="step sm"><button data-a="cq" data-k="${i.key}" data-d="-1" aria-label="Less">−</button><input data-f="cnt" data-k="${i.key}" inputmode="decimal" value="${fmtNum(S.countVals[i.key])}" aria-label="Count"><button data-a="cq" data-k="${i.key}" data-d="1" aria-label="More">+</button></div></div>`; }).join('') || '<div class="empty small">No items on this list.</div>'}</div></div>
+  <div class="submitbar"><button class="btn pri block big" data-a="countsave">${ic('check', 19)}Save count${changed ? ` · ${changed} fixed` : ' · all correct'}</button></div>`;
+}
+function stockSug(it) {
+  if (!it.since || !it.used) return null;
+  const wk = (Date.now() - it.since) / (7 * 864e5); if (wk < 3) return null;
+  const w = it.used / wk, f = Math.max(1, Math.ceil(w * 2)), r = Math.max(1, Math.ceil(w * 0.75));
+  return (f !== +it.full || r !== +it.reorder) ? {f, r, w} : null;
+}
+function vStockEdit() {
+  const id = S.editLoc, isT = id === 'template', L = isT ? null : D().locations[id];
+  const list = isT ? (settings().template || []) : lItems(L).sort((a, b) => a.name.localeCompare(b.name));
+  const sugs = isT ? 0 : list.filter(stockSug).length;
+  return `<div class="row"><button class="iconbtn" data-a="loc" data-id="${isT ? 'fleet' : id}" aria-label="Back">${ic('back')}</button><h1 class="disp h1 f1">${isT ? 'Standard truck list' : esc(L.name) + ' list'}</h1></div>
+  <p class="small mute">${isT ? 'What every truck should carry. Build it once, copy it to every truck, then tweak each one.' : '<b>Full</b> is how many should be on it. <b>Reorder at</b> is when LoadOut adds it to a restock.'}</p>
+  ${sugs ? `<div class="next blu"><div class="t">${ic('chart', 16)} ${sugs} smarter number${sugs > 1 ? 's' : ''} from real use</div><div class="small mute">Based on how fast this location actually uses each item. Full covers about 2 weeks.</div><button class="btn sm navy" data-a="sugall">Use all suggestions</button></div>` : ''}
+  <button class="btn block" style="margin-top:12px" data-a="stockadd">${ic('plus', 16)}Add item from the catalog</button>
+  <div class="panel" style="padding:0;margin-top:10px">${list.length ? list.map((it, ix) => { const k = isT ? ix : it.key, s = isT ? null : stockSug(it); return `<div class="sitem" style="display:block"><div class="row"><b class="f1">${esc(it.name)}</b><span class="tiny mute">${esc(it.unit)}</span><button class="iconbtn" style="width:34px;height:34px" data-a="stockrm" data-k="${k}" aria-label="Remove">${ic('trash', 15)}</button></div>
+  <div class="row" style="margin-top:8px"><span class="tiny mute">Full</span><input data-f="sfull" data-k="${k}" inputmode="decimal" value="${fmtNum(it.full)}" style="width:68px;padding:8px"><span class="tiny mute">Reorder at</span><input data-f="sre" data-k="${k}" inputmode="decimal" value="${fmtNum(it.reorder)}" style="width:68px;padding:8px">${!isT ? `<span class="tiny mute">$ each</span><input data-f="sprice" data-k="${k}" inputmode="decimal" value="${it.price ? fmtNum(it.price) : ''}" placeholder="opt." style="width:64px;padding:8px">` : ''}</div>
+  ${s ? `<div class="tiny row" style="margin-top:6px;color:var(--blue)">Uses about ${s.w.toFixed(1)} a week. Try full ${s.f}, reorder at ${s.r}. <button class="btn sm ghost" style="min-height:0;padding:2px 8px" data-a="sugone" data-k="${k}">Use</button></div>` : ''}</div>`; }).join('') : '<div class="empty small">Nothing on the list yet.</div>'}</div>
+  ${isT ? `<button class="btn pri block big" style="margin-top:14px" data-a="tplcopy" ${list.length ? '' : 'disabled'}>${ic('copy', 18)}Copy to every truck</button><p class="tiny mute">Adds anything missing and sets Full and Reorder at on every truck. Counts on the trucks are kept.</p>` : ''}`;
+}
+function sheetXfer() {
+  const x = S.xfer, from = D().locations[x.from], all = locs();
+  const its = from ? lItems(from).filter(i => +i.count > 0).sort((a, b) => a.name.localeCompare(b.name)) : [];
+  const opt = sel => all.map(l => `<option value="${l.id}" ${l.id === sel ? 'selected' : ''}>${esc(l.name)}</option>`).join('');
+  return `<div class="row"><h2 class="disp h2 f1">Move material</h2><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  <div class="grid2" style="margin-top:12px"><div><div class="lbl" style="margin-top:0">From</div><select data-f="xfrom">${opt(x.from)}</select></div><div><div class="lbl" style="margin-top:0">To</div><select data-f="xto">${opt(x.to)}</select></div></div>
+  <div class="lbl">How many of each</div>
+  ${its.length ? `<div class="ilist2">${its.map(i => `<div class="sitem"><div class="f1"><b>${esc(i.name)}</b><div class="tiny mute">${fmtNum(i.count)} ${esc(i.unit)} there</div></div><div class="step sm"><button data-a="xq" data-k="${i.key}" data-d="-1">−</button><input data-f="xqty" data-k="${i.key}" inputmode="decimal" value="${fmtNum(x.q[i.key] || 0)}"><button data-a="xq" data-k="${i.key}" data-d="1">+</button></div></div>`).join('')}</div>` : '<div class="small mute">Nothing in stock there.</div>'}
+  <button class="btn pri block big" style="margin-top:14px" data-a="xsave">${ic('truck', 18)}Move it</button>`;
+}
+function openXfer(from, to) {
+  const all = locs(); if (all.length < 2) return toast('Add a truck first');
+  from = from || (shopLoc() || all[0]).id;
+  to = to || ((myTruck() && myTruck().id !== from) ? myTruck().id : (all.find(l => l.id !== from) || {}).id);
+  S.xfer = {from, to, q: {}}; showSheet(sheetXfer(), 'xfer');
+}
+
+/* ================= LEFTOVERS & RETURNS ================= */
+const leftoversAll = () => Object.values(D().leftovers || {}).filter(x => !x.deleted);
+function leftoversReserved() { const out = []; leftoversAll().forEach(L => L.items.forEach(i => { if (i.dest === 'job' && i.status === 'reserved') out.push({...i, lid: L.id, jobName: (D().jobs[i.destId] || {}).name || 'a job'}); })); return out; }
+const leftPending = () => leftoversAll().map(L => ({L, n: L.items.filter(i => i.status === 'pending').length})).filter(x => x.n);
+function leftQtyByJob(jobId) { const m = new Map(); leftoversAll().filter(L => L.jobId === jobId).forEach(L => L.items.forEach(i => { const k = keyOf(i.name, i.unit); m.set(k, (m.get(k) || 0) + (+i.qty || 0)); })); return m; }
+const retItems = () => Object.values(D().returns || {}).filter(r => r.kind === 'item' && !r.deleted);
+const retTrips = () => Object.values(D().returns || {}).filter(r => r.kind === 'trip' && !r.deleted);
+const jobCredit = jobId => retTrips().reduce((a, t) => a + (+((t.jobs || {})[jobId]) || 0), 0);
+function suggestDest(item) {
+  const t = myTruck() || trucks()[0];
+  if (t) { const it = t.items && t.items[keyOf(item.name, item.unit)]; if (it && !it.removed && lvl(it) !== 'green') return {dest: 'truck', destId: t.id}; }
+  return {dest: 'return', destId: ''};
+}
+function boughtAt(jobId, it) { const k = keyOf(it.name, it.unit); let t = 0; orders().filter(o => o.jobId === jobId).forEach(o => { if (o.items.some(x => keyOf(x.name, x.unit) === k)) t = Math.max(t, o.sentAt); }); runs().filter(p => p.jobId === jobId).forEach(p => { if (p.items.some(x => keyOf(x.name, x.unit) === k)) t = Math.max(t, p.at); }); return t || Date.now(); }
+function supplyFor(jobId, it) { const k = keyOf(it.name, it.unit); const r = runs().filter(p => p.jobId === jobId && p.items.some(x => keyOf(x.name, x.unit) === k)).sort((a, b) => b.at - a.at)[0]; return (r && r.place) || (settings().supply || {}).name || 'Supply house'; }
+function startLeft(jobId) {
+  S.left = {jobId: jobId || '', photos: [], notes: '', items: []};
+  if (jobId) loadLeftItems();
+  closeSheet(); S.view = 'left'; scrollTopMain(); render();
+}
+function loadLeftItems() {
+  const d = S.left, mats = jobMaterials(d.jobId), prev = leftQtyByJob(d.jobId);
+  d.items = mats.map(m => { const k = keyOf(m.name, m.unit), avail = Math.max(0, m.qty - (prev.get(k) || 0)); return {id: uid(), name: m.name, unit: m.unit, sent: m.qty, avail, qty: 0, ...suggestDest(m)}; }).filter(i => i.avail > 0);
+}
+function destUI(i, ctx) {
+  const b = (v, l) => `<button class="${i.dest === v ? 'on' : ''}" data-a="ldest" data-ctx="${ctx}" data-id="${i.id}" data-v="${v}">${l}</button>`;
+  return `<div class="dest">${b('truck', 'To truck')}${b('shop', 'To shop')}${b('return', 'Return')}${b('job', 'Next job')}${b('later', 'Decide later')}</div>
+  ${i.dest === 'truck' ? `<select data-f="ldestid" data-ctx="${ctx}" data-id="${i.id}" style="margin-top:6px;padding:8px">${trucks().map(t => `<option value="${t.id}" ${t.id === i.destId ? 'selected' : ''}>${esc(t.name)}</option>`).join('') || '<option value="">No trucks set up</option>'}</select>` : ''}
+  ${i.dest === 'job' ? `<select data-f="ldestid" data-ctx="${ctx}" data-id="${i.id}" style="margin-top:6px;padding:8px"><option value="">Which job?</option>${Object.values(D().jobs).filter(j => j.active !== false && j.id !== (S.left || {}).jobId).sort((a, b) => a.name.localeCompare(b.name)).map(j => `<option value="${j.id}" ${j.id === i.destId ? 'selected' : ''}>${esc(j.name)}</option>`).join('')}</select>` : ''}`;
+}
+function vLeft() {
+  const d = S.left, jobs = Object.values(D().jobs).sort((a, b) => (a.active === false) - (b.active === false) || a.name.localeCompare(b.name));
+  const n = d.items.filter(i => +i.qty > 0).length;
+  return `<div id="editor"><div class="row"><button class="iconbtn" data-a="leftcancel" aria-label="Back">${ic('back')}</button><h1 class="disp h1 f1">Leftovers</h1></div>
+  <p class="small mute">Set how much is left of each item. Leave 0 if it got used. Then pick where each leftover goes.</p>
+  <label class="lbl">Job</label><select data-f="leftjob"><option value="">Pick the job…</option>${jobs.map(j => `<option value="${j.id}" ${j.id === d.jobId ? 'selected' : ''}>${esc(j.name)}${j.active === false ? ' (done)' : ''}</option>`).join('')}</select>
+  ${d.jobId ? (d.items.length ? `<div class="lbl">Everything that went to this job</div><div class="ilist2">${d.items.map(i => `<div class="sitem" style="display:block;${+i.qty > 0 ? 'background:var(--p2)' : ''}"><div class="row"><div class="f1"><b>${esc(i.name)}</b><div class="tiny mute">sent ${fmtNum(i.sent)} ${esc(i.unit)}</div></div><div class="step sm"><button data-a="lq" data-id="${i.id}" data-d="-1">−</button><input data-f="lqty" data-id="${i.id}" inputmode="decimal" value="${fmtNum(i.qty)}"><button data-a="lq" data-id="${i.id}" data-d="1">+</button></div></div>${+i.qty > 0 ? destUI(i, 'left') : ''}</div>`).join('')}</div>` : `<div class="note small" style="margin-top:12px">Nothing went to this job through LoadOut yet. Add leftovers by hand below.</div>`) : ''}
+  ${d.jobId ? `<div class="row" style="margin-top:10px"><input id="lf-add" placeholder="Add an item, e.g. 3 1/2&quot; EMT"><button class="btn sm" data-a="leftadd">${ic('plus', 16)}Add</button></div>
+  <div class="lbl">Photo (optional)</div><div class="photos">${d.photos.map((p, i) => `<div class="ph"><img src="${p}" alt=""><button data-a="lphdel" data-i="${i}" aria-label="Remove photo">${ic('x', 14)}</button></div>`).join('')}${d.photos.length < 2 ? `<label class="ph add">${ic('cam', 22)}<span class="small">Add photo</span><input type="file" accept="image/*" data-f="leftphoto" hidden></label>` : ''}</div>` : ''}
+  </div>
+  <div class="submitbar"><button class="btn pri block big" data-a="leftsave">${ic('check', 19)}Save leftovers${n ? ` · ${n} item${n > 1 ? 's' : ''}` : ''}</button></div>`;
+}
+function applyLeft(L, it) {
+  const u = me(), now = Date.now();
+  if (it.dest === 'truck' || it.dest === 'shop') {
+    const locId = it.dest === 'shop' ? (shopLoc() || {}).id : it.destId;
+    if (!locId || !D().locations[locId]) { it.status = 'pending'; return; }
+    locAdd(locId, it, it.qty, `Leftover from ${L.jobName}: ${qtyStr(it, true)} ${it.name}`);
+    it.status = 'done'; it.destName = D().locations[locId].name;
+  } else if (it.dest === 'return') {
+    const r = {id: uid(), kind: 'item', name: it.name, unit: it.unit, qty: +it.qty, jobId: L.jobId, jobName: L.jobName, supply: supplyFor(L.jobId, it), boughtAt: boughtAt(L.jobId, it), status: 'waiting', leftId: L.id, by: u.name, at: now};
+    store.put('returns', r.id, r); it.status = 'done'; it.returnId = r.id;
+  } else if (it.dest === 'job' && it.destId) { it.status = 'reserved'; it.destName = (D().jobs[it.destId] || {}).name || ''; }
+  else it.status = 'pending';
+}
+function sheetLeftDec() {
+  const d = S.ldec, L = D().leftovers[d.lid]; if (!L) return '<div class="empty">Not found</div>';
+  return `<div class="row"><div class="f1"><div class="ref">LEFTOVERS #${esc(L.ref)}</div><h2 class="disp h2">${esc(L.jobName)}</h2></div><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  <div class="small mute" style="margin-top:4px">Logged by ${esc(L.by)} ${ago(L.at)}</div>
+  ${L.photos && L.photos.length ? `<div class="photos" style="margin-top:10px">${L.photos.map(p => `<div class="ph"><img src="${p}" alt=""></div>`).join('')}</div>` : ''}
+  <div class="lbl">Needs a decision</div>
+  <div class="ilist2">${d.items.map(i => `<div class="sitem" style="display:block"><b>${esc(qtyStr(i, true))} ${esc(i.name)}</b>${destUI(i, 'dec')}</div>`).join('')}</div>
+  <button class="btn pri block big" style="margin-top:14px" data-a="decsave">${ic('check', 18)}Save decisions</button>`;
+}
+function vReturns() {
+  const win = +(settings().returnDays || 30), waiting = retItems().filter(r => r.status === 'waiting').sort((a, b) => a.boughtAt - b.boughtAt);
+  const groups = {}; waiting.forEach(r => (groups[r.supply] = groups[r.supply] || []).push(r));
+  const trips = retTrips().sort((a, b) => b.at - a.at);
+  const month = trips.filter(t => dstr(t.at).slice(0, 7) === mkey()).reduce((a, t) => a + (+t.amount || 0), 0);
+  const near = waiting.filter(r => win - Math.floor((Date.now() - r.boughtAt) / 864e5) <= 7).length;
+  S.rsel = S.rsel || new Set();
+  return `<div class="row"><button class="iconbtn" data-a="go" data-v="stock" aria-label="Back">${ic('back')}</button><h1 class="disp h1 f1">Returns</h1></div>
+  <div class="kpis" style="margin-top:10px"><div class="kpi"><b>${waiting.length}</b><span>Waiting to go back</span></div><div class="kpi"><b class="${near ? 'warn' : ''}">${near}</b><span>Near the ${win} day window</span></div><div class="kpi"><b class="grn">$${Math.round(month).toLocaleString()}</b><span>Credits this month</span></div></div>
+  ${Object.entries(groups).map(([sup, rs]) => `<div class="sec">${esc(sup)} <span class="n">${rs.length}</span></div><div class="panel" style="margin-top:0;padding:0">${rs.map(r => { const days = Math.floor((Date.now() - r.boughtAt) / 864e5), left = win - days; return `<label class="sitem" style="cursor:pointer"><input type="checkbox" data-f="rsel" value="${r.id}" ${S.rsel.has(r.id) ? 'checked' : ''} style="width:22px;height:22px;flex:none;accent-color:#16A34A"><div class="f1"><b>${esc(qtyStr(r, true))} ${esc(r.name)}</b><div class="tiny mute">${esc(r.jobName)} · bought ${days} day${days === 1 ? '' : 's'} ago</div></div><span class="pill ${left < 0 ? 'st-del' : left <= 7 ? 'st-hd' : 'st-rc'}">${left < 0 ? 'past window' : left + 'd left'}</span></label>`; }).join('')}</div>`).join('') || `<div class="allgood"><div class="ok">${ic('check', 26)}</div><b style="color:var(--text)">Nothing waiting to go back</b><div class="small">Leftovers marked "Return" show up here.</div></div>`}
+  ${waiting.length ? `<div class="small mute" style="margin-top:10px">At the counter: check what you dropped off, then tap below.</div><button class="btn pri block big" style="margin-top:8px" data-a="dropoff" ${S.rsel.size ? '' : 'disabled'}>${ic('check', 18)}Dropped off${S.rsel.size ? ' ' + S.rsel.size : ''}</button>` : ''}
+  <div class="sec">Return trips</div>${trips.slice(0, 20).map(t => `<div class="jobrow"><div class="f1"><b>${esc(t.supply)}</b><div class="small mute">${fmtDate(t.at)} · ${esc(t.by)} · ${t.itemIds.length} item${t.itemIds.length === 1 ? '' : 's'}</div></div><b class="grn">${t.amount ? '$' + fmtNum(t.amount) : 'no credit'}</b>${t.photo ? `<button class="iconbtn" data-a="tripphoto" data-id="${t.id}" aria-label="Receipt">${ic('cam', 16)}</button>` : ''}</div>`).join('') || '<div class="small mute">No returns dropped off yet.</div>'}`;
+}
+
+/* ================= RUNNER PICK LIST ================= */
+function vPick() {
+  const o = D().orders[S.pickOrder]; if (!o) return '<div class="empty">Order not found</div>';
+  const picked = o.picked || {}, n = o.items.length, got = o.items.filter((_, i) => picked[i]).length, p = n ? Math.round(got / n * 100) : 0;
+  const job = D().jobs[o.jobId] || {};
+  return `<div id="editor"><div class="row"><button class="iconbtn" data-a="go" data-v="home" aria-label="Back">${ic('back')}</button><div class="f1"><div class="ref">PICK LIST · ORDER #${esc(o.ref)}</div><h1 class="disp h1" style="margin:0">${esc(o.jobName)}</h1></div></div>
+  ${job.po ? `<div class="small mute">Job # ${esc(job.po)}</div>` : ''}
+  <div class="panel"><div class="row"><b class="f1">${got} of ${n} grabbed</b><b>${p}%</b></div><div class="lvl" style="height:10px"><i class="${p === 100 ? 'lv-green' : 'lv-yellow'}" style="width:${Math.max(3, p)}%"></i></div></div>
+  <div style="margin-top:12px">${o.items.map((i, ix) => `<label class="check ${picked[ix] ? 'done' : ''}" style="padding:16px;margin-bottom:8px"><input type="checkbox" data-f="pickck" data-i="${ix}" ${picked[ix] ? 'checked' : ''} style="width:28px;height:28px"><b class="q" style="font-size:17px">${esc(qtyStr(i, true))}</b><span class="f1" style="font-size:16px;font-weight:600">${esc(i.name)}${i.note ? `<span class="tiny mute" style="display:block;font-weight:500">${esc(i.note)}</span>` : ''}</span></label>`).join('')}</div>
+  ${o.note ? `<div class="note small">${esc(o.note)}</div>` : ''}</div>
+  <div class="submitbar"><button class="btn ${got === n ? 'ok' : 'pri'} block big" data-a="pickdone">${ic('check', 19)}${got === n ? 'All grabbed · check it in' : `Done (${n - got} missing)`}</button></div>`;
+}
+
+/* ================= LOCK SCREEN ALERTS (ntfy, free) ================= */
+function pushTo(members, title, body, tag) {
+  const u = me(), url = location.href.split('?')[0].split('#')[0];
+  members.filter(m => m && m.push && (!u || m.id !== u.id)).forEach(m => {
+    fetch('https://ntfy.sh/', {method: 'POST', body: JSON.stringify({topic: m.push, title, message: body, tags: [tag || 'zap'], click: url, priority: 4})}).catch(() => {});
+  });
+}
+const runners = () => team().filter(m => m.role === 'shop' || (isOwner(m) && can('send', m)));
+
+
 /* ---------------- owner dashboard ---------------- */
 function vOwner() {
   const days = S.range, since = Date.now() - days * 864e5;
@@ -1385,6 +1728,15 @@ function vOwner() {
   <div class="kpis"><div class="kpi"><b>${rs.length}</b><span>Requests</span></div><div class="kpi"><b>${os.length}</b><span>Orders sent</span></div><div class="kpi"><b>${lines}</b><span>Lines ordered</span></div>
   <div class="kpi"><b>${times.length ? (avg < 24 ? avg.toFixed(1) + 'h' : (avg / 24).toFixed(1) + 'd') : '-'}</b><span>Request to order</span></div><div class="kpi"><b class="${shortLines ? 'red' : ''}">${shortLines}</b><span>Items short</span></div><div class="kpi"><b>${open}</b><span>Open now</span></div><div class="kpi"><b>${rn.length}</b><span>Supply runs</span></div><div class="kpi"><b>${runTotal ? '$' + Math.round(runTotal).toLocaleString() : '-'}</b><span>Run receipts</span></div><div class="kpi"><b>${Object.values(D().jobs).filter(j => j.active !== false).length}</b><span>Active jobs</span></div></div>
   <div class="panel"><b>Backups</b><div class="small ${bi.last === today() ? 'grn' : 'warn'}" style="margin-top:4px">${bi.last ? `Last daily backup: ${bi.last === today() ? 'today' : fmtDay(bi.last)} by ${esc(bi.by || '?')}` : 'No backup yet. One runs automatically the first time anyone opens the app each day.'}</div><div class="grid2" style="margin-top:10px"><button class="btn sm" data-a="backupnow">${ic('shield', 16)}Back up now</button><button class="btn sm" data-a="dlbackup">${ic('download', 16)}Download copy</button></div></div>
+  ${(() => {
+    const mk = mkey(), tr = locs(), rows = tr.map(l => { let lines = 0, qty = 0, cost = 0; lItems(l).forEach(i => { const u2 = (i.usedM || {})[mk] || 0; if (u2) { lines++; qty += u2; cost += u2 * (+i.price || 0); } }); return {l, lines, qty, cost}; });
+    const cr = retTrips().filter(t => dstr(t.at).slice(0, 7) === mk).reduce((a, t) => a + (+t.amount || 0), 0), rw = retItems().filter(r => r.status === 'waiting').length;
+    const miss = new Map(); reqs().filter(r => r.kind === 'restock' && r.received && r.received.missing && r.received.missing.length).forEach(r => r.received.missing.forEach(m => { const k = r.locId + '|' + norm(m.name); const e = miss.get(k) || {loc: (D().locations[r.locId] || {}).name || '?', name: m.name, n: 0}; e.n++; miss.set(k, e); }));
+    const ms = [...miss.values()].sort((a, b) => b.n - a.n).slice(0, 8);
+    return `<div class="sec">Returns</div><div class="kpis"><div class="kpi"><b class="grn">$${Math.round(cr).toLocaleString()}</b><span>Credits this month</span></div><div class="kpi"><b>${rw}</b><span>Waiting to go back</span></div><div class="kpi"><b>${leftPending().length}</b><span>Leftovers to decide</span></div></div>
+    <div class="sec">Truck usage this month</div>${tr.length ? `<div class="panel" style="margin-top:0;padding:6px 8px"><table class="t"><tr><th>Location</th><th class="num">Items used</th><th class="num">Cost</th></tr>${rows.map(x => `<tr data-a="loc" data-id="${x.l.id}" style="cursor:pointer"><td>${esc(x.l.name)}</td><td class="num">${x.lines ? fmtNum(x.qty) + ' (' + x.lines + ' kinds)' : '-'}</td><td class="num">${x.cost ? '$' + x.cost.toFixed(2) : '-'}</td></tr>`).join('')}</table><div class="tiny mute" style="padding:6px 8px">From Friday counts. Add a $ each price in a truck's list to see cost.</div></div>` : '<div class="small mute">No trucks set up yet.</div>'}
+    <div class="sec">Keeps coming up short</div>${ms.length ? `<div class="panel" style="margin-top:0;padding:6px 8px"><table class="t"><tr><th>Item</th><th>Truck</th><th class="num">Times</th></tr>${ms.map(m => `<tr><td>${esc(m.name)}</td><td>${esc(m.loc)}</td><td class="num red">${m.n}</td></tr>`).join('')}</table></div>` : '<div class="small mute">Nothing has come up short on a restock yet.</div>'}`;
+  })()}
   <div class="sec">Most ordered material</div><div class="panel bars" style="margin-top:0">${top.length ? top.map(t => `<div class="r"><span class="ell">${esc(t.name)}</span><span class="small mute">${t.times}x · ${esc(qtyStr(t, true))}</span><div class="bar"><i style="width:${(t.times / maxT * 100).toFixed(0)}%"></i></div></div>`).join('') : '<div class="small mute">No orders in this range.</div>'}</div>
   <div class="sec">By job</div><div class="panel" style="margin-top:0;padding:6px 8px"><table class="t"><tr><th>Job</th><th class="num">Requests</th><th class="num">Lines</th></tr>${Object.entries(byJob).sort((a, b) => b[1].lines - a[1].lines).map(([id, j]) => `<tr data-a="job" data-id="${id}" style="cursor:pointer"><td class="ell">${esc(j.name)}</td><td class="num">${j.n}</td><td class="num">${j.lines}</td></tr>`).join('') || '<tr><td colspan="3" class="mute small">No requests in this range.</td></tr>'}</table></div>
   <div class="sec">By person</div><div class="panel" style="margin-top:0;padding:6px 8px"><table class="t"><tr><th>Name</th><th class="num">Requests</th><th class="num">Urgent</th><th class="num">Short</th></tr>${Object.entries(byP).sort((a, b) => b[1].n - a[1].n).map(([n, p]) => `<tr><td>${esc(n)}</td><td class="num">${p.n}</td><td class="num">${p.urgent}</td><td class="num">${p.short}</td></tr>`).join('') || '<tr><td colspan="4" class="mute small">Nothing yet.</td></tr>'}</table></div>
@@ -1405,16 +1757,22 @@ function vMore() {
   <div class="panel"><div class="row"><span class="av" style="width:46px;height:46px;font-size:16px">${esc(initials(u.name))}</span><div class="f1"><b style="font-size:17px">${esc(u.name)}</b><div class="small mute">${ROLE[u.role] || ''}</div></div><button class="btn sm" data-a="switch">Switch user</button></div>
   <div class="grid2" style="margin-top:12px"><input id="me-phone" type="tel" value="${esc(u.phone || '')}" placeholder="Your cell"><input id="me-email" type="email" value="${esc(u.email || '')}" placeholder="Your email"></div>
   <div class="grid2" style="margin-top:8px"><button class="btn sm" data-a="saveprofile">Save my info</button>${isOffice(u) ? `<button class="btn sm" data-a="mypin">${ic('key', 16)}Change my PIN</button>` : '<span></span>'}</div>
-  <button class="toggle ${u.simple ? 'on' : ''}" data-a="mysimple"><span class="sw"></span><div><b>Simple mode</b><div class="small mute">Bigger text and bigger buttons</div></div></button></div>
+  <button class="toggle ${u.simple ? 'on' : ''}" data-a="mysimple"><span class="sw"></span><div><b>20/20 mode</b><div class="small mute">Bigger text and bigger buttons</div></div></button>
+  <button class="toggle ${ls.get('mr-theme', 'light') === 'dark' ? 'on' : ''}" data-a="theme"><span class="sw"></span><div><b>Dark mode</b><div class="small mute">Easier on the eyes at night</div></div></button></div>
   ${isOwner(u) ? `<button class="big-act" data-a="go" data-v="owner" style="margin-top:12px"><span class="ico">${ic('chart', 24)}</span><span>Owner dashboard<small>Spending by job, top material, who's ordering, history</small></span></button>` : ''}
   <details class="more"><summary>${ic('help', 18)}How it works</summary><div class="small" style="line-height:1.6">
-  <b>Crew:</b> tap the yellow + button, pick the job, add material from the catalog (or type or say it), then Send. At pickup, open the request and check off what you got. Anything missing re-orders itself.<br><br>
-  <b>Shop / office:</b> the Home screen shows exactly what to do. Step 1: approve new requests. Step 2: tap Send next to a job and pick Text or Email. That's it.<br><br>
-  <b>Nothing gets lost:</b> every change is saved to the cloud the moment you tap. Deleted requests go to Trash, not the garbage. A full backup runs every day.</div></details>
+  <b>Order material:</b> tap the yellow + at the bottom. Pick the job, tap the items you need, then Review my list and Send it.<br><br>
+  <b>Picking it up:</b> open the request and check off what you got. Anything missing gets re-ordered by itself.<br><br>
+  <b>Your truck:</b> tap Stock. If you're running out of something, tap <b>Low</b>. On Fridays, do the quick count. The numbers are already filled in, so just fix what's off.<br><br>
+  <b>Leftovers:</b> when a job is done, tap Leftovers and say what's left. Pick where it goes: your truck, the shop, back to the supply house, or the next job.<br><br>
+  <b>Office:</b> Home shows the steps in order. 1 Approve, 2 Send, 3 Pick up. The runner uses the Pick list at the counter.<br><br>
+  <b>Nothing gets lost:</b> everything saves to the cloud the moment you tap. Deleted things go to Trash, and a full backup runs every day.</div></details>
   <details class="more"><summary>${ic('bell', 18)}Alerts and home screen</summary><div>
   ${notif === 'granted' ? `<div class="small grn">${ic('check', 14)} Pop-up alerts are on</div>` : notif === 'unsupported' ? `<div class="small mute">Add this app to your home screen first to turn on alerts.</div>` : `<button class="btn sm" data-a="notif">${ic('bell', 16)}Turn on pop-up alerts</button>`}
   ${emailOn() && isOffice(u) ? `<label class="check" style="margin-top:10px"><input type="checkbox" data-f="snotify" ${st.notifyEmailOnNew ? 'checked' : ''}><span>Email the office for every new request</span></label>` : ''}
-  <p class="small mute">iPhone: open in Safari, tap Share, then Add to Home Screen. Android: tap the ⋮ menu, then Install app.</p></div></details>
+  <div class="lbl">Lock screen alerts (free)</div>
+  ${u.push ? `<div class="small grn" style="margin-bottom:6px">${ic('check', 14)} Set up. Your code: <b style="user-select:all">${esc(u.push)}</b></div><div class="grid2"><button class="btn sm" data-a="pushtest">${ic('bell', 15)}Send a test</button><button class="btn sm ghost" data-a="pushoff">Turn off</button></div>` : `<p class="small mute" style="margin-top:0">Get a buzz on your lock screen the second something is sent to you, even when the app is closed.</p><button class="btn sm pri" data-a="pushon">${ic('bell', 15)}Set up lock screen alerts</button>`}
+  <p class="small mute">Add to home screen: iPhone, open in Safari, tap Share, then Add to Home Screen. Android: tap the ⋮ menu, then Install app.</p></div></details>
   ${isOwner(u) ? `
   <details class="more" id="contacts"><summary>${ic('truck', 18)}Company and supply house</summary><div>
   <label class="lbl">Company name</label><input id="s-company" value="${esc(st.company || '')}">
@@ -1422,6 +1780,7 @@ function vMore() {
   <div class="grid2" style="margin-top:8px"><input id="s-scontact" value="${esc((st.supply || {}).contact || '')}" placeholder="Contact person"><input id="s-sphone" type="tel" value="${esc((st.supply || {}).phone || '')}" placeholder="Cell for texts"></div>
   <input id="s-semail" type="email" style="margin-top:8px" value="${esc((st.supply || {}).email || '')}" placeholder="Email">
   <label class="check" style="margin-top:10px"><input type="checkbox" id="s-cc" ${st.ccOwners !== false ? 'checked' : ''}><span>Copy the owners on every order by default</span></label>
+  <label class="lbl">Supply house return window (days)</label><input id="s-retdays" inputmode="numeric" value="${esc(st.returnDays || 30)}">
   <button class="btn pri block" style="margin-top:12px" data-a="savesettings">Save</button></div></details>` : ''}
   ${can('team') ? `
   <details class="more" ${S.openTeam ? 'open' : ''} id="teamsec"><summary>${ic('user', 18)}Team and PINs (${st.team.length})</summary><div>
@@ -1429,7 +1788,7 @@ function vMore() {
   ${S.teamDraft.map(m => `<div class="tm"><div class="row"><input data-f="tm" data-id="${m.id}" data-k="name" value="${esc(m.name)}" placeholder="Name">${m.id !== u.id && !locked(m) ? `<button class="iconbtn" data-a="tmdel" data-id="${m.id}" aria-label="Remove">${ic('trash', 16)}</button>` : ''}</div>
   <div class="grid2">${roleSel(m)}<input data-f="tm" data-id="${m.id}" data-k="phone" type="tel" value="${esc(m.phone || '')}" placeholder="Cell"></div>
   <input data-f="tm" data-id="${m.id}" data-k="email" type="email" style="margin-top:8px" value="${esc(m.email || '')}" placeholder="Email">
-  <label class="check" style="margin-top:8px;padding:9px 12px"><input type="checkbox" data-f="tmsimple" data-id="${m.id}" ${m.simple ? 'checked' : ''}><span class="small">Simple mode (bigger text, fewer buttons)</span></label>
+  <label class="check" style="margin-top:8px;padding:9px 12px"><input type="checkbox" data-f="tmsimple" data-id="${m.id}" ${m.simple ? 'checked' : ''}><span class="small">20/20 mode (bigger text and buttons)</span></label>
   ${m.role !== 'field' && canPin(m) ? `<button class="btn sm block" style="margin-top:8px" data-a="setpin" data-id="${m.id}">${ic('key', 15)}${pinOf(m) ? 'Reset PIN' : 'Set PIN'}</button>` : ''}</div>`).join('')}
   <div class="grid2" style="margin-top:10px"><button class="btn" data-a="tmadd">${ic('plus', 16)}Add person</button><button class="btn pri" data-a="saveteam">Save team</button></div></div></details>` : ''}
   ${isOwner(u) ? `
@@ -1445,10 +1804,6 @@ function vMore() {
   <p class="small mute" style="margin-top:0">Shows at the top of everyone's Home screen until you clear it.</p>
   <textarea id="ann-t" rows="2" placeholder="e.g. Shop closes at 2 on Friday">${esc((st.announce || {}).text || '')}</textarea>
   <div class="grid2" style="margin-top:8px"><button class="btn sm" data-a="annclear">Clear it</button><button class="btn sm pri" data-a="annsave">Post it</button></div></div></details>
-  <details class="more"><summary>${ic('hat', 18)}Shop stock (check before buying)</summary><div>
-  <p class="small mute" style="margin-top:0">List what you keep in the shop, one per line. When a request has one of these, it gets an "In shop" tag so nobody buys what you already have.</p>
-  <textarea id="stock-t" rows="5" placeholder="1/2&quot; EMT set screw connector&#10;Wire nuts&#10;4&quot; sq box">${esc((st.stock || []).join('\n'))}</textarea>
-  <button class="btn sm pri block" style="margin-top:8px" data-a="stocksave">Save shop stock</button></div></details>
   <details class="more"><summary>${ic('board', 18)}Add items to the catalog</summary><div>
   <p class="small mute" style="margin-top:0">Anything your crew orders that's not in the catalog. Shows up under "Shop items".</p>
   ${(st.customItems || []).map((c, i) => `<div class="row" style="padding:8px 0;border-top:1px solid var(--line)"><span class="f1">${esc(c.n)} <span class="mute small">(${esc(c.u)})</span></span><button class="iconbtn" data-a="cidel" data-i="${i}" aria-label="Remove">${ic('trash', 16)}</button></div>`).join('')}
@@ -1480,7 +1835,7 @@ function exportOrdersCSV() {
 /* ---------------- backups ---------------- */
 function backupPayload() {
   const strip = r => { const c = clone(r); if (c.photos && c.photos.length) c.photos = []; return c; };
-  return {app: 'material-runner', v: 2, at: Date.now(), date: today(), requests: Object.fromEntries(Object.entries(D().requests).map(([k, v]) => [k, strip(v)])), jobs: clone(D().jobs), orders: clone(D().orders), pickups: Object.fromEntries(Object.entries(D().pickups || {}).map(([k, v]) => [k, strip(v)])), settings: clone(settings())};
+  return {app: 'material-runner', v: 2, at: Date.now(), date: today(), requests: Object.fromEntries(Object.entries(D().requests).map(([k, v]) => [k, strip(v)])), jobs: clone(D().jobs), orders: clone(D().orders), pickups: Object.fromEntries(Object.entries(D().pickups || {}).map(([k, v]) => [k, strip(v)])), locations: clone(D().locations || {}), leftovers: Object.fromEntries(Object.entries(D().leftovers || {}).map(([k, v]) => [k, strip(v)])), returns: Object.fromEntries(Object.entries(D().returns || {}).map(([k, v]) => { const c = clone(v); delete c.photo; return [k, c]; })), settings: clone(settings())};
 }
 async function runBackup(manual) {
   if (S.backingUp) return; S.backingUp = true;
@@ -1502,6 +1857,7 @@ async function restoreData(payload, label) {
   Object.entries(payload.jobs || {}).forEach(([id, j]) => store.put('jobs', id, j));
   Object.entries(payload.orders || {}).forEach(([id, o]) => store.put('orders', id, o));
   Object.entries(payload.pickups || {}).forEach(([id, p]) => { const cur = (D().pickups || {})[id]; if (cur && cur.photos && cur.photos.length) p.photos = cur.photos; store.put('pickups', id, p); });
+  ['locations', 'leftovers', 'returns'].forEach(col => Object.entries(payload[col] || {}).forEach(([id, v]) => { const cur = (D()[col] || {})[id]; if (cur && cur.photos && cur.photos.length) v.photos = cur.photos; if (cur && cur.photo) v.photo = cur.photo; store.put(col, id, v); }));
   if (payload.settings) store.put('meta', 'settings', payload.settings);
   toast('Restored from ' + label + '. Anything newer was kept.'); render();
 }
@@ -1527,10 +1883,10 @@ function ping(title, body, id) {
 }
 
 /* ---------------- actions ---------------- */
-function loginAs(id) { ls.set('mr-me', id); S.tab = null; S.seen = null; S.view = 'home'; S.teamDraft = null; detectNew(); closeSheet(); render(); autoBackup(); }
+function loginAs(id) { ls.set('mr-me', id); S.loc = null; S.draft = null; S.tab = null; S.seen = null; S.view = 'home'; S.teamDraft = null; detectNew(); closeSheet(); render(); autoBackup(); }
 const A = {
-  go(el) { S.view = el.dataset.v; if (S.view !== 'more') { S.teamDraft = null; S.openTeam = false; } if (S.view === 'new' && !S.draft) S.draft = ls.get('mr-draft', null) || newDraft(); window.scrollTo(0, 0); render(); },
-  board(el) { S.view = 'board'; S.tab = el.dataset.t; closeSheet(); window.scrollTo(0, 0); render(); },
+  go(el) { S.keepScroll = false; S.view = el.dataset.v; if (S.view !== 'more') { S.teamDraft = null; S.openTeam = false; } if (S.view === 'new' && !S.draft) S.draft = ls.get('mr-draft', null) || newDraft(); scrollTopMain(); render(); },
+  board(el) { S.view = 'board'; S.tab = el.dataset.t; closeSheet(); scrollTopMain(); render(); },
   tab(el) { S.tab = el.dataset.t; render(); },
   open(el) { openReq(el.dataset.id); },
   close() { closeSheet(); if (S.view === 'new') render(); },
@@ -1547,14 +1903,14 @@ const A = {
   edit(el) {
     const r = D().requests[el.dataset.id];
     S.draft = {editingId: r.id, jobId: r.jobId, items: clone(r.items), need: clone(r.need), delivery: r.delivery, urgent: !!r.urgent, notes: r.notes || '', photos: [...(r.photos || [])], text: ''};
-    closeSheet(); S.view = 'new'; window.scrollTo(0, 0); render();
+    closeSheet(); S.view = 'new'; scrollTopMain(); render();
   },
   delreq(el) { const id = el.dataset.id, r = D().requests[id]; askConfirm(`Delete #${r.ref}?`, 'It goes to Trash, so the owner can bring it back if this was a mistake.', 'Move to trash', () => { store.patch('requests', id, {deleted: true, deletedAt: Date.now(), deletedBy: me().name}, logE('Moved to trash')); toast('Moved to trash'); render(); }); },
   restore(el) { store.patch('requests', el.dataset.id, {deleted: false, updatedAt: Date.now()}, logE('Restored from trash')); toast('Restored'); closeSheet(); render(); },
   confirmyes() { const f = S.confirmFn; S.confirmFn = null; closeSheet(); f && f(); },
   gotall(el) { const r = D().requests[el.dataset.id]; receive(r.id, r.items.map(i => i.id)); },
   recv(el) { const id = el.dataset.id, got = S.recv[id] || []; if (!got.length) return toast('Tap what you got first, or tap Got it all'); const r = D().requests[id], miss = r.items.length - got.length; if (miss) askConfirm(`${miss} item${miss > 1 ? 's' : ''} missing?`, 'The missing items get re-ordered right away as urgent.', 'Yes, re-order them', () => receive(id, got), false); else receive(id, got); },
-  again(el) { const r = D().requests[el.dataset.id]; S.draft = newDraft(); S.draft.jobId = r.jobId; S.draft.items = r.items.map(i => ({...clone(i), id: uid()})); saveDraft(); closeSheet(); S.view = 'new'; window.scrollTo(0, 0); render(); toast('Copied into a new request. Change anything you need.'); },
+  again(el) { const r = D().requests[el.dataset.id]; S.draft = newDraft(); S.draft.jobId = r.jobId; S.draft.items = r.items.map(i => ({...clone(i), id: uid()})); saveDraft(); closeSheet(); S.view = 'new'; scrollTopMain(); render(); toast('Copied into a new request. Change anything you need.'); },
   send(el) { if (!can('send')) return toast('Only the office can send orders'); openSend(el.dataset.job); },
   dosend(el) { doSend(el.dataset.m); },
   contacts() { closeSheet(); S.view = 'more'; render(); setTimeout(() => { const c = $('#contacts'); if (c) { c.open = true; c.scrollIntoView({behavior: 'smooth'}); } }, 60); },
@@ -1574,13 +1930,19 @@ const A = {
     else { showSheet(sheetJob(id), 'job', id); render(); }
     toast('Job saved');
   },
-  jobarch(el) { const j = D().jobs[el.dataset.id]; store.patch('jobs', j.id, {active: j.active === false}); toast(j.active === false ? 'Job reopened' : 'Job archived'); closeSheet(); render(); },
+  jobarch(el) {
+    const j = D().jobs[el.dataset.id];
+    if (j.active === false) { store.patch('jobs', j.id, {active: true}); toast('Job reopened'); closeSheet(); render(); return; }
+    showSheet(`<h2 class="disp h2">Wrap up ${esc(j.name)}?</h2><p class="mute">Before you close it out, log anything left over so it goes back on a truck, to the shop, or back to the supply house.</p><button class="btn pri block big" data-a="leftnew" data-job="${j.id}" data-close="1">${ic('redo', 18)}Log leftovers, then close</button><button class="btn block" style="margin-top:8px" data-a="jobclose" data-id="${j.id}">Nothing left, just close it</button>`);
+  },
+  jobclose(el) { store.patch('jobs', el.dataset.id, {active: false}); closeSheet(); toast('Job closed'); render(); },
   jobcsv(el) { const j = D().jobs[el.dataset.id]; downloadFile(`${j.name.replace(/[^\w ]+/g, '')} material.csv`, csvOf([['Qty', 'Unit', 'Item'], ...jobMaterials(j.id).map(i => [i.qty, i.unit, i.name])]), 'text/csv'); },
   togglearch() { S.showArch = !S.showArch; render(); },
-  reqforjob(el) { if (!S.draft || S.draft.editingId) S.draft = ls.get('mr-draft', null) || newDraft(); S.draft.jobId = el.dataset.id; S.draft.editingId = null; saveDraft(); closeSheet(); S.view = 'new'; window.scrollTo(0, 0); render(); },
+  reqforjob(el) { if (!S.draft || S.draft.editingId) S.draft = ls.get('mr-draft', null) || newDraft(); S.draft.jobId = el.dataset.id; S.draft.editingId = null; saveDraft(); closeSheet(); S.view = 'new'; scrollTopMain(); render(); },
   addmode(el) { S.add = el.dataset.v; render(); },
   cat(el) { S.cat = el.dataset.i === 'fav' || el.dataset.i === 'top' ? el.dataset.i : +el.dataset.i; const a = $('#catarea'); if (a) a.innerHTML = catalogArea(); },
   pick(el) {
+    if (S.view !== 'stockedit') S.pickTarget = null;
     const ci = +el.dataset.ci, ii = +el.dataset.ii, it = CAT_ALL()[ci].items[ii];
     S.pick = {ci, ii, sel: it.o.map(o => o[2] != null ? o[1][o[2]] : (o[1].length === 1 ? o[1][0] : null)), qty: it.u === 'ft' ? 100 : 1, unit: it.u || 'ea', note: ''};
     showSheet(sheetPick(), 'pick');
@@ -1592,6 +1954,7 @@ const A = {
     const p = S.pick, it = CAT_ALL()[p.ci].items[p.ii];
     if (!it.o.every((o, i) => p.sel[i] != null)) return;
     const name = optName(it, p.sel), q = +p.qty || 1;
+    if (S.pickTarget) { addStockItem(S.pickTarget, name, p.unit, q); toast(`Added ${name} (full ${fmtNum(q)})`); if (el.dataset.more) { p.sel[0] = null; refreshSheet(true); } else { closeSheet(); render(); } return; }
     addItem({qty: q, unit: p.unit, name, note: p.note || ''}); saveDraft();
     toast(`Added ${qtyStr({qty: q, unit: p.unit}, true)} ${name}`);
     if (el.dataset.more) { p.sel[0] = null; p.note = ''; refreshSheet(true); } else { closeSheet(); render(); }
@@ -1646,7 +2009,7 @@ const A = {
   saveprofile() { const st = settings(), t = st.team.map(m => m.id === me().id ? {...m, phone: $('#me-phone').value.trim(), email: $('#me-email').value.trim()} : m); store.patch('meta', 'settings', {team: t}); S.teamDraft = null; toast('Saved'); render(); },
   savesettings() {
     const v = id => $('#' + id).value.trim();
-    store.patch('meta', 'settings', {company: v('s-company') || settings().company, supply: {name: v('s-sname'), contact: v('s-scontact'), phone: v('s-sphone'), email: v('s-semail')}, ccOwners: $('#s-cc').checked});
+    store.patch('meta', 'settings', {company: v('s-company') || settings().company, supply: {name: v('s-sname'), contact: v('s-scontact'), phone: v('s-sphone'), email: v('s-semail')}, ccOwners: $('#s-cc').checked, returnDays: Math.max(1, parseInt($('#s-retdays').value) || 30)});
     toast('Saved'); render();
   },
   tmadd() { S.teamDraft.push({id: uid(), name: '', role: 'field', phone: '', email: ''}); S.openTeam = true; render(); },
@@ -1664,15 +2027,144 @@ const A = {
   cidel(el) { const ci = [...(settings().customItems || [])]; ci.splice(+el.dataset.i, 1); store.patch('meta', 'settings', {customItems: ci}); render(); },
   ciadd() { const n = $('#ci-n').value.trim(); if (!n) return toast('Type the item name'); store.patch('meta', 'settings', {customItems: [...(settings().customItems || []), {n, u: $('#ci-u').value}]}); toast('Added to the catalog'); render(); },
   range(el) { S.range = +el.dataset.d; render(); },
-  newrun() { S.run = S.run || newRun(); closeSheet(); S.view = 'run'; window.scrollTo(0, 0); render(); },
+  theme() { ls.set('mr-theme', ls.get('mr-theme', 'light') === 'dark' ? 'light' : 'dark'); render(); },
+  pushon() {
+    const topic = 'loadout-' + Array.from({length: 12}, () => 'abcdefghjkmnpqrstuvwxyz23456789'[Math.random() * 31 | 0]).join('');
+    const t = settings().team.map(m => m.id === me().id ? {...m, push: topic} : m); store.patch('meta', 'settings', {team: t});
+    showSheet(`<h2 class="disp h2">Lock screen alerts</h2><p class="mute">Takes 1 minute. You only do this once.</p>
+    <div class="panel"><b>1. Get the free ntfy app</b><div class="grid2" style="margin-top:8px"><a class="btn sm" href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a><a class="btn sm" href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a></div></div>
+    <div class="panel"><b>2. Copy your code</b><div class="row" style="margin-top:8px"><input value="${topic}" readonly style="font-weight:700"><button class="btn sm pri" data-a="copytopic" data-t="${topic}">${ic('copy', 15)}Copy</button></div></div>
+    <div class="panel"><b>3. In ntfy, tap + and paste the code</b><div class="small mute" style="margin-top:4px">Leave the server as ntfy.sh, tap Subscribe, and allow notifications.</div></div>
+    <button class="btn navy block big" style="margin-top:14px" data-a="pushtest">${ic('bell', 18)}Send me a test</button>`, 'push');
+  },
+  copytopic(el) { copyText(el.dataset.t).then(() => toast('Code copied')); },
+  pushtest() { const u = me(); fetch('https://ntfy.sh/', {method: 'POST', body: JSON.stringify({topic: u.push, title: 'LoadOut alerts are on', message: 'You will get a buzz here when something needs you.', tags: ['white_check_mark'], priority: 4})}).then(() => toast('Test sent. Check your lock screen.')).catch(() => toast('Could not send. Check your signal.')); },
+  pushoff() { const t = settings().team.map(m => m.id === me().id ? {...m, push: ''} : m); store.patch('meta', 'settings', {team: t}); toast('Lock screen alerts off'); render(); },
+  loc(el) { S.loc = el.dataset.id; S.view = 'stock'; S.countVals = null; closeSheet(); render(); },
+  addtruck() {
+    showSheet(`<h2 class="disp h2">Add a truck</h2><label class="lbl">Name</label><input id="tk-name" placeholder="e.g. Truck 1 - Mike, or Van">
+    <label class="lbl">Driver</label><select id="tk-drv"><option value="">Nobody yet</option>${team().map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="tk-tpl" ${(settings().template || []).length ? 'checked' : 'disabled'}><span>Load the Standard truck list${(settings().template || []).length ? ` (${settings().template.length} items)` : ' (build it first)'}</span></label>
+    <button class="btn pri block big" style="margin-top:14px" data-a="truckadd">Add truck</button>`, 'truck');
+  },
+  truckadd() {
+    const name = $('#tk-name').value.trim(); if (!name) return toast('Give the truck a name');
+    const id = uid(), items = {};
+    if ($('#tk-tpl').checked) (settings().template || []).forEach(t => { const k = keyOf(t.name, t.unit); items[k] = {key: k, name: t.name, unit: t.unit, full: +t.full, reorder: +t.reorder, count: +t.full, low: false, since: Date.now()}; });
+    store.put('locations', id, {id, name, type: 'truck', driverId: $('#tk-drv').value, items, createdAt: Date.now(), log: [logE('Truck added')]});
+    S.loc = id; closeSheet(); render(); toast(`${name} added. Have the driver do a quick count.`);
+  },
+  truckedit(el) {
+    const L = D().locations[el.dataset.id];
+    showSheet(`<h2 class="disp h2">${esc(L.name)}</h2><label class="lbl">Name</label><input id="tk-name" value="${esc(L.name)}"><label class="lbl">Driver</label><select id="tk-drv"><option value="">Nobody</option>${team().map(m => `<option value="${m.id}" ${m.id === L.driverId ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}</select>
+    <button class="btn pri block big" style="margin-top:14px" data-a="trucksave" data-id="${L.id}">Save</button><button class="btn danger block" style="margin-top:8px" data-a="truckrm" data-id="${L.id}">${ic('trash', 16)}Remove this truck</button>`, 'truck');
+  },
+  trucksave(el) { store.patch('locations', el.dataset.id, {name: $('#tk-name').value.trim() || 'Truck', driverId: $('#tk-drv').value}); closeSheet(); render(); toast('Saved'); },
+  truckrm(el) { const id = el.dataset.id; askConfirm('Remove this truck?', 'Its list is kept in backups. Stock on it will not move anywhere.', 'Remove', () => { store.patch('locations', id, {deleted: true}); S.loc = 'fleet'; render(); }); },
+  count(el) { S.countLoc = el.dataset.id; S.countVals = null; S.view = 'count'; scrollTopMain(); render(); },
+  cq(el) { const k = el.dataset.k; S.countVals[k] = Math.max(0, (+S.countVals[k] || 0) + +el.dataset.d); render(); },
+  countsave() {
+    const L = D().locations[S.countLoc], mk = mkey(), f = {lastCount: Date.now(), lastCountBy: me().name, updatedAt: Date.now()}; let n = 0;
+    lItems(L).forEach(i => { const v = +S.countVals[i.key], old = +i.count || 0; if (isNaN(v) || v === old) return; n++; f[`items.${i.key}.count`] = v; if (v < old) { f[`items.${i.key}.used`] = (+i.used || 0) + (old - v); f[`items.${i.key}.usedM`] = {...(i.usedM || {}), [mk]: ((i.usedM || {})[mk] || 0) + (old - v)}; } if (v > +i.reorder) f[`items.${i.key}.low`] = false; });
+    store.patch('locations', L.id, f, logE(`Counted ${L.name}${n ? `, fixed ${n}` : ', all correct'}`));
+    S.countVals = null; checkRestock(L.id); S.view = 'stock'; S.loc = L.id; scrollTopMain(); render();
+    toast(n ? `Saved. ${n} fixed. Restock is updated.` : 'Saved. Everything matched.');
+  },
+  low(el) { const L = D().locations[el.dataset.loc], i = L.items[el.dataset.k], v = !i.low; locSet(L.id, i.key, {low: v}, v ? `Flagged ${i.name} low` : `Unflagged ${i.name}`); if (v) { checkRestock(L.id); toast('Got it. Added to the restock list.'); } render(); },
+  stockedit(el) { S.editLoc = el.dataset.id; S.view = 'stockedit'; scrollTopMain(); render(); },
+  stockadd() { S.pickTarget = S.editLoc; S.cat = 0; showSheet(`<div class="row"><h2 class="disp h2 f1">Add from the catalog</h2><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div><div class="search" style="margin-top:12px">${ic('search', 18)}<input data-f="cq" value="${esc(S.cq)}" placeholder="Search the catalog" type="search" autocomplete="off"></div><div id="catarea">${catalogArea()}</div>`, 'catalog'); },
+  stockrm(el) { const k = el.dataset.k; if (S.editLoc === 'template') { const t = [...(settings().template || [])]; t.splice(+k, 1); store.patch('meta', 'settings', {template: t}); } else locSet(S.editLoc, k, {removed: true}); render(); },
+  sugone(el) { const L = D().locations[S.editLoc], it = L.items[el.dataset.k], sg = stockSug(it); if (sg) locSet(L.id, it.key, {full: sg.f, reorder: sg.r}, `Updated ${it.name} to suggested numbers`); render(); },
+  sugall() { const L = D().locations[S.editLoc], f = {}; let n = 0; lItems(L).forEach(it => { const sg = stockSug(it); if (sg) { f[`items.${it.key}.full`] = sg.f; f[`items.${it.key}.reorder`] = sg.r; n++; } }); store.patch('locations', L.id, f, logE(`Applied ${n} suggested numbers`)); toast(`Updated ${n} items`); render(); },
+  tplcopy() {
+    const tpl = settings().template || [];
+    askConfirm('Copy to every truck?', `Adds the ${tpl.length} standard items to all ${trucks().length} trucks and sets Full and Reorder at. Counts already on trucks stay the same.`, 'Copy', () => {
+      trucks().forEach(L => { const f = {updatedAt: Date.now()}; tpl.forEach(t => { const k = keyOf(t.name, t.unit), ex = L.items && L.items[k]; if (ex && !ex.removed) { f[`items.${k}.full`] = +t.full; f[`items.${k}.reorder`] = +t.reorder; } else f[`items.${k}`] = {key: k, name: t.name, unit: t.unit, full: +t.full, reorder: +t.reorder, count: 0, low: false, since: Date.now()}; }); store.patch('locations', L.id, f, logE('Standard truck list applied')); });
+      toast('Copied to every truck'); render();
+    }, false);
+  },
+  xfer(el) { openXfer(el.dataset.from, el.dataset.to); },
+  xq(el) { const k = el.dataset.k, L = D().locations[S.xfer.from], max = +(L.items[k] || {}).count || 0; S.xfer.q[k] = Math.min(max, Math.max(0, (+S.xfer.q[k] || 0) + +el.dataset.d)); refreshSheet(true); },
+  xsave() {
+    const x = S.xfer; if (x.from === x.to) return toast('Pick two different places');
+    const F = D().locations[x.from], T = D().locations[x.to]; const moves = Object.entries(x.q).filter(([, q]) => +q > 0); if (!moves.length) return toast('Set how many to move');
+    const f = {updatedAt: Date.now()};
+    moves.forEach(([k, q]) => { const it = F.items[k]; const qq = Math.min(+q, +it.count || 0); f[`items.${k}.count`] = (+it.count || 0) - qq; locAdd(T.id, it, qq); });
+    store.patch('locations', F.id, f, logE(`Moved ${moves.length} item${moves.length > 1 ? 's' : ''} to ${T.name}`));
+    store.patch('locations', T.id, {}, logE(`Got ${moves.length} item${moves.length > 1 ? 's' : ''} from ${F.name}`));
+    checkRestock(F.id); closeSheet(); render(); toast(`Moved to ${T.name}`);
+  },
+  leftnew(el) { const j = el.dataset.job || ''; S.leftClose = el.dataset.close ? j : null; startLeft(j); },
+  leftcancel() { S.left = null; S.view = 'home'; render(); },
+  lq(el) { const i = S.left.items.find(x => x.id === el.dataset.id); i.qty = Math.max(0, (+i.qty || 0) + +el.dataset.d * (i.unit === 'ft' ? 10 : 1)); render(); },
+  ldest(el) { const list = el.dataset.ctx === 'dec' ? S.ldec.items : S.left.items, i = list.find(x => x.id === el.dataset.id); i.dest = el.dataset.v; if (i.dest === 'truck' && !i.destId) i.destId = ((myTruck() || trucks()[0]) || {}).id || ''; if (i.dest === 'job' || i.dest === 'shop' || i.dest === 'return' || i.dest === 'later') { if (i.dest !== 'job') i.destId = ''; } if (el.dataset.ctx === 'dec') refreshSheet(true); else render(); },
+  leftadd() { const v = $('#lf-add').value.trim(); if (!v) return; parseList(v).forEach(p => S.left.items.push({id: uid(), name: p.name, unit: p.unit, sent: 0, avail: p.qty, qty: p.qty, ...suggestDest(p)})); render(); },
+  lphdel(el) { S.left.photos.splice(+el.dataset.i, 1); render(); },
+  leftsave() {
+    const d = S.left, u = me(), now = Date.now(), items = d.items.filter(i => +i.qty > 0);
+    if (!d.jobId) return toast('Pick the job first');
+    if (!items.length) { if (S.leftClose) { store.patch('jobs', S.leftClose, {active: false}); S.leftClose = null; S.left = null; S.view = 'jobs'; render(); return toast('Nothing left over. Job closed.'); } return toast('Set how much is left of at least one item'); }
+    if (items.some(i => i.dest === 'job' && !i.destId)) return toast('Pick which job the saved items are for');
+    const job = D().jobs[d.jobId], L = {id: uid(), ref: mkRef(), jobId: d.jobId, jobName: job.name, by: u.name, byId: u.id, at: now, photos: d.photos, notes: d.notes || '', items: []};
+    items.forEach(i => { const it = {id: i.id, name: i.name, unit: i.unit, qty: +i.qty, dest: i.dest, destId: i.destId || '', status: 'pending'}; applyLeft(L, it); L.items.push(it); });
+    store.put('leftovers', L.id, L);
+    const pend = L.items.filter(i => i.status === 'pending').length;
+    if (pend) pushTo(team().filter(m => can('approve', m)), `Leftovers to decide`, `${job.name} · ${pend} item${pend > 1 ? 's' : ''} from ${u.name}`, 'package');
+    if (S.leftClose) { store.patch('jobs', S.leftClose, {active: false}); S.leftClose = null; }
+    S.left = null; S.view = 'home'; scrollTopMain(); render();
+    const ret = L.items.filter(i => i.dest === 'return').length;
+    toast(`Leftovers saved${ret ? `. ${ret} on the returns list` : ''}${pend ? `. ${pend} for the office to decide` : ''}.`);
+  },
+  leftdec(el) { const L = D().leftovers[el.dataset.id]; S.ldec = {lid: L.id, items: L.items.filter(i => i.status === 'pending').map(i => ({...clone(i), ...(i.dest === 'later' ? suggestDest(i) : {})}))}; showSheet(sheetLeftDec(), 'leftdec'); },
+  decsave() {
+    const d = S.ldec, L = clone(D().leftovers[d.lid]);
+    if (d.items.some(i => i.dest === 'job' && !i.destId)) return toast('Pick which job the saved items are for');
+    d.items.forEach(di => { const it = L.items.find(x => x.id === di.id); if (!it) return; it.dest = di.dest; it.destId = di.destId || ''; applyLeft(L, it); });
+    store.patch('leftovers', L.id, {items: L.items}, logE('Leftover decisions made')); closeSheet(); render(); toast('Saved');
+  },
+  resused(el) { const L = clone(D().leftovers[el.dataset.lid]), it = L.items.find(x => x.id === el.dataset.id); it.status = 'used'; it.usedAt = Date.now(); store.patch('leftovers', L.id, {items: L.items}); toast('Marked as used'); refreshSheet(true); render(); },
+  rdest(el) { const dd = S.recvDest[el.dataset.id]; dd.mode = el.dataset.v; if (!dd.locId) dd.locId = (myTruck() || trucks()[0] || shopLoc() || {}).id; refreshSheet(true); },
+  dropoff() {
+    const sel = [...S.rsel].map(id => D().returns[id]).filter(Boolean); if (!sel.length) return;
+    S.drop = {photo: ''};
+    showSheet(`<h2 class="disp h2">Dropped off ${sel.length} item${sel.length > 1 ? 's' : ''}</h2><div class="ilist2" style="margin-top:10px">${sel.map(r => `<div class="li"><b class="q">${esc(qtyStr(r, true))}</b><span>${esc(r.name)}</span></div>`).join('')}</div>
+    <label class="lbl">Credit amount (optional)</label><input id="dr-amt" inputmode="decimal" placeholder="$ from the return receipt">
+    <label class="lbl">Return receipt (optional)</label><label class="btn block">${ic('cam', 18)}<span id="dr-ph">Snap the receipt</span><input type="file" accept="image/*" data-f="dropphoto" hidden></label>
+    <button class="btn pri block big" style="margin-top:14px" data-a="dropsave">${ic('check', 18)}Save return</button>`, 'drop');
+  },
+  dropsave() {
+    const sel = [...S.rsel].map(id => D().returns[id]).filter(Boolean), amt = parseFloat(($('#dr-amt').value || '').replace(/[^\d.]/g, '')) || 0, now = Date.now();
+    const totalQ = sel.reduce((a, r) => a + (+r.qty || 1), 0), jobs = {};
+    if (amt) sel.forEach(r => { jobs[r.jobId] = +(((jobs[r.jobId] || 0) + amt * (+r.qty || 1) / totalQ).toFixed(2)); });
+    const t = {id: uid(), kind: 'trip', at: now, by: me().name, supply: sel[0].supply, itemIds: sel.map(r => r.id), amount: amt, photo: S.drop.photo || '', jobs};
+    store.put('returns', t.id, t);
+    sel.forEach(r => store.patch('returns', r.id, {status: 'dropped', tripId: t.id, droppedAt: now}));
+    S.rsel = new Set(); closeSheet(); render(); toast(amt ? `Return saved. $${amt.toFixed(2)} credit recorded.` : 'Return saved');
+  },
+  tripphoto(el) { const t = D().returns[el.dataset.id]; showSheet(`<div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="close">${ic('x', 16)}Close</button></div><img src="${t.photo}" style="width:100%;border-radius:14px" alt="Return receipt">`); },
+  picklist(el) { S.pickOrder = el.dataset.id; closeSheet(); S.view = 'pick'; scrollTopMain(); render(); },
+  pickdone() {
+    const o = D().orders[S.pickOrder], picked = o.picked || {}, missingIdx = o.items.map((_, i) => i).filter(i => !picked[i]);
+    const go = () => {
+      const missKeys = new Set(missingIdx.map(i => keyOf(o.items[i].name, o.items[i].unit))); let short = 0;
+      (o.requestIds || []).map(id => D().requests[id]).filter(r => r && r.status === 'ordered').forEach(r => { const got = r.items.filter(i => !missKeys.has(keyOf(i.name, i.unit))).map(i => i.id); short += receive(r.id, got, true); });
+      store.patch('orders', o.id, {pickedAt: Date.now(), pickedBy: me().name}); S.view = 'home'; scrollTopMain(); render();
+      toast(short ? `Checked in. ${short} missing item${short > 1 ? 's' : ''} re-ordered.` : 'All checked in. Nice work.');
+    };
+    if (missingIdx.length) askConfirm(`${missingIdx.length} item${missingIdx.length > 1 ? 's' : ''} not grabbed`, 'Check in what you got? Anything not grabbed gets re-ordered right away.', 'Yes, check in', go, false); else go();
+  },
+  review() { if (!S.draft.items.length && !($('#qt') && $('#qt').value.trim())) return toast('Add something to your list first'); const pending = $('#qt') && $('#qt').value.trim(); if (pending) { parseList(pending).forEach(addItem); S.draft.text = ''; saveDraft(); render(); } showSheet(sheetReview(), 'review'); },
+  delgroup(el) { const jid = el.dataset.job, rs = reqs().filter(r => r.jobId === jid && r.status === 'approved'); askConfirm(`Delete ${rs.length} request${rs.length > 1 ? 's' : ''}?`, `Everything waiting to send for ${jobLabel(jid)} goes to Trash. You can restore it from Requests > Trash.`, 'Move to trash', () => { rs.forEach(r => store.patch('requests', r.id, {deleted: true, deletedAt: Date.now(), deletedBy: me().name}, logE('Moved to trash'))); toast('Moved to trash'); render(); }); },
+
+  newrun() { S.run = S.run || newRun(); closeSheet(); S.view = 'run'; scrollTopMain(); render(); },
   run(el) { showSheet(sheetRun(el.dataset.id), 'run', el.dataset.id); },
   runphdel(el) { S.run.photos.splice(+el.dataset.i, 1); render(); },
   runsave() {
     const d = S.run, u = me();
-    if (!d.jobId || !D().jobs[d.jobId]) { toast('Pick a job first'); window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+    if (!d.jobId || !D().jobs[d.jobId]) { toast('Pick a job first'); scrollTopMain(true); return; }
     if (!d.photos.length && !d.text.trim()) return toast('Add a photo of the receipt or list what you got');
     const p = {id: uid(), ref: mkRef(), jobId: d.jobId, jobName: D().jobs[d.jobId].name, by: u.name, byId: u.id, at: Date.now(), place: d.place.trim(), photos: d.photos, items: parseList(d.text), notes: d.notes.trim(), total: d.total.trim()};
-    store.put('pickups', p.id, p); S.run = null; S.view = 'home'; window.scrollTo(0, 0); render(); toast('Supply run saved. The office can see it.');
+    store.put('pickups', p.id, p); S.run = null; S.view = 'home'; scrollTopMain(); render(); toast('Supply run saved. The office can see it.');
   },
   rundel(el) { const id = el.dataset.id; askConfirm('Remove this supply run?', 'It will be hidden from the job. The owner can still find it in a backup.', 'Remove', () => { store.patch('pickups', id, {deleted: true, deletedBy: me().name, deletedAt: Date.now()}); toast('Removed'); render(); }); },
   jobprint(el) { $('#print').innerHTML = jobReport(el.dataset.id); setTimeout(() => window.print(), 120); },
@@ -1696,6 +2188,17 @@ const A = {
   resetdemo() { askConfirm('Reset the demo?', 'Demo data on this device goes back to the samples.', 'Reset', () => { store.reset(); ls.del('mr-draft'); S.draft = null; S.seen = null; toast('Demo reset'); }); }
 };
 function canPin(m, u = me()) { return isAdmin(u) || (isOwner(u) && (m.id === u.id || !isOwner(m))); }
+function addStockItem(target, name, unit, full) {
+  const reorder = Math.max(1, Math.floor(full / 3));
+  if (target === 'template') { const t = [...(settings().template || [])]; const ex = t.find(x => norm(x.name) === norm(name) && x.unit === unit); if (ex) { ex.full = full; ex.reorder = reorder; } else t.push({name, unit, full, reorder}); store.patch('meta', 'settings', {template: t}); return; }
+  const k = keyOf(name, unit), L = D().locations[target], ex = L.items && L.items[k];
+  if (ex && !ex.removed) locSet(target, k, {full, reorder}); else store.patch('locations', target, {[`items.${k}`]: {key: k, name, unit, full, reorder, count: 0, low: false, since: Date.now()}, updatedAt: Date.now()});
+}
+function stockField(k, field, v) {
+  const id = S.editLoc;
+  if (id === 'template') { const t = clone(settings().template || []); if (t[+k]) { t[+k][field] = v; store.patch('meta', 'settings', {template: t}); } return; }
+  locSet(id, k, {[field]: v});
+}
 function savePin(id, pin) { const t = settings().team.map(m => m.id === id ? {...m, pin} : m); store.patch('meta', 'settings', {team: t}); if (S.teamDraft) S.teamDraft = S.teamDraft.map(m => m.id === id ? {...m, pin} : m); }
 
 document.addEventListener('click', e => {
@@ -1708,6 +2211,9 @@ document.addEventListener('click', e => {
 document.addEventListener('input', e => {
   const t = e.target, f = t.dataset && t.dataset.f; if (!f) return;
   const d = S.draft, v = t.value, item = () => d && d.items.find(i => i.id === t.dataset.id);
+  if (f === 'cnt') { S.countVals[t.dataset.k] = parseFloat(v) || 0; return; }
+  if (f === 'xqty') { S.xfer.q[t.dataset.k] = parseFloat(v) || 0; return; }
+  if (f === 'lqty') { const i = S.left.items.find(x => x.id === t.dataset.id); if (i) i.qty = parseFloat(v) || 0; return; }
   if (f === 'q') { S.q = v; const b = $('#boardlist'); if (b) b.innerHTML = boardList(); return; }
   if (f === 'cq') { S.cq = v; const a = $('#catarea'); if (a) a.innerHTML = catalogArea(); return; }
   if (f === 'text') d.text = v;
@@ -1735,6 +2241,18 @@ document.addEventListener('change', async e => {
   else if (f === 'recv') { const l = S.recv[t.dataset.r] || (S.recv[t.dataset.r] = []); if (t.checked) { if (!l.includes(t.value)) l.push(t.value); } else l.splice(l.indexOf(t.value), 1); refreshSheet(true); }
   else if (f === 'pkunit') { S.pick.unit = t.value; refreshSheet(true); }
   else if (f === 'tm') { const m = S.teamDraft.find(x => x.id === t.dataset.id); if (m) m[t.dataset.k] = t.value; }
+  else if (f === 'cnt') render();
+  else if (f === 'lqty') render();
+  else if (['sfull', 'sre', 'sprice'].includes(f)) stockField(t.dataset.k, {sfull: 'full', sre: 'reorder', sprice: 'price'}[f], parseFloat(t.value) || 0);
+  else if (f === 'xfrom') { S.xfer.from = t.value; S.xfer.q = {}; if (S.xfer.to === t.value) S.xfer.to = (locs().find(l => l.id !== t.value) || {}).id; refreshSheet(true); }
+  else if (f === 'xto') { S.xfer.to = t.value; }
+  else if (f === 'leftjob') { S.left.jobId = t.value; loadLeftItems(); render(); }
+  else if (f === 'ldestid') { const list = t.dataset.ctx === 'dec' ? S.ldec.items : S.left.items, i = list.find(x => x.id === t.dataset.id); if (i) i.destId = t.value; }
+  else if (f === 'leftphoto') { const file = t.files && t.files[0]; if (!file) return; try { S.left.photos.push(await compress(file)); render(); } catch (err) { toast('Could not read that photo'); } }
+  else if (f === 'dropphoto') { const file = t.files && t.files[0]; if (!file) return; try { S.drop.photo = await compress(file); $('#dr-ph').textContent = 'Receipt added ✓'; } catch (err) { toast('Could not read that photo'); } }
+  else if (f === 'rdestloc') { S.recvDest[t.dataset.id].locId = t.value; }
+  else if (f === 'rsel') { t.checked ? S.rsel.add(t.value) : S.rsel.delete(t.value); render(); }
+  else if (f === 'pickck') { store.patch('orders', S.pickOrder, {[`picked.${t.dataset.i}`]: t.checked}); render(); }
   else if (f === 'tmsimple') { const m = S.teamDraft.find(x => x.id === t.dataset.id); if (m) m.simple = t.checked; }
   else if (f === 'runjob') { if (t.value === '__new') { openJobEdit(null, 'run'); t.value = S.run.jobId || ''; } else { S.run.jobId = t.value; ls.set('mr-lastjob', t.value); } }
   else if (f === 'runphoto') { const file = t.files && t.files[0]; if (!file) return; try { S.run.photos.push(await compress(file)); render(); } catch (err) { toast('Could not read that photo'); } }
@@ -1767,6 +2285,7 @@ function migrate() {
     const t = st.team.map((m, i) => i === 0 ? {...m, role: 'admin', pin: m.pin || st.pin || ''} : m);
     store.patch('meta', 'settings', {team: t});
   }
+  ensureShop();
 }
 async function boot() {
   try {

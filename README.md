@@ -26,9 +26,29 @@ Admins, owners and shop each sign in with their own PIN and can change it in **M
 - **Supply run log:** when the crew buys material themselves, they log the job, the receipt and material photos, what they got, and the total.
 - **Shop stock flags:** items the shop already keeps get an "In shop" tag, so nobody buys what's already on the shelf.
 - **Crew message:** owners can post a note at the top of everyone's home screen.
-- **Owner dashboard:** requests, orders, lines ordered, average request-to-order time, short items, supply runs and receipt totals, top material, totals by job and by person, a full activity history, and CSV exports.
+- **Owner dashboard:** truck usage and cost this month, items that keep coming up short by truck, return credits, requests, orders, lines ordered, average request-to-order time, short items, supply runs and receipt totals, top material, totals by job and by person, a full activity history, and CSV exports.
 - **Job material report:** a printable or PDF list of everything that went to a job.
-- **Simple mode:** bigger text and buttons for anyone who wants it.
+- **20/20 mode:** bigger text and buttons for anyone who wants it. Dark mode is optional too.
+- **Review before sending:** the crew checks their whole list on one screen before it goes out.
+
+## Truck stock
+- **Locations:** each truck plus a Shop. Every item has **Full** (how many should be on it) and **Reorder at**. Build a **Standard truck list** once, copy it to every truck, then adjust each one.
+- **Low button:** one tap flags an item. **Friday count:** the numbers come prefilled, so drivers only fix what's off.
+- **Auto restock:** when an item hits Reorder at or gets flagged low, LoadOut adds (Full minus current) to a **Restock** request for that truck. The request goes through the normal approval board and can merge into the next supply house order.
+- **Check-in to truck:** at pickup, choose "To the job" or "Onto a truck / shop". Restock check-ins go straight onto the truck.
+- **Moving material:** move truck to truck, or Shop to truck. Both counts update.
+- **Already have it:** before ordering, requests show green tags like "Shop 6 · Truck 1 4" so you pull from stock first.
+- **Office view:** all trucks side by side with % stocked, plus a "Low across the fleet" list.
+- **Smart numbers:** after 3 weeks of counts, LoadOut suggests better Full and Reorder at numbers from real usage.
+
+## Leftovers and returns
+- **Leftovers:** log them anytime, or when a job is marked done. The list is prefilled from everything that went to the job. Each leftover goes **To truck**, **To shop**, **Return**, **Next job** (reserved), or **Decide later** (the office picks). LoadOut suggests To truck when that truck is low, and Return otherwise.
+- **Returns list:** grouped by supply house, oldest first, with days left in the return window. You set the window in More. At the counter, check off what you dropped and enter the credit or snap the receipt.
+- **Credits:** subtracted from the job's crew receipts. Monthly credits recovered show on the dashboard.
+
+## Runner pick list and lock screen alerts
+- **Pick list:** the runner opens it at the counter and checks off each item as he grabs it. Progress saves live. When he's done, everything checks in, and anything not grabbed gets re-ordered.
+- **Lock screen alerts:** free, using the ntfy app. In More > Alerts, tap *Set up lock screen alerts*, install ntfy, and paste your code. Alerts cover new requests (office), orders sent (runner and requester), approvals, restocks and leftovers to decide.
 
 ## Saving and safety
 
