@@ -21,9 +21,6 @@ jobs:
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "Add the CLOUDFLARE_API_TOKEN secret first (see README)"; exit 1; fi
           [ -z "$CLOUDFLARE_ACCOUNT_ID" ] && unset CLOUDFLARE_ACCOUNT_ID
           npx --yes wrangler@3 deploy
-          # Create the push signing key once. It is never stored in the repo.
-          if npx --yes wrangler@3 secret list | grep -q VAPID_PRIVATE; then
-            echo "Signing key already set"
-          else
-            node keys.mjs | npx --yes wrangler@3 secret put VAPID_PRIVATE
-          fi
+          # The worker makes its own signing key on first use and keeps it in the PUSH_KV store.
+          sleep 5
+          curl -s https://loadout-push.jscarp961.workers.dev/ || true

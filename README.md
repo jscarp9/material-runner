@@ -77,6 +77,6 @@ Without this, Email opens the sender's mail app with the order filled in. To mak
 LoadOut sends real lock screen alerts through a small free Cloudflare Worker (`push/`), the same approach as Overload. GitHub deploys it automatically. One time setup:
 1. In Cloudflare, go to **My Profile > API Tokens > Create Token**, choose the **Edit Cloudflare Workers** template, then **Continue to summary > Create Token**, and copy the token.
 2. In this GitHub repo, go to **Settings > Secrets and variables > Actions > New repository secret**. Name it `CLOUDFLARE_API_TOKEN` and paste the token.
-3. Under **Actions > Deploy LoadOut push server**, tap **Run workflow**. It deploys `loadout-push` and creates the signing key once. The key never goes in the repo.
+3. Under **Actions > Deploy LoadOut push server**, tap **Run workflow**. It deploys `loadout-push`. The worker creates its own signing key the first time it runs and keeps it in the `loadout-push-keys` KV store in Cloudflare, so no key is ever pasted anywhere.
 
 Each person then taps **Turn on alerts** in LoadOut. On iPhone this has to be done from the home screen app.

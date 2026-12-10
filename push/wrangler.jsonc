@@ -2,5 +2,8 @@
   "name": "loadout-push",
   "main": "worker.js",
   "compatibility_date": "2024-11-01",
-  "workers_dev": true
+  "workers_dev": true,
+  "kv_namespaces": [
+    { "binding": "PUSH_KV", "id": "5a2d9830fc7e417b9ff3f78e55f05343" }
+  ]
 }
