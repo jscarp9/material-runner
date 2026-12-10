@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0B1F3A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="LoadOut">
 <title>LoadOut</title>
 <meta name="claude:search" content="A mobile web app for an electrical contractor's crew to request job materials from a full electrical catalog. The office approves requests on a shared board, sends combined orders to the supply house by text or email, and owners get a dashboard, per-person PINs and daily backups. Dark theme with hazard yellow accents, like a jobsite purchase order app.">
@@ -20,7 +20,7 @@
 :root{--bg:#F3F5F9;--p1:#FFFFFF;--p2:#F7F9FC;--p3:#E9EEF5;--line:#E4E9F0;--line2:#D4DBE5;--text:#0E1A2B;--mute:#637085;--y:#FFC41F;--yd:#FFF6D9;--yb:#F6D77A;--ink:#0B1F3A;--ink2:#17396A;--qty:#0B1F3A;--blue:#2563EB;--green:#15803D;--greenb:#DCFCE7;--red:#DC2626;--redb:#FEE2E2;--orange:#C2410C;--orangeb:#FFEDD5;--purple:#6D28D9;--purpleb:#EDE9FE;--blueb:#DBEAFE;--in:#FFFFFF;--shadow:0 1px 2px rgba(14,26,43,.05),0 4px 14px rgba(14,26,43,.05);--chipOn:#0B1F3A;--chipOnT:#FFFFFF;--sb:env(safe-area-inset-bottom)}
 body.dark{--bg:#0B0E13;--p1:#141821;--p2:#1A1F2A;--p3:#232938;--line:#232937;--line2:#2F3646;--text:#EEF2F7;--mute:#8C96A9;--yd:rgba(255,196,31,.12);--yb:rgba(255,196,31,.35);--qty:#FFC41F;--blue:#60A5FA;--green:#34D399;--greenb:rgba(52,211,153,.12);--red:#F87171;--redb:rgba(248,113,113,.12);--orange:#FB923C;--orangeb:rgba(251,146,60,.12);--purple:#A78BFA;--purpleb:rgba(167,139,250,.12);--blueb:rgba(96,165,250,.12);--in:#0F131A;--shadow:none;--chipOn:#FFC41F;--chipOnT:#111}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
-html{background:#0B1F3A}
+html{background:#000}
 html,body{margin:0;height:100%;color:var(--text);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-text-size-adjust:100%}
 body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
 #app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
@@ -38,7 +38,7 @@ body.big main,body.big header.top,body.big nav.bot{zoom:1.15}
 .row{display:flex;align-items:center;gap:8px}.wrap{flex-wrap:wrap}.f1{flex:1}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-header.top{flex:none;z-index:20;display:flex;align-items:center;gap:11px;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;background:linear-gradient(135deg,#0B1F3A 0%,#17396A 100%);color:#fff;box-shadow:0 2px 12px rgba(11,31,58,.18)}
+header.top{flex:none;z-index:20;display:flex;align-items:center;gap:11px;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath d='M0 30h30l10 10h30l10-10h40M0 90h20l10-10h40l10 10h40M60 0v20l10 10v30M90 120v-20l-10-10V70M20 120V100'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.09'%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3Ccircle cx='70' cy='60' r='3'/%3E%3Ccircle cx='30' cy='80' r='3'/%3E%3Ccircle cx='80' cy='90' r='3'/%3E%3Ccircle cx='20' cy='100' r='3'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#0B1F3A 0%,#17396A 100%);color:#fff;box-shadow:0 2px 12px rgba(11,31,58,.18)}
 .logo{width:36px;height:36px;flex:none;border-radius:11px;background:var(--y);color:#111;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 .logo.big{width:72px;height:72px;border-radius:21px;margin:0 auto;box-shadow:0 14px 34px rgba(255,196,31,.35)}
 .brand{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;letter-spacing:.05em;line-height:1}.brand i{font-style:normal;color:var(--y)}
@@ -244,12 +244,85 @@ table.t .num{text-align:right;white-space:nowrap}
 .dest button{padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--p1);font-size:13px;font-weight:700}
 .dest button.on{background:var(--ink);color:#fff;border-color:var(--ink)}body.dark .dest button.on{background:var(--y);color:#111;border-color:var(--y)}
 .avail{display:inline-flex;gap:4px;align-items:center;font-size:11.5px;font-weight:700;color:var(--green);background:var(--greenb);padding:2px 8px;border-radius:999px;margin-left:4px;white-space:nowrap}
+
+/* welcoming design layer */
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:20px 18px 18px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath d='M0 30h30l10 10h30l10-10h40M0 90h20l10-10h40l10 10h40M60 0v20l10 10v30M90 120v-20l-10-10V70M20 120V100'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.09'%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3Ccircle cx='70' cy='60' r='3'/%3E%3Ccircle cx='30' cy='80' r='3'/%3E%3Ccircle cx='80' cy='90' r='3'/%3E%3Ccircle cx='20' cy='100' r='3'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 140% at 100% 0%,#2B63B8 0%,#17396A 45%,#0B1F3A 100%);box-shadow:0 10px 30px rgba(11,31,58,.28);margin-top:2px}
+.hero-t{font-size:15px;opacity:.8;font-weight:600}
+.hero-n{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1;max-width:62%}
+.hero-d{font-size:13px;opacity:.7;margin-top:4px}
+.hero-art{position:absolute;right:-6px;bottom:-4px;width:168px;pointer-events:none}
+.hero-stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;position:relative;max-width:70%}
+.hero-stats span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.hero-stats b{color:var(--y);font-weight:800}
+.sec::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--y);display:inline-block}
+.big-act .ico.blue{background:var(--blueb);color:var(--blue)}.big-act .ico.green{background:var(--greenb);color:var(--green)}.big-act .ico.orange{background:var(--orangeb);color:var(--orange)}
+.allgood .art{width:120px;margin:0 auto 6px;display:block}
+.login-hero{position:relative;overflow:hidden;margin:calc(-1 * env(safe-area-inset-top) - 40px) -18px 18px;padding:calc(env(safe-area-inset-top) + 34px) 18px 26px;color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath d='M0 30h30l10 10h30l10-10h40M0 90h20l10-10h40l10 10h40M60 0v20l10 10v30M90 120v-20l-10-10V70M20 120V100'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.09'%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3Ccircle cx='70' cy='60' r='3'/%3E%3Ccircle cx='30' cy='80' r='3'/%3E%3Ccircle cx='80' cy='90' r='3'/%3E%3Ccircle cx='20' cy='100' r='3'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 140% at 100% 0%,#2B63B8 0%,#17396A 45%,#0B1F3A 100%);border-radius:0 0 28px 28px}
+.login-hero .brand{color:#fff!important}
+.login-hero .art{width:190px;display:block;margin:6px auto -8px}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--p1);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:var(--shadow);font-size:13.5px}
+.tip .ti{width:32px;height:32px;border-radius:10px;background:var(--yd);color:#B45309;display:grid;place-items:center;flex:none}
 #print{display:none}
 @media print{html,body{position:static;height:auto;overflow:visible;background:#fff}body>*:not(#print){display:none!important}#print{display:block;padding:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+<style>
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(90% 60% at 50% 42%,#17396A 0%,#0B1F3A 55%,#050D1A 100%);transition:opacity .45s ease,transform .45s ease;overflow:hidden}
+#splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+#splash .grid{position:absolute;inset:0;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5'%3E%3Cpath d='M0 30h30l10 10h30l10-10h40M0 90h20l10-10h40l10 10h40M60 0v20l10 10v30M90 120v-20l-10-10V70M20 120V100'/%3E%3C/g%3E%3C/svg%3E")}
+#splash svg{width:min(78vw,340px);position:relative}
+#splash .lever{transform-origin:40px 100px;transform:rotate(-38deg);animation:sp-flip .22s .25s cubic-bezier(.5,1.8,.6,1) forwards}
+#splash .led{fill:#3a2a00;animation:sp-led .1s .45s forwards}
+#splash .wire{fill:none;stroke:#FFC41F;stroke-width:4;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:130;animation:sp-draw .45s .45s ease-in forwards}
+#splash .wire0{fill:none;stroke:rgba(255,255,255,.12);stroke-width:4;stroke-linecap:round}
+#splash .spark{offset-path:path("M58 100 H104 L118 86 H162");offset-distance:0%;opacity:0;animation:sp-run .45s .45s ease-in forwards}
+#splash .hex{fill:none;stroke:#FFC41F;stroke-width:2.3;stroke-linejoin:round;stroke-dasharray:50;stroke-dashoffset:50;animation:sp-draw .4s .9s ease-out forwards}
+#splash .hex0{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2.3;stroke-linejoin:round}
+#splash .bolt{fill:#FFC41F;opacity:0;animation:sp-bolt .5s 1.25s forwards}
+#splash .glow{fill:#FFC41F;opacity:0;filter:blur(18px);animation:sp-glow .9s 1.25s forwards}
+#splash .flash{position:absolute;inset:0;background:radial-gradient(40% 30% at 58% 44%,rgba(255,220,110,.55),transparent 70%);opacity:0;animation:sp-flash .6s 1.25s forwards}
+#splash .wm{font:800 34px/1 -apple-system,system-ui,sans-serif;letter-spacing:.06em;color:#fff;margin-top:6px;opacity:0;transform:translateY(8px);animation:sp-up .45s 1.4s forwards;position:relative}
+#splash .wm i{font-style:normal;color:#FFC41F}
+#splash .st{font:600 12px/1 -apple-system,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:12px;position:relative}
+#splash .st b{color:#22C55E;font-weight:700;opacity:0;animation:sp-led .1s 1.4s forwards}
+@keyframes sp-flip{to{transform:rotate(38deg)}}
+@keyframes sp-led{to{fill:#22C55E;opacity:1}}
+@keyframes sp-draw{to{stroke-dashoffset:0}}
+@keyframes sp-run{0%{opacity:1;offset-distance:0%}90%{opacity:1}100%{opacity:0;offset-distance:100%}}
+@keyframes sp-bolt{0%{opacity:0}20%{opacity:1}35%{opacity:.3}50%{opacity:1}100%{opacity:1}}
+@keyframes sp-glow{0%{opacity:0}30%{opacity:.9}100%{opacity:.35}}
+@keyframes sp-flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@keyframes sp-up{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+<div class="grid"></div><div class="flash"></div>
+<svg viewBox="0 0 300 200">
+ <rect x="22" y="70" width="36" height="60" rx="7" fill="#0E2747" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+ <rect x="30" y="80" width="20" height="40" rx="4" fill="#050D1A"/>
+ <g class="lever"><rect x="36" y="78" width="8" height="24" rx="3" fill="#E8EEF6"/></g>
+ <circle class="led" cx="40" cy="124" r="2.6"/>
+ <path class="wire0" d="M58 100 H104 L118 86 H162"/>
+ <path class="wire" d="M58 100 H104 L118 86 H162"/>
+ <circle class="spark" r="5" fill="#FFF6D0" style="filter:drop-shadow(0 0 6px #FFC41F)"/>
+ <g transform="translate(155,55) scale(3.75)">
+  <circle class="glow" cx="12" cy="12" r="6"/>
+  <polygon class="hex0" points="12,2.8 19.8,7.3 19.8,16.7 12,21.2 4.2,16.7 4.2,7.3"/>
+  <polygon class="hex" points="12,2.8 19.8,7.3 19.8,16.7 12,21.2 4.2,16.7 4.2,7.3"/>
+  <path class="bolt" d="M13.2 6.6 8.4 13.3h3.3l-1 4.3 4.9-6.9h-3.4z"/>
+ </g>
+</svg>
+<div class="wm">LOAD<i>OUT</i></div>
+<div class="st">Powering up · <b>Live</b></div>
+<script>
+(function(){var sp=document.getElementById('splash');if(!sp)return;
+ if(/[?&]u=/.test(location.search)){sp.remove();return}
+ var done=false;function bye(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},480)}
+ sp.addEventListener('click',bye);setTimeout(bye,2300);})();
+</script>
+</div>
 <div id="app"><div class="loading">Loading…</div></div>
 <div id="sheet"></div>
 <div id="toast" class="toast"></div>
@@ -346,6 +419,11 @@ const ICONS = {
   key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>'
 };
 const LOGO = (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2.8 19.8,7.3 19.8,16.7 12,21.2 4.2,16.7 4.2,7.3" fill="none" stroke="#111" stroke-width="2.3" stroke-linejoin="round"/><path d="M13.2 6.6 8.4 13.3h3.3l-1 4.3 4.9-6.9h-3.4z" fill="#111"/></svg>`;
+const ART = {
+  truck: `<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="104" cy="108" rx="88" ry="7" fill="#000" opacity=".18"/><rect x="34" y="34" width="96" height="58" rx="8" fill="#FFC41F"/><rect x="34" y="34" width="96" height="12" rx="6" fill="#FFD866"/><path d="M130 52h26l18 20v20h-44z" fill="#F4F7FB"/><path d="M136 58h18l12 14h-30z" fill="#9CC3F5"/><rect x="130" y="80" width="44" height="12" fill="#DDE6F1"/><polygon points="82,44 66,66 78,66 74,84 92,58 80,58 84,44" fill="#0B1F3A"/><circle cx="62" cy="96" r="13" fill="#0B1F3A"/><circle cx="62" cy="96" r="5" fill="#C9D3E0"/><circle cx="150" cy="96" r="13" fill="#0B1F3A"/><circle cx="150" cy="96" r="5" fill="#C9D3E0"/><rect x="170" y="74" width="8" height="6" rx="2" fill="#FFC41F"/><circle cx="24" cy="30" r="3" fill="#FFC41F" opacity=".8"/><circle cx="178" cy="26" r="4" fill="#9CC3F5" opacity=".7"/><path d="M14 58h12M20 52v12" stroke="#FFC41F" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>`,
+  done: `<svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="70" cy="102" rx="44" ry="5" fill="#0B1F3A" opacity=".08"/><rect x="34" y="16" width="72" height="84" rx="10" fill="#fff" stroke="#D4DBE5" stroke-width="2"/><rect x="54" y="8" width="32" height="16" rx="5" fill="#0B1F3A"/><path d="M48 44h34M48 58h44M48 72h26" stroke="#E4E9F0" stroke-width="5" stroke-linecap="round"/><circle cx="98" cy="78" r="20" fill="#22C55E"/><path d="m89 78 7 7 12-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="36" r="3" fill="#FFC41F"/><circle cx="120" cy="26" r="4" fill="#9CC3F5"/><path d="M114 46h10M119 41v10" stroke="#FFC41F" stroke-width="3" stroke-linecap="round"/></svg>`,
+  box: `<svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="70" cy="102" rx="46" ry="5" fill="#0B1F3A" opacity=".08"/><path d="M30 40 70 24l40 16v46L70 102 30 86z" fill="#FFD866"/><path d="M70 56v46L30 86V40z" fill="#FFC41F"/><path d="M30 40 70 56l40-16" fill="none" stroke="#E0A800" stroke-width="2"/><path d="m50 32 40 16" stroke="#fff" stroke-width="6" opacity=".7"/><circle cx="22" cy="28" r="3" fill="#9CC3F5"/><path d="M114 22h10M119 17v10" stroke="#FFC41F" stroke-width="3" stroke-linecap="round"/></svg>`
+};
 const WORDMARK = '<span class="brand">LOAD<i>OUT</i></span>';
 const ic = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
 
@@ -864,7 +942,7 @@ function vLogin() {
   const st = settings(), t = team();
   const btn = m => `<button class="namebtn" data-a="login" data-id="${m.id}"><span class="av">${esc(initials(m.name))}</span><span class="f1 ell">${esc(m.name)}</span>${isOffice(m) && pinOf(m) ? `<span class="mute">${ic('lock', 16)}</span>` : ''}</button>`;
   const field = t.filter(x => !isOffice(x)), office = t.filter(isOffice).sort((a, b) => (b.role === 'admin') - (a.role === 'admin'));
-  return `<div class="login"><div class="logo big">${LOGO(42)}</div><div style="margin-top:16px;font-size:36px">${WORDMARK}</div><div style="font-weight:700;margin-top:6px">${esc(st.company || '')}</div><p class="mute" style="margin-top:4px">Tap your name to get started</p>
+  return `<div class="login"><div class="login-hero"><div class="logo big">${LOGO(42)}</div><div style="margin-top:14px;font-size:36px">${WORDMARK}</div><div style="font-weight:700;margin-top:6px;opacity:.9">${esc(st.company || '')}</div><div class="art">${ART.truck}</div></div><p class="mute" style="margin-top:0;font-weight:600">Welcome! Tap your name to get started.</p>
   ${store.mode === 'demo' ? `<div class="banner" style="text-align:left">Demo PINs: <b>Jake</b> (admin) 0000, <b>Dad</b> 1234, <b>Shop</b> 1111. Tap <b>Mike</b> for the crew side or <b>Sal</b> for 20/20 mode.</div>` : ''}
   ${field.length ? `<div class="sec">Crew</div><div class="names">${field.map(btn).join('')}</div>` : ''}
   <div class="sec">Office</div><div class="names">${office.map(btn).join('')}</div>
@@ -891,12 +969,15 @@ function miniCard(r, inline) {
 }
 function vHome() {
   const u = me(), all = reqs(), t = myTruck(u);
-  let html = `<div class="hello">${greet()}, ${esc(u.name.split(' ')[0])}</div><div class="mute small">${new Date().toLocaleDateString([], {weekday: 'long', month: 'long', day: 'numeric'})}</div>`;
+  const hs = [];
+  if (isOffice(u)) { const a = all.filter(r => r.status === 'new').length, sd = new Set(all.filter(r => r.status === 'approved').map(r => r.jobId)).size, lw = trucks().reduce((x, l) => x + lowCount(l), 0) + (shopLoc() ? lowCount(shopLoc()) : 0); hs.push(`<span><b>${a}</b> to approve</span>`, `<span><b>${sd}</b> to send</span>`); if (lw) hs.push(`<span><b>${lw}</b> low</span>`); }
+  else { const mo = all.filter(r => r.byId === u.id && r.status !== 'received').length; hs.push(`<span><b>${mo}</b> open request${mo === 1 ? '' : 's'}</span>`); if (t) hs.push(`<span><b>${locPct(t)}%</b> truck stocked</span>`); }
+  let html = `<div class="hero"><div class="hero-art">${ART.truck}</div><div class="hero-t">${greet()},</div><div class="hero-n">${esc(u.name.split(' ')[0])}</div><div class="hero-d">${new Date().toLocaleDateString([], {weekday: 'long', month: 'long', day: 'numeric'})}</div><div class="hero-stats">${hs.join('')}</div></div>`;
   const an = settings().announce;
   if (an && an.text && ls.get('mr-ann-seen', 0) !== an.at) html += `<div class="next" style="margin-top:14px"><div class="row" style="align-items:flex-start"><div class="f1"><div class="t">${ic('msg', 16)} Message from ${esc(an.by || 'the office')}</div><div>${esc(an.text)}</div><div class="tiny mute" style="margin-top:4px">${ago(an.at)}</div></div><button class="iconbtn" data-a="anndismiss" aria-label="Got it">${ic('x', 16)}</button></div></div>`;
   if (!(u.subs || []).length && !ls.get('mr-push-nag', 0) && store.mode !== 'demo') html += `<div class="next blu" style="margin-top:14px"><div class="row" style="align-items:flex-start"><div class="f1"><div class="t">${ic('bell', 16)} Turn on alerts?</div><div class="small mute">Get a buzz on your lock screen when ${isOffice(u) ? 'a request comes in' : 'your order is approved or sent'}.</div></div><button class="iconbtn" data-a="pushnag" aria-label="Not now">${ic('x', 16)}</button></div><button class="btn navy block" data-a="pushon">${ic('bell', 16)}Turn on alerts</button></div>`;
   const countDue = t && lItems(t).length && (!t.lastCount || Date.now() - t.lastCount > 6 * 864e5);
-  const truckCard = t ? `<button class="big-act ${countDue ? 'navy' : 'alt'}" data-a="${countDue ? 'count' : 'loc'}" data-id="${t.id}"><span class="ico">${ic(countDue ? 'check' : 'truck', 24)}</span><span class="f1">${countDue ? (new Date().getDay() === 5 ? 'Friday truck count' : 'Quick truck count') : esc(t.name)}<small>${countDue ? 'About 2 minutes. Numbers are already filled in.' : `${locPct(t)}% stocked${lowCount(t) ? ` · ${lowCount(t)} low` : ''}`}</small></span></button>` : '';
+  const truckCard = t ? `<button class="big-act ${countDue ? 'navy' : 'alt'}" data-a="${countDue ? 'count' : 'loc'}" data-id="${t.id}"><span class="ico ${countDue ? '' : 'blue'}">${ic(countDue ? 'check' : 'truck', 24)}</span><span class="f1">${countDue ? (new Date().getDay() === 5 ? 'Friday truck count' : 'Quick truck count') : esc(t.name)}<small>${countDue ? 'About 2 minutes. Numbers are already filled in.' : `${locPct(t)}% stocked${lowCount(t) ? ` · ${lowCount(t)} low` : ''}`}</small></span></button>` : '';
   if (!isOffice(u)) {
     const mine = all.filter(r => r.byId === u.id && r.kind !== 'restock');
     const open = mine.filter(r => r.status !== 'received').sort((a, b) => b.updatedAt - a.updatedAt);
@@ -945,12 +1026,12 @@ function vHome() {
   const lowT = trucks().filter(l => lowCount(l));
   if (lowT.length) html += `<button class="jobrow" data-a="go" data-v="stock" style="width:100%;text-align:left"><span class="iconbtn" style="background:var(--redb);color:var(--red);border:0">${ic('truck', 18)}</span><div class="f1"><b>${lowT.map(l => l.name).join(', ')}</b><div class="small mute">${lowT.reduce((a, l) => a + lowCount(l), 0)} items low · restock is on the list</div></div><span class="mute">›</span></button>`;
   if (short.length) html += `<div class="sec">Came up short this week <span class="n">${short.length}</span></div>` + short.slice(0, 3).map(r => miniCard(r)).join('');
-  if (!todo) html += `<div class="allgood"><div class="ok">${ic('check', 28)}</div><b style="color:var(--text);font-size:17px">All caught up</b><div class="small">Nothing to approve or send right now.</div></div>`;
+  if (!todo) html += `<div class="allgood">${ART.done.replace('<svg', '<svg class="art"')}<b style="color:var(--text);font-size:17px">All caught up</b><div class="small">Nothing to approve or send right now.</div></div>`;
   html += truckCard;
   const sh = shopLoc();
-  if (sh && isOffice(u)) { const lc = lowCount(sh), n = lItems(sh).length; html += `<button class="big-act ${u.role === 'shop' && lc ? 'navy' : 'alt'}" data-a="loc" data-id="${sh.id}"><span class="ico">${ic('hat', 22)}</span><span class="f1">Shop stock<small>${n ? `${n} items · ${locPct(sh)}% stocked${lc ? ` · <b>${lc} low</b>` : ''}` : 'Set up what you keep on the shelves'}</small></span><span class="mute">›</span></button>`; }
+  if (sh && isOffice(u)) { const lc = lowCount(sh), n = lItems(sh).length; html += `<button class="big-act ${u.role === 'shop' && lc ? 'navy' : 'alt'}" data-a="loc" data-id="${sh.id}"><span class="ico orange">${ic('hat', 22)}</span><span class="f1">Shop stock<small>${n ? `${n} items · ${locPct(sh)}% stocked${lc ? ` · <b>${lc} low</b>` : ''}` : 'Set up what you keep on the shelves'}</small></span><span class="mute">›</span></button>`; }
   html += `<div class="grid2" style="margin-top:14px"><button class="btn" data-a="newrun">${ic('cam', 18)}I bought material</button><button class="btn" data-a="leftnew">${ic('redo', 18)}Leftovers</button></div>`;
-  if (isOwner(u)) html += `<button class="big-act alt" data-a="go" data-v="owner" style="margin-top:10px"><span class="ico">${ic('chart', 22)}</span><span class="f1">Owner dashboard<small>Spending, top material, trucks, returns, history</small></span><span class="mute">›</span></button>`;
+  if (isOwner(u)) html += `<button class="big-act alt" data-a="go" data-v="owner" style="margin-top:10px"><span class="ico green">${ic('chart', 22)}</span><span class="f1">Owner dashboard<small>Spending, top material, trucks, returns, history</small></span><span class="mute">›</span></button>`;
   return html;
 }
 
@@ -1543,7 +1624,7 @@ function vStock() {
 function vFleet() {
   const ts = locs(), low = [];
   ts.forEach(l => lItems(l).forEach(i => { if (lvl(i) === 'red') low.push({l, i}); }));
-  if (!trucks().length) return `<div class="allgood"><div class="ok">${ic('truck', 26)}</div><b style="color:var(--text)">Set up your trucks</b><div class="small" style="margin:4px 0 12px">1. Build the Standard truck list. 2. Add each truck. 3. Drivers do a quick count.</div><div class="grid2"><button class="btn" data-a="stockedit" data-id="template">${ic('list', 16)}Standard list</button><button class="btn pri" data-a="addtruck">${ic('plus', 16)}Add a truck</button></div></div>`;
+  if (!trucks().length) return `<div class="allgood">${ART.truck.replace('<svg', '<svg class="art" style="width:170px"')}<b style="color:var(--text)">Set up your trucks</b><div class="small" style="margin:4px 0 12px">1. Build the Standard truck list. 2. Add each truck. 3. Drivers do a quick count.</div><div class="grid2"><button class="btn" data-a="stockedit" data-id="template">${ic('list', 16)}Standard list</button><button class="btn pri" data-a="addtruck">${ic('plus', 16)}Add a truck</button></div></div>`;
   return `<div class="fleet" style="margin-top:10px">${ts.map(l => { const p = locPct(l), lc = lowCount(l), drv = team().find(t => t.id === l.driverId); return `<button class="tcard" data-a="loc" data-id="${l.id}"><div class="row"><b class="f1 ell">${esc(l.name)}</b></div><div class="small mute ell">${drv ? esc(drv.name) : l.type === 'shop' ? 'Shop stock' : 'No driver'}</div><div class="pct" style="margin-top:8px">${p}%</div><div class="lvl"><i class="${pctCls(p)}" style="width:${p}%"></i></div><div class="tiny mute" style="margin-top:6px">${lc ? `<span class="red">${lc} low</span> · ` : ''}${l.type === 'shop' ? lItems(l).length + ' items' : l.lastCount ? 'counted ' + ago(l.lastCount) : 'never counted'}</div></button>`; }).join('')}</div>
   <div class="sec">Low across the fleet <span class="n">${low.length}</span></div>
   ${low.length ? `<div class="panel" style="margin-top:0;padding:0">${low.sort((a, b) => a.i.name.localeCompare(b.i.name)).map(({l, i}) => `<div class="sitem"><div class="f1"><b>${esc(i.name)}</b><div class="small mute">${esc(l.name)}${i.low ? ' · flagged low' : ''}</div></div><span class="cnt red">${fmtNum(i.count)}${+i.full ? ' / ' + fmtNum(i.full) : ''}</span></div>`).join('')}</div>` : `<div class="small mute">Every truck is above its reorder point.</div>`}
@@ -1564,7 +1645,7 @@ function vLoc(L) {
   ${office ? `<button class="btn pri block" style="margin-top:8px" data-a="stockadd" data-id="${L.id}">${ic('plus', 18)}Add items to ${L.type === 'shop' ? 'the shop' : 'this truck'}</button>` : ''}
   ${office && lItems(L).filter(stockSug).length ? `<div class="next blu"><div class="t" style="font-size:14px">${ic('chart', 15)} Smarter numbers are ready</div><div class="small mute">LoadOut watched how fast this ${L.type === 'shop' ? 'shop' : 'truck'} uses things and can set better "always keep" numbers.</div><button class="btn sm navy" data-a="sugall" data-id="${L.id}">Use them</button></div>` : ''}
   <div class="sec">What's on it <span class="n">${its.length}</span></div>
-  ${its.length ? `<div class="tiny mute" style="margin:-4px 0 8px">Tap any item to change the count. Running out? Tap <b>Low</b> and it goes on the restock list.</div><div class="panel" style="margin-top:0;padding:0">${its.map(i => { const lv = lvl(i), pc = pctOf(i); return `<div class="sitem" data-a="item" data-loc="${L.id}" data-k="${i.key}" style="cursor:pointer"><div class="f1"><div class="row"><b class="f1 ell">${esc(i.name)}</b><span class="cnt ${lv === 'red' ? 'red' : ''}">${fmtNum(i.count)}${+i.full ? ` / ${fmtNum(i.full)}` : ''} <span class="tiny mute">${esc(i.unit)}</span></span></div>${+i.full ? `<div class="lvl"><i class="lv-${lv}" style="width:${Math.max(4, pc)}%"></i></div>` : ''}</div><button class="lowbtn ${i.low ? 'on' : ''}" data-a="low" data-loc="${L.id}" data-k="${i.key}">${i.low ? 'Low ✓' : 'Low'}</button></div>`; }).join('')}</div>` : (L.type === 'shop' && office ? `<div class="allgood"><div class="ok">${ic('hat', 26)}</div><b style="color:var(--text)">Set up the shop stock</b><div class="small" style="margin:4px 0 12px">Add what you keep on the shelves. Set <b>Full</b> and <b>Reorder at</b> and LoadOut will restock it for you, just like a truck.</div><button class="btn pri" data-a="stockedit" data-id="${L.id}">${ic('plus', 16)}Add shop items</button></div>` : `<div class="empty small">${office ? 'No items yet. Tap Edit list, or copy the Standard truck list from All trucks.' : 'Nothing on this list yet.'}</div>`)}
+  ${its.length ? `<div class="tiny mute" style="margin:-4px 0 8px">Tap any item to change the count. Running out? Tap <b>Low</b> and it goes on the restock list.</div><div class="panel" style="margin-top:0;padding:0">${its.map(i => { const lv = lvl(i), pc = pctOf(i); return `<div class="sitem" data-a="item" data-loc="${L.id}" data-k="${i.key}" style="cursor:pointer"><div class="f1"><div class="row"><b class="f1 ell">${esc(i.name)}</b><span class="cnt ${lv === 'red' ? 'red' : ''}">${fmtNum(i.count)}${+i.full ? ` / ${fmtNum(i.full)}` : ''} <span class="tiny mute">${esc(i.unit)}</span></span></div>${+i.full ? `<div class="lvl"><i class="lv-${lv}" style="width:${Math.max(4, pc)}%"></i></div>` : ''}</div><button class="lowbtn ${i.low ? 'on' : ''}" data-a="low" data-loc="${L.id}" data-k="${i.key}">${i.low ? 'Low ✓' : 'Low'}</button></div>`; }).join('')}</div>` : (L.type === 'shop' && office ? `<div class="allgood">${ART.box.replace('<svg', '<svg class="art"')}<b style="color:var(--text)">Set up the shop stock</b><div class="small" style="margin:4px 0 12px">Add what you keep on the shelves. Set <b>Full</b> and <b>Reorder at</b> and LoadOut will restock it for you, just like a truck.</div><button class="btn pri" data-a="stockedit" data-id="${L.id}">${ic('plus', 16)}Add shop items</button></div>` : `<div class="empty small">${office ? 'No items yet. Tap Edit list, or copy the Standard truck list from All trucks.' : 'Nothing on this list yet.'}</div>`)}
   ${office && L.type === 'truck' ? `<button class="btn sm ghost block" style="margin-top:10px" data-a="truckedit" data-id="${L.id}">${ic('sliders', 15)}Truck name and driver</button>` : ''}`;
 }
 function vCount() {
@@ -1698,7 +1779,7 @@ function vReturns() {
   S.rsel = S.rsel || new Set();
   return `<div class="row"><button class="iconbtn" data-a="go" data-v="stock" aria-label="Back">${ic('back')}</button><h1 class="disp h1 f1">Returns</h1></div>
   <div class="kpis" style="margin-top:10px"><div class="kpi"><b>${waiting.length}</b><span>Waiting to go back</span></div><div class="kpi"><b class="${near ? 'warn' : ''}">${near}</b><span>Near the ${win} day window</span></div><div class="kpi"><b class="grn">$${Math.round(month).toLocaleString()}</b><span>Credits this month</span></div></div>
-  ${Object.entries(groups).map(([sup, rs]) => `<div class="sec">${esc(sup)} <span class="n">${rs.length}</span></div><div class="panel" style="margin-top:0;padding:0">${rs.map(r => { const days = Math.floor((Date.now() - r.boughtAt) / 864e5), left = win - days; return `<label class="sitem" style="cursor:pointer"><input type="checkbox" data-f="rsel" value="${r.id}" ${S.rsel.has(r.id) ? 'checked' : ''} style="width:22px;height:22px;flex:none;accent-color:#16A34A"><div class="f1"><b>${esc(qtyStr(r, true))} ${esc(r.name)}</b><div class="tiny mute">${esc(r.jobName)} · bought ${days} day${days === 1 ? '' : 's'} ago</div></div><span class="pill ${left < 0 ? 'st-del' : left <= 7 ? 'st-hd' : 'st-rc'}">${left < 0 ? 'past window' : left + 'd left'}</span></label>`; }).join('')}</div>`).join('') || `<div class="allgood"><div class="ok">${ic('check', 26)}</div><b style="color:var(--text)">Nothing waiting to go back</b><div class="small">Leftovers marked "Return" show up here.</div></div>`}
+  ${Object.entries(groups).map(([sup, rs]) => `<div class="sec">${esc(sup)} <span class="n">${rs.length}</span></div><div class="panel" style="margin-top:0;padding:0">${rs.map(r => { const days = Math.floor((Date.now() - r.boughtAt) / 864e5), left = win - days; return `<label class="sitem" style="cursor:pointer"><input type="checkbox" data-f="rsel" value="${r.id}" ${S.rsel.has(r.id) ? 'checked' : ''} style="width:22px;height:22px;flex:none;accent-color:#16A34A"><div class="f1"><b>${esc(qtyStr(r, true))} ${esc(r.name)}</b><div class="tiny mute">${esc(r.jobName)} · bought ${days} day${days === 1 ? '' : 's'} ago</div></div><span class="pill ${left < 0 ? 'st-del' : left <= 7 ? 'st-hd' : 'st-rc'}">${left < 0 ? 'past window' : left + 'd left'}</span></label>`; }).join('')}</div>`).join('') || `<div class="allgood">${ART.done.replace('<svg', '<svg class="art"')}<b style="color:var(--text)">Nothing waiting to go back</b><div class="small">Leftovers marked "Return" show up here.</div></div>`}
   ${waiting.length ? `<div class="small mute" style="margin-top:10px">At the counter: check what you dropped off, then tap below.</div><button class="btn pri block big" style="margin-top:8px" data-a="dropoff" ${S.rsel.size ? '' : 'disabled'}>${ic('check', 18)}Dropped off${S.rsel.size ? ' ' + S.rsel.size : ''}</button>` : ''}
   <div class="sec">Return trips</div>${trips.slice(0, 20).map(t => `<div class="jobrow"><div class="f1"><b>${esc(t.supply)}</b><div class="small mute">${fmtDate(t.at)} · ${esc(t.by)} · ${t.itemIds.length} item${t.itemIds.length === 1 ? '' : 's'}</div></div><b class="grn">${t.amount ? '$' + fmtNum(t.amount) : 'no credit'}</b>${t.photo ? `<button class="iconbtn" data-a="tripphoto" data-id="${t.id}" aria-label="Receipt">${ic('cam', 16)}</button>` : ''}</div>`).join('') || '<div class="small mute">No returns dropped off yet.</div>'}`;
 }
@@ -2344,7 +2425,7 @@ function migrate() {
   ensureShop();
 }
 /* ---------------- auto update: always run the newest version ---------------- */
-const APP_VERSION = '2026.12.09.6';
+const APP_VERSION = '2026.12.10.1';
 async function checkUpdate() {
   try {
     const t = await (await fetch(location.pathname + '?check=' + Date.now(), {cache: 'no-store'})).text();
