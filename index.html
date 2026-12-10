@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Materials">
+<title>Material Runner</title>
+<meta name="claude:search" content="A mobile web app for an electrical contractor's crew to request job materials. Workers type, talk or tap items into a list, the office approves requests on a shared board grouped by job, then sends a combined order to the supply house by text or email. Dark theme with hazard yellow accents, like a jobsite material tracker or purchase order app.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffc61a'/%3E%3Cpath d='M36 8 16 36h14l-3 20 21-29H34z' fill='%23111'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f13;--panel:#151820;--panel2:#1c202a;--line:#272c38;--text:#eef1f6;--mute:#8d95a7;--y:#ffc61a;--blue:#5aa9ff;--green:#34d399;--red:#ff5c5c;--orange:#ff9f43;--purple:#a78bfa;--r:16px;--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:radial-gradient(900px 420px at 50% -180px,#232a3b 0,transparent 65%),var(--bg)}
+body.noscroll{overflow:hidden}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.disp{font-family:"Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase;font-weight:800}
+.h1{font-size:30px;margin:4px 0 6px;line-height:1}
+.h2{font-size:22px;margin:0;line-height:1.1}
+.mute{color:var(--mute)}.small{font-size:13px}.red{color:var(--red)!important}.warn{color:var(--orange)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:rgba(13,15,19,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{width:36px;height:36px;flex:none;border-radius:11px;background:var(--y);color:#111;display:grid;place-items:center;box-shadow:0 6px 18px rgba(255,198,26,.25)}
+.logo.big{width:72px;height:72px;border-radius:22px;margin:0 auto}
+.logo svg{fill:#111;stroke:none}
+.sync{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mute);padding:5px 9px;border:1px solid var(--line);border-radius:999px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.sync.demo i{background:var(--y);box-shadow:0 0 0 3px rgba(255,198,26,.18)}
+.sync.off i{background:var(--red);box-shadow:0 0 0 3px rgba(255,92,92,.18)}
+.avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:700;font-size:13px}
+main{max-width:760px;margin:0 auto;padding:16px 14px calc(120px + var(--sb))}
+.banner{background:rgba(255,198,26,.08);border:1px dashed rgba(255,198,26,.45);color:#ffe08a;border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+nav.bot{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;align-items:flex-end;padding:8px 6px calc(8px + var(--sb));background:rgba(17,19,25,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav.bot>button{position:relative;flex:1;max-width:90px;background:none;border:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:4px 0}
+nav.bot>button.on{color:var(--y)}
+nav.bot .fab{flex:none;width:60px;height:60px;max-width:none;border-radius:20px;background:var(--y);color:#111;justify-content:center;margin:-30px 4px 0;box-shadow:0 10px 26px rgba(255,198,26,.35),0 0 0 6px var(--bg)}
+.badge{position:absolute;top:-2px;right:calc(50% - 22px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-style:normal;font-weight:700;display:grid;place-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;color:var(--text)}
+.stat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:32px;line-height:1}
+.stat span{font-size:12px;color:var(--mute);font-weight:600}
+.stat.hot{border-color:rgba(255,92,92,.5);background:linear-gradient(180deg,rgba(255,92,92,.12),var(--panel))}
+.stat.hot b{color:var(--red)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin:0 -14px;padding-left:14px;padding-right:14px}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;margin:0;padding:2px 0}
+.sheet .chips:not(.wrap){margin:0 -16px;padding-left:16px;padding-right:16px}
+.chip{flex:none;padding:8px 13px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--text);font-weight:600;font-size:13.5px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--y);color:#111;border-color:var(--y)}
+.chip .n{font-size:11px;background:rgba(255,255,255,.1);padding:1px 6px;border-radius:9px}
+.chip.on .n{background:rgba(0,0,0,.15)}
+.grp{margin-top:18px}
+.grp-h{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.grp-h .disp{font-size:19px;line-height:1.1}
+.card{display:block;width:100%;text-align:left;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 12px 16px;position:relative;overflow:hidden;margin-bottom:10px;transition:transform .12s,border-color .12s}
+.card:active{transform:scale(.985)}
+.card.urgent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:repeating-linear-gradient(45deg,var(--y) 0 6px,#111 6px 12px)}
+.ref{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.04em}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid;letter-spacing:.02em;white-space:nowrap}
+.st-new{color:var(--y);border-color:rgba(255,198,26,.4);background:rgba(255,198,26,.08)}
+.st-ap{color:var(--blue);border-color:rgba(90,169,255,.4);background:rgba(90,169,255,.08)}
+.st-or{color:var(--purple);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)}
+.st-rc{color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+.st-hd{color:var(--orange);border-color:rgba(255,159,67,.4);background:rgba(255,159,67,.08)}
+.urg{color:#111;background:var(--y);border-color:var(--y)}
+.ilist{list-style:none;margin:10px 0 8px;padding:0;font-size:14.5px}
+.ilist li{padding:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ilist b{display:inline-block;min-width:58px;margin-right:8px;color:var(--y);font-weight:700}
+.meta{flex-wrap:wrap;gap:4px 6px}.meta svg{vertical-align:-3px}
+.empty{text-align:center;color:var(--mute);padding:36px 12px}
+.empty .big{font-size:40px;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+.btn:disabled{opacity:.4}
+.btn.sm{padding:8px 12px;font-size:13.5px;border-radius:10px}
+.btn.big{padding:16px;font-size:16.5px;border-radius:14px}
+.btn.block{width:100%}
+.btn.pri{background:var(--y);border-color:var(--y);color:#111}
+.btn.ok{background:var(--green);border-color:var(--green);color:#052b1d}
+.btn.danger{color:var(--red)}
+.btn.dangerfill{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent}
+.btn.rec{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,92,92,.18)}}
+.iconbtn{width:38px;height:38px;flex:none;border-radius:11px;border:1px solid var(--line);background:var(--panel2);color:var(--mute);display:grid;place-items:center}
+input,select,textarea{width:100%;background:#0f1218;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px;font:inherit;font-size:16px;outline:none;transition:border-color .12s}
+input:focus,select:focus,textarea:focus{border-color:var(--y)}
+textarea{resize:vertical}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238d95a7' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.lbl{display:block;font-size:11.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:20px 0 8px}
+.quick{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
+.quick textarea{border:0;background:transparent;padding:4px 4px 8px;min-height:96px}
+.qbar{border-top:1px solid var(--line);padding-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--text);text-align:left;font-weight:600;font-size:13.5px;display:flex;flex-direction:column;gap:2px;min-height:58px}
+.tile:active{border-color:var(--y)}
+.count{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;border-radius:9px;background:var(--y);color:#111;font-size:16px;vertical-align:3px;margin-left:4px}
+.irow{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;animation:pop .2s}
+@keyframes pop{from{transform:scale(.97);opacity:.4}}
+.irow .iname{font-weight:600;padding:10px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:11px;overflow:hidden;flex:none;background:#0f1218}
+.step button{width:38px;height:42px;background:var(--panel2);border:0;color:var(--text);font-size:20px;font-weight:600}
+.step input{width:56px;text-align:center;border:0;border-radius:0;padding:8px 2px;font-weight:700;background:transparent}
+.step.big button{width:52px;height:52px;font-size:24px}.step.big input{width:84px;font-size:22px}
+.unit{width:96px;flex:none;padding:10px 28px 10px 10px}
+.inote{flex:1;min-width:0;padding:10px}
+.seg{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:700}
+.seg.on{border-color:var(--y);background:rgba(255,198,26,.1);color:var(--y)}
+.toggle{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);text-align:left}
+.sw{width:46px;height:28px;border-radius:14px;background:#2a303d;position:relative;flex:none;transition:.15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.toggle.on{border-color:var(--y)}.toggle.on .sw{background:var(--y)}.toggle.on .sw::after{left:21px;background:#111}
+.datein{width:auto;flex:none;padding:7px 10px;border-radius:999px;font-size:14px}
+.datein.on{border-color:var(--y);color:var(--y)}
+.photos{display:flex;gap:8px;flex-wrap:wrap}
+.ph{position:relative;width:88px;height:88px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;display:grid;place-items:center}
+.ph.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);border-style:dashed}
+.submitbar{position:fixed;left:0;right:0;bottom:calc(76px + var(--sb));z-index:25;padding:10px 14px;background:linear-gradient(180deg,transparent,var(--bg) 35%)}
+.submitbar .btn{max-width:732px;margin:0 auto;display:flex;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:8px 16px calc(24px + var(--sb));animation:up .24s cubic-bezier(.2,.9,.3,1)}
+@media(min-width:700px){.sheet-bg{align-items:center}.sheet{border-radius:24px;border-bottom:1px solid var(--line);max-height:86vh}}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px);opacity:.3}}
+.grab{width:42px;height:5px;border-radius:9px;background:#353c4b;margin:4px auto 12px}
+.metas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.metas div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.metas span{display:block;font-size:11px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.metas b{font-size:14px}
+.ilist2{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ilist2 .li{display:flex;gap:10px;padding:11px 12px;border-top:1px solid var(--line);background:var(--panel2)}
+.ilist2 .li:first-child{border-top:0}
+.q{min-width:64px;flex:none;color:var(--y)}
+.check{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-bottom:6px;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--y);margin:0}
+.check.done{border-color:rgba(52,211,153,.5)}.check.done span{text-decoration:line-through;color:var(--mute)}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap}
+.alert{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(255,92,92,.1);border:1px solid rgba(255,92,92,.4);color:#ffb3b3;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.acts .btn{flex:1 1 calc(50% - 4px)}
+.log{font-size:13.5px;display:flex;flex-direction:column;gap:6px;border-left:2px solid var(--line);padding-left:12px}
+.linkrow{display:flex;align-items:center;gap:8px;width:100%;margin-top:12px;padding:11px 12px;border-radius:12px;border:1px solid rgba(167,139,250,.4);background:rgba(167,139,250,.08);color:var(--purple);font-weight:700}
+.link{color:var(--blue);text-decoration:none;display:inline-flex;gap:4px;align-items:center;margin-top:4px}
+.sendgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.sendgrid .wide{grid-column:1/-1}
+.preview{margin-top:14px}.preview summary{color:var(--mute);font-weight:600;cursor:pointer}
+.preview pre{white-space:pre-wrap;background:#0f1218;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px;margin-top:8px}
+.login{max-width:440px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 40px) 18px 40px;text-align:center}
+.login .lbl{text-align:left}
+.login input,.login select{text-align:left}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.namebtn{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:700;text-align:left}
+.av{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.panel h3{margin:0 0 4px;font-size:18px}
+.panel .lbl{margin-top:12px}
+.tm{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:var(--panel2)}
+.tm .grid2{margin-top:8px}
+.jobcard .cnts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+table.mat{width:100%;border-collapse:collapse;font-size:14px}
+table.mat td{padding:9px 10px;border-top:1px solid var(--line)}
+table.mat tr:first-child td{border-top:0}
+table.mat td.q{text-align:right;font-weight:700;width:90px}
+.toast{position:fixed;left:50%;bottom:calc(150px + var(--sb));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:90;background:#f4f6fa;color:#111;border-radius:14px;padding:12px 14px;font-weight:600;font-size:14px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:.2s;max-width:calc(100% - 28px);width:max-content}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:#111;color:var(--y);border:0;border-radius:9px;padding:7px 11px;font-weight:800}
+.shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.loading{display:grid;place-items:center;min-height:80vh;color:var(--mute)}
+#print{display:none}
+@media print{body{background:#fff}body>*:not(#print){display:none!important}#print{display:block;padding:10px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="loading">Loading…</div></div>
+<div id="sheet"></div>
+<div id="toast" class="toast"></div>
+<div id="print"></div>
+<script type="module">
+/* ============================================================
+   MATERIAL RUNNER — settings
+   1) Firebase: paste your web app config below to go live (see README).
+      Leave it as null to run in demo mode (data stays on one device).
+   2) EmailJS (optional): fill in to send emails automatically.
+   ============================================================ */
+const CONFIG = {
+  firebase: {
+    apiKey: "AIzaSyBVD_nWPeRpqNO2UkRqWybCfuAhCrWNuUk",
+    authDomain: "material-runner.firebaseapp.com",
+    projectId: "material-runner",
+    storageBucket: "material-runner.firebasestorage.app",
+    messagingSenderId: "352280074157",
+    appId: "1:352280074157:web:87f09d0587b3d0aec77324"
+  },
+  /* example:
+  firebase: {
+    apiKey: "AIza...",
+    authDomain: "your-project.firebaseapp.com",
+    projectId: "your-project",
+    storageBucket: "your-project.appspot.com",
+    messagingSenderId: "1234567890",
+    appId: "1:1234567890:web:abc123"
+  },
+  */
+  emailjs: { publicKey: "", serviceId: "", templateId: "" }
+};
+
+/* ---------------- utilities ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const mkRef = () => Array.from({length: 4}, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.random() * 32 | 0]).join('');
+const clone = o => JSON.parse(JSON.stringify(o));
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const dstr = t => { const x = new Date(t); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+const today = () => dstr(Date.now());
+const tomorrow = () => dstr(Date.now() + 864e5);
+const fmtNum = n => { n = +n || 0; return Number.isInteger(n) ? String(n) : String(+n.toFixed(2)); };
+const qtyStr = (i, showEa) => fmtNum(i.qty) + (i.unit && (i.unit !== 'ea' || showEa) ? ' ' + i.unit : '');
+const initials = n => String(n || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+const norm = s => String(s).toLowerCase().replace(/["”″]/g, 'in').replace(/[^a-z0-9/]+/g, ' ').trim();
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function ago(t) { const s = (Date.now() - t) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; const d = Math.floor(s / 86400); return d === 1 ? 'yesterday' : d + 'd ago'; }
+const fmtDate = t => new Date(t).toLocaleString([], {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
+function needLabel(n) {
+  if (!n) return '-';
+  if (n.slot === 'ASAP') return 'ASAP';
+  const d = n.date === today() ? 'Today' : n.date === tomorrow() ? 'Tomorrow' : new Date(n.date + 'T12:00').toLocaleDateString([], {weekday: 'short', month: 'short', day: 'numeric'});
+  return d + (n.slot && n.slot !== 'Any' ? ' ' + n.slot : '');
+}
+const needKey = n => !n ? 'z' : n.slot === 'ASAP' ? '0' : n.date + ({AM: 1, PM: 2, Any: 3}[n.slot] || 3);
+const isDue = r => ['new', 'approved', 'ordered', 'hold'].includes(r.status) && r.need && (r.need.slot === 'ASAP' || r.need.date <= today());
+const isOver = r => ['new', 'approved', 'ordered', 'hold'].includes(r.status) && r.need && r.need.slot !== 'ASAP' && r.need.date < today();
+
+const ICONS = {
+  bolt: '<path d="M14 2 4 14h7l-1 8 10-13h-7l1-7z"/>',
+  board: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+  truck: '<path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/><circle cx="6.5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  hat: '<path d="M4 17v-1a8 8 0 0 1 16 0v1M2 17h20v2H2zM10 8.5V5h4v3.5"/>',
+  sliders: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  check: '<path d="m5 12 5 5 9-10"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  pin: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
+  msg: '<path d="M4 5h16v11H9l-5 4z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
+  print: '<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>',
+  bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/>',
+  redo: '<path d="M20 5v5h-5M20 10a8 8 0 1 0-1 6"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'
+};
+const ic = (n, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+
+/* ---------------- catalog ---------------- */
+const SZ = ['1/2"', '3/4"', '1"', '1-1/4"', '1-1/2"', '2"', '2-1/2"', '3"', '4"'];
+const SZS = SZ.slice(0, 5);
+const AWG = ['14', '12', '10', '8', '6', '4', '2', '1/0'];
+const CABLE = ['14/2', '12/2', '12/3', '10/2', '10/3'];
+const CAT = [
+  {label: 'Conduit', items: [
+    {n: '{s} EMT', u: 'sticks', s: SZ}, {n: '{s} PVC Sch 40', u: 'sticks', s: SZ}, {n: '{s} Rigid (GRC)', u: 'sticks', s: SZ},
+    {n: '{s} Flex', u: 'ft', s: SZS}, {n: '{s} Liquidtight', u: 'ft', s: SZS}, {n: 'Unistrut 1-5/8" 10\'', u: 'sticks'},
+    {n: '{s} All thread', u: 'sticks', s: ['1/4"', '3/8"', '1/2"']}]},
+  {label: 'Fittings', items: [
+    {n: '{s} EMT set screw connector', s: SZ}, {n: '{s} EMT set screw coupling', s: SZ},
+    {n: '{s} EMT compression connector', s: SZ}, {n: '{s} EMT compression coupling', s: SZ},
+    {n: '{s} EMT 90', s: SZ}, {n: '{s} 1-hole strap', s: SZ}, {n: '{s} 2-hole strap', s: SZ}, {n: '{s} Strut strap', s: SZ},
+    {n: '{s} LB', s: SZ}, {n: '{s} PVC male adapter', s: SZ}, {n: '{s} PVC coupling', s: SZ}, {n: '{s} PVC 90', s: SZ},
+    {n: '{s} Plastic bushing', s: SZ}, {n: '{s} Flex connector', s: SZS}]},
+  {label: 'Wire', items: [
+    {n: '#{s} THHN Black', u: 'ft', s: AWG}, {n: '#{s} THHN White', u: 'ft', s: AWG}, {n: '#{s} THHN Red', u: 'ft', s: AWG},
+    {n: '#{s} THHN Blue', u: 'ft', s: AWG}, {n: '#{s} THHN Green', u: 'ft', s: AWG},
+    {n: '{s} MC', u: 'ft', s: CABLE}, {n: '{s} Romex (NM-B)', u: 'ft', s: CABLE}, {n: '#{s} Bare copper', u: 'ft', s: ['10', '8', '6', '4']}]},
+  {label: 'Boxes', items: [
+    {n: '4" sq box 1-1/2" deep'}, {n: '4" sq box 2-1/8" deep'}, {n: '{s} mud ring', s: ['1-gang 1/2"', '1-gang 5/8"', '2-gang 1/2"', '2-gang 5/8"']},
+    {n: '4" sq blank cover'}, {n: 'Single gang old work box'}, {n: '2-gang old work box'}, {n: 'Single gang new work box'},
+    {n: '4" round ceiling box'}, {n: 'Fan rated box'}, {n: 'Handy box'}]},
+  {label: 'Devices', items: [
+    {n: '15A duplex receptacle'}, {n: '20A duplex receptacle'}, {n: '20A GFCI receptacle'}, {n: 'Single pole switch'},
+    {n: '3-way switch'}, {n: '4-way switch'}, {n: 'Dimmer'}, {n: '{s} plate', s: ['1-gang duplex', '1-gang decora', '2-gang decora', '1-gang blank']},
+    {n: 'Occupancy sensor'}]},
+  {label: 'Breakers', items: [
+    {n: '{s} breaker', s: ['15A 1P', '20A 1P', '20A 2P', '30A 2P', '40A 2P', '50A 2P', '60A 2P', '100A 2P']},
+    {n: '{s} AFCI breaker', s: ['15A', '20A']}, {n: '{s} GFCI breaker', s: ['15A', '20A']}]},
+  {label: 'Hardware', items: [
+    {n: 'Wire nuts {s}', u: 'box', s: ['Yellow', 'Red', 'Tan', 'Blue', 'Grey', 'Orange']},
+    {n: 'Wago {s}', u: 'box', s: ['221-412 (2 port)', '221-413 (3 port)', '221-415 (5 port)']},
+    {n: 'Beam clamp {s}', s: ['1/4"', '3/8"']}, {n: 'Tapcons {s}', u: 'box', s: ['3/16 x 1-1/4', '1/4 x 1-3/4']},
+    {n: 'Tie wraps {s}', u: 'pack', s: ['8"', '11"', '14"']}, {n: 'Electrical tape {s}', u: 'roll', s: ['Black', 'White', 'Red', 'Green']},
+    {n: 'Ground screws', u: 'box'}, {n: 'Ground rod 8\''}, {n: 'Caddy clips', u: 'box'}, {n: 'Drywall anchors', u: 'box'}]}
+];
+const UNITS = ['ea', 'ft', 'sticks', 'box', 'roll', 'spool', 'pack', 'bag', 'case', 'pail'];
+
+//#PARSER-START
+/* ---------------- list parser: turns "10 sticks 3/4 emt" into an item ---------------- */
+const UNITW = {ea:'ea',each:'ea',pc:'ea',pcs:'ea',piece:'ea',pieces:'ea',ft:'ft',feet:'ft',foot:'ft',stick:'sticks',sticks:'sticks',length:'sticks',lengths:'sticks',box:'box',boxes:'box',bx:'box',roll:'roll',rolls:'roll',spool:'spool',spools:'spool',reel:'spool',reels:'spool',bag:'bag',bags:'bag',case:'case',cases:'case',pack:'pack',packs:'pack',pk:'pack',pail:'pail',pails:'pail'};
+const NEEDS_OF = ['box', 'case', 'bag', 'pack', 'length', 'stick', 'roll'];
+const CAPS = {emt:'EMT',pvc:'PVC',thhn:'THHN',thwn:'THWN',xhhw:'XHHW',mc:'MC',gfci:'GFCI',afci:'AFCI',lb:'LB',ll:'LL',lr:'LR',nm:'NM',grc:'GRC',imc:'IMC',sch:'Sch',romex:'Romex',wago:'Wago',led:'LED',tr:'TR',wr:'WR',so:'SO',ser:'SER',seu:'SEU'};
+function guessUnit(n, q) {
+  const l = n.toLowerCase();
+  if (/\b(emt|pvc|rigid|grc|imc|conduit|unistrut|strut|all ?thread)\b/.test(l) && !/(conn|coup|strap|elbow|\b90|\b45|\blb\b|adapter|box|bush|clamp|fitting|\bell|nipple|cap|sweep|body|locknut|hanger|nut|rod|glue|cement|cover)/.test(l)) return 'sticks';
+  if (/\b(thhn|thwn|xhhw|mc|romex|nm|wire|cable|so|flex|liquidtight|bare)\b/.test(l) && q >= 20 && !/(conn|staple|box|nut|strap|clamp|lug)/.test(l)) return 'ft';
+  if (/(wire ?nuts?|tapcons?|screws|anchors|staples)/.test(l) && q <= 10) return 'box';
+  return 'ea';
+}
+function parseLine(raw) {
+  let s = String(raw).replace(/^\s*(?:[-*•·]+|\d+\.(?=\s+\d))\s*/, '').replace(/\s+/g, ' ').trim();
+  if (!s || !/[a-z0-9]/i.test(s)) return null;
+  let qty = null, unit = null, m;
+  if ((m = s.match(/^qty[:\s]*(\d+(?:\.\d+)?)\s+(.+)$/i))) { qty = +m[1]; s = m[2]; }
+  else if ((m = s.match(/^\(?\s*(\d+(?:\.\d+)?)\s*\)?\s*(?:(x|×|pcs?|ea|each)\b\.?|(['’]|ft\b\.?|feet\b))?\s*[-–:=]?\s+(.+)$/i))) {
+    qty = +m[1]; if (m[3]) unit = 'ft'; s = m[4];
+  }
+  if (!unit && (m = s.match(/^([a-z]+)\.?\s+(of\s+)?(.+)$/i))) {
+    const w = m[1].toLowerCase();
+    if (UNITW[w] && (m[2] || !NEEDS_OF.includes(w))) { unit = UNITW[w]; s = m[3]; }
+  }
+  if (qty == null) {
+    if ((m = s.match(/^(.+?)\s*\(\s*(\d+(?:\.\d+)?)\s*\)\s*$/))) { s = m[1]; qty = +m[2]; }
+    else if ((m = s.match(/^(.+?)\s+(\d+(?:\.\d+)?)\s*(ft|feet|['’])\.?\s*$/i))) { s = m[1]; qty = +m[2]; unit = 'ft'; }
+    else if ((m = s.match(/^(.+?)\s+(?:[-–x×@=:]|qty:?)\s*(\d+(?:\.\d+)?)\s*([a-z'’]+)?\.?\s*$/i))) {
+      const u = m[3] ? m[3].toLowerCase() : '';
+      if (!u || UNITW[u] || u === "'" || u === '’') { s = m[1]; qty = +m[2]; if (u) unit = UNITW[u] || 'ft'; }
+    }
+  }
+  s = s.replace(/^of\s+/i, '').replace(/\s*[-–,:]\s*$/, '').trim();
+  if (!s) return null;
+  s = s.replace(/\b[a-z]+\b/gi, w => CAPS[w.toLowerCase()] || w);
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  if (qty == null || qty <= 0) qty = 1;
+  if (!unit) unit = guessUnit(s, qty);
+  return {id: uid(), qty, unit, name: s, note: ''};
+}
+const parseList = text => String(text).split(/\n|;/).map(parseLine).filter(Boolean);
+const NUMW = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90,hundred:100};
+function speechToLines(t) {
+  let s = ' ' + t.toLowerCase() + ' ';
+  s = s.replace(/\b(?:1|one) and (?:a )?half(?: inch(?:es)?)?\b|\binch and a half\b/g, '1-1/2"')
+       .replace(/\b(?:1|one) and (?:a )?quarter(?: inch(?:es)?)?\b|\binch and a quarter\b/g, '1-1/4"')
+       .replace(/\b(?:three[- ]quarters?|3\/4)(?: of an)?(?: inch(?:es)?)\b/g, '3/4"').replace(/\bthree[- ]quarters?\b/g, '3/4"')
+       .replace(/\b(?:half|1\/2)(?:[- ]inch| an inch)\b/g, '1/2"')
+       .replace(/\b(one|two|three|four|\d+) inch(?:es)?\b/g, (_, n) => (NUMW[n] || n) + '"')
+       .replace(/\b(\d+) (?:feet|foot)\b/g, "$1'")
+       .replace(/\b(14|12|10|8|6) (2|3|4)(?= (?:mc|romex|nm|wire|cable)\b)/g, '$1/$2').replace(/\be m t\b/g, 'emt').replace(/\bm c\b/g, 'mc').replace(/\bp v c\b/g, 'pvc')
+       .replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g, w => NUMW[w]);
+  return s.split(/\b(?:next|then|and then|new line|next item)\b|,\s|\.\s/).map(x => x.trim()).filter(x => x.length > 1).join('\n');
+}
+//#PARSER-END
+
+/* ---------------- data stores ---------------- */
+function demoSeed() {
+  const now = Date.now(), H = 36e5, D = 864e5;
+  const it = (qty, unit, name, note = '') => ({id: uid(), qty, unit, name, note});
+  const L = (t, who, a) => ({t, who, a});
+  const team = [
+    {id: 'u1', name: 'Dad', role: 'owner', phone: '', email: ''},
+    {id: 'u2', name: 'Partner', role: 'owner', phone: '', email: ''},
+    {id: 'u3', name: 'Shop', role: 'shop', phone: '', email: ''},
+    {id: 'u4', name: 'Jake', role: 'field', phone: '', email: ''},
+    {id: 'u5', name: 'Mike', role: 'field', phone: '', email: ''},
+    {id: 'u6', name: 'Tony', role: 'field', phone: '', email: ''}
+  ];
+  const jobs = {
+    j1: {id: 'j1', name: 'Hanover Plaza Unit 4', address: 'Route 10, East Hanover, NJ', notes: 'Back door code 4412. Park by the dumpster.', active: true, createdAt: now - 12 * D},
+    j2: {id: 'j2', name: 'Miller Residence', address: 'Whippany, NJ', notes: 'Kitchen and basement remodel', active: true, createdAt: now - 8 * D},
+    j3: {id: 'j3', name: 'Cedar Knolls Warehouse', address: 'Cedar Knolls, NJ', notes: 'GC: Ryan. Drop material at loading dock 2.', active: true, createdAt: now - 5 * D}
+  };
+  const R = (id, ref, jobId, byId, by, status, createdAt, items, extra = {}) => ({id, ref, jobId, jobName: jobs[jobId].name, by, byId, items, need: {date: today(), slot: 'ASAP'}, delivery: 'pickup', urgent: false, notes: '', photos: [], status, createdAt, updatedAt: createdAt, log: [L(createdAt, by, `Requested ${items.length} items`)], ...extra});
+  const r = {};
+  r.r1 = R('r1', 'K7PX', 'j1', 'u5', 'Mike', 'new', now - 0.4 * H, [it(10, 'sticks', '3/4" EMT'), it(20, 'ea', '3/4" EMT set screw connector'), it(20, 'ea', '3/4" EMT set screw coupling'), it(1, 'box', 'Wire nuts Red')], {urgent: true, notes: 'Running the last home run today, need it before lunch'});
+  r.r2 = R('r2', 'M2QD', 'j2', 'u6', 'Tony', 'new', now - 2 * H, [it(250, 'ft', '12/2 MC'), it(6, 'ea', 'Single gang old work box'), it(4, 'ea', '20A GFCI receptacle', 'white')], {need: {date: tomorrow(), slot: 'AM'}});
+  r.r3 = R('r3', 'B9TF', 'j3', 'u4', 'Jake', 'approved', now - 5 * H, [it(4, 'ea', '4" sq box 2-1/8" deep'), it(4, 'ea', '1-gang 1/2" mud ring'), it(2, 'ea', '20A 1P breaker', 'Square D QO')], {need: {date: tomorrow(), slot: 'AM'}, delivery: 'deliver'});
+  r.r3.log.push(L(now - 4 * H, 'Dad', 'Approved'));
+  r.r4 = R('r4', 'H3WN', 'j3', 'u5', 'Mike', 'approved', now - 4 * H, [it(10, 'sticks', '1/2" EMT'), it(1, 'box', '1/2" 1-hole strap'), it(2, 'ea', '20A 1P breaker', 'Square D QO')], {need: {date: tomorrow(), slot: 'AM'}});
+  r.r4.log.push(L(now - 3.5 * H, 'Dad', 'Approved'));
+  r.r5 = R('r5', 'Q4LA', 'j1', 'u4', 'Jake', 'ordered', now - 26 * H, [it(500, 'ft', '#12 THHN Black'), it(500, 'ft', '#12 THHN White'), it(500, 'ft', '#12 THHN Green'), it(10, 'ea', '4" sq box 1-1/2" deep')], {need: {date: today(), slot: 'AM'}, orderId: 'o1'});
+  r.r5.log.push(L(now - 25 * H, 'Dad', 'Approved'), L(now - 24 * H, 'Dad', 'Ordered on #ZT8E via text'));
+  r.r6 = R('r6', 'P6CV', 'j2', 'u6', 'Tony', 'received', now - 3 * D, [it(2, 'ea', '20A AFCI breaker'), it(1, 'ea', 'Fan rated box')], {received: {at: now - 2 * D, by: 'Tony', missing: []}});
+  const orders = {o1: {id: 'o1', ref: 'ZT8E', jobId: 'j1', jobName: jobs.j1.name, requestIds: ['r5'], items: r.r5.items.map(i => ({name: i.name, unit: i.unit, qty: i.qty, note: ''})), need: r.r5.need, delivery: 'pickup', urgent: false, note: 'Will grab it first thing', reqNotes: [], requesters: ['Jake'], sentBy: 'Dad', sentAt: now - 24 * H, via: ['text'], to: ['Supply House']}};
+  const settings = {company: 'Your Company Name', pin: '1234', team, supply: {name: 'Supply House', contact: 'Counter', phone: '', email: ''}, notifyEmailOnNew: true, createdAt: now};
+  return {requests: r, jobs, orders, meta: {settings}};
+}
+
+class LocalStore {
+  constructor() {
+    this.mode = 'demo'; this.key = 'mr-demo-v1'; this.listeners = [];
+    this.data = ls.get(this.key, null) || demoSeed();
+    try { this.bc = new BroadcastChannel('mr-demo'); this.bc.onmessage = () => { this.data = ls.get(this.key, this.data); this.emit(); }; } catch (e) {}
+    this.save();
+  }
+  async init() { this.emit(); }
+  on(f) { this.listeners.push(f); }
+  emit() { this.listeners.forEach(f => f()); }
+  save() { if (!ls.set(this.key, this.data)) toast('Storage is full. Remove some photos.'); try { this.bc && this.bc.postMessage(1); } catch (e) {} }
+  put(col, id, obj) { this.data[col][id] = clone(obj); this.save(); this.emit(); }
+  del(col, id) { delete this.data[col][id]; this.save(); this.emit(); }
+  reset() { this.data = demoSeed(); this.save(); this.emit(); }
+}
+
+class FireStore {
+  constructor(cfg) { this.mode = 'live'; this.cfg = cfg; this.listeners = []; this.data = {requests: {}, jobs: {}, orders: {}, meta: {}}; }
+  async init() {
+    const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    const [{initializeApp}, {getAuth, signInAnonymously}, fs] = await Promise.all([
+      import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+    const app = initializeApp(this.cfg);
+    let db;
+    try { db = fs.initializeFirestore(app, {localCache: fs.persistentLocalCache({tabManager: fs.persistentMultipleTabManager()})}); }
+    catch (e) { db = fs.getFirestore(app); }
+    this.fs = fs; this.db = db;
+    await signInAnonymously(getAuth(app));
+    await new Promise(res => {
+      let pending = 4;
+      ['requests', 'jobs', 'orders', 'meta'].forEach(col => {
+        let first = true;
+        fs.onSnapshot(fs.collection(db, col), snap => {
+          const m = {}; snap.forEach(d => { m[d.id] = d.data(); }); this.data[col] = m;
+          if (first) { first = false; if (--pending === 0) res(); } else this.emit();
+        }, err => { console.error(err); toast('Sync error: ' + (err.code || err.message)); if (first) { first = false; if (--pending === 0) res(); } });
+      });
+    });
+    this.emit();
+  }
+  on(f) { this.listeners.push(f); }
+  emit() { this.listeners.forEach(f => f()); }
+  put(col, id, obj) { this.fs.setDoc(this.fs.doc(this.db, col, id), clone(obj)).catch(e => toast('Could not save: ' + (e.code || e.message))); }
+  del(col, id) { this.fs.deleteDoc(this.fs.doc(this.db, col, id)).catch(e => toast('Could not delete: ' + (e.code || e.message))); }
+}
+
+/* ---------------- state ---------------- */
+let store;
+const S = {view: 'board', tab: null, draft: null, seen: null, recv: {}, sheet: null, cat: 0, online: navigator.onLine, showArch: false};
+const D = () => store.data;
+const settings = () => D().meta && D().meta.settings;
+const team = () => (settings() && settings().team) || [];
+const me = () => team().find(t => t.id === ls.get('mr-me', null));
+const isAppr = u => !!u && (u.role === 'owner' || u.role === 'shop');
+const emailOn = () => !!(CONFIG.emailjs && CONFIG.emailjs.publicKey && CONFIG.emailjs.serviceId && CONFIG.emailjs.templateId);
+const newDraft = () => ({editingId: null, jobId: ls.get('mr-lastjob', ''), items: [], need: {date: today(), slot: 'ASAP'}, delivery: 'pickup', urgent: false, notes: '', photos: [], text: ''});
+const saveDraft = () => { if (S.draft && !S.draft.editingId) ls.set('mr-draft', S.draft); };
+const ST = {new: {l: 'Needs approval', c: 'st-new'}, approved: {l: 'Approved', c: 'st-ap'}, ordered: {l: 'Ordered', c: 'st-or'}, received: {l: 'Received', c: 'st-rc'}, hold: {l: 'On hold', c: 'st-hd'}};
+const stPill = s => `<span class="pill ${ST[s] ? ST[s].c : ''}">${ST[s] ? ST[s].l : esc(s)}</span>`;
+
+/* ---------------- ui helpers ---------------- */
+function toast(msg, act, fn) {
+  const t = $('#toast');
+  t.innerHTML = `<span>${esc(msg)}</span>${act ? `<button>${esc(act)}</button>` : ''}`;
+  t.className = 'toast show';
+  if (act) t.querySelector('button').onclick = () => { t.className = 'toast'; fn(); };
+  clearTimeout(S.tt); S.tt = setTimeout(() => { t.className = 'toast'; }, act ? 7000 : 3600);
+}
+function showSheet(html, type = 'static', id = null) {
+  S.sheet = {type, id};
+  $('#sheet').innerHTML = `<div class="sheet-bg" data-a="bgclose"><div class="sheet"><div class="grab"></div>${html}</div></div>`;
+  document.body.classList.add('noscroll');
+}
+function closeSheet() { S.sheet = null; $('#sheet').innerHTML = ''; document.body.classList.remove('noscroll'); }
+function refreshSheet(force) {
+  const sh = $('#sheet .sheet'); if (!sh || !S.sheet) return;
+  const f = {req: () => sheetReq(S.sheet.id), send: sheetSend, job: () => sheetJob(S.sheet.id), order: () => sheetOrder(S.sheet.id), pick: sheetPick}[S.sheet.type];
+  if (!f) return;
+  const ae = document.activeElement;
+  if (!force && ae && sh.contains(ae) && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && ae.type !== 'checkbox') return;
+  const st = sh.scrollTop; sh.innerHTML = '<div class="grab"></div>' + f(); sh.scrollTop = st;
+}
+function askConfirm(title, msg, label, fn) {
+  S.confirmFn = fn;
+  showSheet(`<h2 class="disp h2">${esc(title)}</h2><p class="mute">${esc(msg)}</p><div class="grid2" style="margin-top:16px"><button class="btn" data-a="close">Cancel</button><button class="btn dangerfill" data-a="confirmyes">${esc(label)}</button></div>`);
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+}
+function compress(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const r = Math.min(1, 1100 / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = img.width * r | 0; c.height = img.height * r | 0;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', 0.6));
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+
+/* ---------------- shell ---------------- */
+function render() {
+  const app = $('#app');
+  if (!settings()) { app.innerHTML = vSetup(); return; }
+  const u = me();
+  if (!u) { app.innerHTML = vLogin(); return; }
+  if (S.view === 'new' && !S.draft) S.draft = ls.get('mr-draft', null) || newDraft();
+  const views = {board: vBoard, orders: vOrders, jobs: vJobs, more: vMore, new: vNew};
+  const nNew = isAppr(u) ? Object.values(D().requests).filter(r => r.status === 'new').length : 0;
+  const mode = store.mode === 'demo' ? 'demo' : S.online ? '' : 'off';
+  const nb = (v, i, l, b) => `<button class="${S.view === v ? 'on' : ''}" data-a="go" data-v="${v}">${ic(i, 23)}<span>${l}</span>${b ? `<i class="badge">${b}</i>` : ''}</button>`;
+  app.innerHTML = `<header class="top"><div class="logo">${ic('bolt', 20)}</div><div style="flex:1;min-width:0"><div class="disp" style="font-size:21px;line-height:1">Material Runner</div><div class="small mute ell">${esc(settings().company)}</div></div><div class="sync ${mode}"><i></i>${store.mode === 'demo' ? 'Demo' : S.online ? 'Live' : 'Offline'}</div><button class="avatar" data-a="go" data-v="more" aria-label="Profile">${esc(initials(u.name))}</button></header>
+  <main>${store.mode === 'demo' && S.view === 'board' ? `<div class="banner">Demo mode: data only saves on this device. Connect the free database (see the setup guide) so the whole crew shares one board.</div>` : ''}${(views[S.view] || vBoard)()}</main>
+  <nav class="bot">${nb('board', 'board', 'Board', nNew)}${nb('orders', 'truck', 'Orders')}<button class="fab" data-a="go" data-v="new" aria-label="New request">${ic('plus', 30)}</button>${nb('jobs', 'hat', 'Jobs')}${nb('more', 'sliders', 'More')}</nav>`;
+  refreshSheet();
+}
+
+/* ---------------- setup & login ---------------- */
+function vSetup() {
+  return `<div class="login"><div class="logo big">${ic('bolt', 36)}</div><h1 class="disp" style="font-size:34px;margin:16px 0 4px">Set up Material Runner</h1><p class="mute">One-time setup. You can change all of this later in More.</p>
+  <label class="lbl">Company name</label><input id="su-company" placeholder="e.g. Scarpa Electric">
+  <label class="lbl">Your name</label><input id="su-name" placeholder="First name">
+  <label class="lbl">Your role</label><select id="su-role"><option value="owner">Owner / office</option><option value="shop">Shop</option><option value="field">Field</option></select>
+  <label class="lbl">Your cell (shows on orders)</label><input id="su-phone" type="tel" placeholder="973-555-0100">
+  <label class="lbl">Office PIN (needed to approve and send)</label><input id="su-pin" inputmode="numeric" maxlength="8" placeholder="4 digits">
+  <h2 class="disp h2" style="text-align:left;margin-top:26px">Supply house</h2>
+  <label class="lbl">Name</label><input id="su-sname" placeholder="e.g. Graybar Whippany">
+  <label class="lbl">Contact person</label><input id="su-scontact" placeholder="Counter guy's name">
+  <label class="lbl">Cell for texts</label><input id="su-sphone" type="tel">
+  <label class="lbl">Email</label><input id="su-semail" type="email">
+  <button class="btn pri block big" style="margin-top:24px" data-a="setup">Finish setup</button></div>`;
+}
+function vLogin() {
+  const st = settings(), t = team();
+  const btn = m => `<button class="namebtn" data-a="login" data-id="${m.id}"><span class="av">${esc(initials(m.name))}</span><span style="flex:1" class="ell">${esc(m.name)}</span>${isAppr(m) && st.pin ? `<span class="mute">${ic('lock', 16)}</span>` : ''}</button>`;
+  const field = t.filter(x => !isAppr(x)), office = t.filter(isAppr);
+  return `<div class="login"><div class="logo big">${ic('bolt', 36)}</div><h1 class="disp" style="font-size:32px;margin:16px 0 0">Material Runner</h1><p class="mute" style="margin-top:4px">${esc(st.company)}</p>
+  ${store.mode === 'demo' ? `<div class="banner" style="text-align:left">Demo: pick <b>Dad</b> (PIN 1234) to see the office side, or <b>Jake</b> to see what a worker sees.</div>` : ''}
+  ${field.length ? `<div class="lbl">Field crew</div><div class="names">${field.map(btn).join('')}</div>` : ''}
+  <div class="lbl">Office</div><div class="names">${office.map(btn).join('')}</div>
+  <button class="btn ghost block" style="margin-top:20px" data-a="joinself">I'm not on the list</button></div>`;
+}
+
+/* ---------------- board ---------------- */
+function rCard(r) {
+  const n = r.items.length;
+  const prev = r.items.slice(0, 3).map(i => `<li><b>${esc(qtyStr(i))}</b>${esc(i.name)}</li>`).join('') + (n > 3 ? `<li class="mute">+ ${n - 3} more</li>` : '');
+  return `<button class="card ${r.urgent && r.status !== 'received' ? 'urgent' : ''}" data-a="open" data-id="${r.id}">
+  <div class="row"><span class="ref">#${esc(r.ref)}</span>${stPill(r.status)}${r.urgent && r.status !== 'received' ? '<span class="pill urg">URGENT</span>' : ''}<span style="flex:1"></span><span class="small mute">${ago(r.createdAt)}</span></div>
+  <ul class="ilist">${prev}</ul>
+  <div class="row small mute meta">${ic('user', 14)} ${esc(r.by)} · ${ic('clock', 14)} <span class="${isOver(r) ? 'red' : ''}">${needLabel(r.need)}</span> · ${r.delivery === 'deliver' ? 'Deliver' : 'Pickup'}${r.photos && r.photos.length ? ' · ' + ic('cam', 14) : ''}${r.received && r.received.missing && r.received.missing.length ? ` · <span class="red">${r.received.missing.length} short</span>` : ''}</div></button>`;
+}
+function vBoard() {
+  const u = me(), appr = isAppr(u), all = Object.values(D().requests);
+  if (!S.tab) S.tab = appr ? 'new' : 'mine';
+  const cnt = k => k === 'mine' ? all.filter(r => r.byId === u.id && r.status !== 'received').length : k === 'due' ? all.filter(isDue).length : all.filter(r => r.status === k).length;
+  const tabs = [['new', 'Approval'], ['approved', 'Approved'], ['ordered', 'Ordered'], ['mine', 'Mine'], ['due', 'Due today'], ['hold', 'On hold'], ['received', 'Received']];
+  let list = S.tab === 'mine' ? all.filter(r => r.byId === u.id) : S.tab === 'due' ? all.filter(isDue) : all.filter(r => r.status === S.tab);
+  if (S.tab === 'received' || S.tab === 'mine') list.sort((a, b) => b.updatedAt - a.updatedAt);
+  else list.sort((a, b) => (b.urgent - a.urgent) || needKey(a.need).localeCompare(needKey(b.need)) || a.createdAt - b.createdAt);
+  if (S.tab === 'received') list = list.slice(0, 40);
+  const groups = new Map();
+  list.forEach(r => { if (!groups.has(r.jobId)) groups.set(r.jobId, []); groups.get(r.jobId).push(r); });
+  const due = cnt('due');
+  let html = `<div class="stats"><button class="stat" data-a="tab" data-t="new"><b>${cnt('new')}</b><span>Need approval</span></button><button class="stat" data-a="tab" data-t="approved"><b>${cnt('approved')}</b><span>Ready to order</span></button><button class="stat ${due ? 'hot' : ''}" data-a="tab" data-t="due"><b>${due}</b><span>Due today</span></button></div>
+  <div class="chips">${tabs.map(([k, l]) => `<button class="chip ${S.tab === k ? 'on' : ''}" data-a="tab" data-t="${k}">${l}${k !== 'received' ? `<span class="n">${cnt(k)}</span>` : ''}</button>`).join('')}</div>`;
+  if (!list.length) {
+    const msg = {new: 'Nothing waiting for approval.', approved: 'Nothing approved and waiting to order.', ordered: 'Nothing on order right now.', mine: 'You have no requests yet. Tap + to send one.', due: 'Nothing due today.', hold: 'Nothing on hold.', received: 'No pickups logged yet.'}[S.tab];
+    return html + `<div class="empty"><div class="big">${ic('check', 40)}</div>${msg}</div>`;
+  }
+  groups.forEach((rs, jid) => {
+    const job = D().jobs[jid] || {name: rs[0].jobName};
+    const items = rs.reduce((a, r) => a + r.items.length, 0);
+    let btn = '';
+    if (appr && S.tab === 'approved') btn = `<button class="btn sm pri" data-a="send" data-job="${jid}">${ic('send', 16)} Send order</button>`;
+    else if (appr && S.tab === 'new' && rs.length > 1) btn = `<button class="btn sm" data-a="approveall" data-job="${jid}">${ic('check', 16)} Approve all</button>`;
+    html += `<section class="grp"><div class="grp-h"><div style="flex:1;min-width:0"><div class="disp ell">${esc(job.name)}</div><div class="small mute">${rs.length} request${rs.length > 1 ? 's' : ''} · ${items} line${items > 1 ? 's' : ''}</div></div>${btn}</div>${rs.map(rCard).join('')}</section>`;
+  });
+  return html;
+}
+
+/* ---------------- request detail ---------------- */
+function openReq(id) { showSheet(sheetReq(id), 'req', id); }
+function sheetReq(id) {
+  const r = D().requests[id];
+  if (!r) return `<div class="empty">This request was deleted.</div><button class="btn block" data-a="close">Close</button>`;
+  const u = me(), appr = isAppr(u), mine = r.byId === u.id, job = D().jobs[r.jobId] || {};
+  const recv = S.recv[id] || (S.recv[id] = []);
+  let items;
+  if (r.status === 'ordered') {
+    items = `<div class="small mute" style="margin:-2px 0 8px">At pickup, check off what you actually got. Anything left unchecked gets re-requested automatically.</div>` +
+      r.items.map(i => `<label class="check ${recv.includes(i.id) ? 'done' : ''}"><input type="checkbox" data-f="recv" data-r="${id}" value="${i.id}" ${recv.includes(i.id) ? 'checked' : ''}><b class="q">${esc(qtyStr(i))}</b><span style="flex:1">${esc(i.name)}${i.note ? ` <span class="mute small">(${esc(i.note)})</span>` : ''}</span></label>`).join('');
+  } else {
+    items = `<div class="ilist2">${r.items.map(i => `<div class="li"><b class="q">${esc(qtyStr(i))}</b><span>${esc(i.name)}${i.note ? `<span class="mute small"> · ${esc(i.note)}</span>` : ''}</span></div>`).join('')}</div>`;
+  }
+  const miss = r.received && r.received.missing && r.received.missing.length ? `<div class="alert">${ic('x', 18)}<div><b>Came up short:</b> ${esc(r.received.missing.map(m => qtyStr(m, true) + ' ' + m.name).join(', '))}. These were re-requested automatically.</div></div>` : '';
+  const B = (a, l, cls = '', i = '') => `<button class="btn ${cls}" data-a="${a}" data-id="${id}">${i ? ic(i, 18) : ''}${l}</button>`;
+  const acts = [];
+  if (r.status === 'new') {
+    if (appr) acts.push(B('approve', 'Approve', 'ok', 'check'), B('hold', 'Hold', '', 'pause'));
+    if (appr || mine) acts.push(B('edit', 'Edit', '', 'edit'), B('delreq', 'Delete', 'danger', 'trash'));
+  }
+  if (r.status === 'approved' && appr) acts.push(`<button class="btn pri" data-a="send" data-job="${r.jobId}">${ic('send', 18)}Send order</button>`, B('edit', 'Edit', '', 'edit'), B('unapprove', 'Back to approval'));
+  if (r.status === 'hold' && appr) acts.push(B('approve', 'Approve', 'ok', 'check'), B('edit', 'Edit', '', 'edit'), B('delreq', 'Delete', 'danger', 'trash'));
+  if (r.status === 'ordered') acts.push(B('gotall', 'Got everything', 'ok', 'check'), B('recv', `Confirm pickup (${recv.length}/${r.items.length})`, 'pri'));
+  acts.push(B('again', 'Order again', '', 'redo'));
+  const o = r.orderId && D().orders[r.orderId];
+  return `<div class="row"><span class="ref">#${esc(r.ref)}</span>${stPill(r.status)}${r.urgent ? '<span class="pill urg">URGENT</span>' : ''}<span style="flex:1"></span><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  <h2 class="disp h2" style="margin-top:12px;font-size:26px">${esc(job.name || r.jobName)}</h2>
+  ${job.address ? `<a class="small link" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(job.address)}">${ic('pin', 14)} ${esc(job.address)}</a>` : ''}
+  <div class="metas"><div><span>From</span><b>${esc(r.by)}</b></div><div><span>Needed</span><b class="${isOver(r) ? 'red' : ''}">${needLabel(r.need)}</b></div><div><span>How</span><b>${r.delivery === 'deliver' ? 'Deliver' : 'Pickup'}</b></div></div>
+  ${miss}
+  <div class="lbl">Items (${r.items.length})</div>${items}
+  ${r.notes ? `<div class="lbl">Notes</div><div class="note">${esc(r.notes)}</div>` : ''}
+  ${r.photos && r.photos.length ? `<div class="lbl">Photos</div><div class="photos">${r.photos.map((p, i) => `<div class="ph" data-a="photo" data-id="${id}" data-i="${i}"><img src="${p}" alt="Photo ${i + 1}"></div>`).join('')}</div>` : ''}
+  ${o ? `<button class="linkrow" data-a="order" data-id="${o.id}">${ic('truck', 18)} On order #${esc(o.ref)} · sent ${ago(o.sentAt)}</button>` : ''}
+  <div class="acts">${acts.join('')}</div>
+  <div class="lbl">Activity</div><div class="log">${[...(r.log || [])].reverse().map(l => `<div><span class="mute small">${fmtDate(l.t)}</span> · <b>${esc(l.who)}</b> ${esc(l.a)}</div>`).join('')}</div>`;
+}
+function setStatus(id, status, msg) {
+  const r = D().requests[id], now = Date.now();
+  r.status = status; r.updatedAt = now; (r.log = r.log || []).push({t: now, who: me().name, a: msg});
+  store.put('requests', id, r);
+}
+function receive(id, got) {
+  const r = D().requests[id], u = me(), now = Date.now();
+  const missing = r.items.filter(i => !got.includes(i.id));
+  r.status = 'received'; r.updatedAt = now;
+  r.received = {at: now, by: u.name, missing: missing.map(i => ({name: i.name, qty: i.qty, unit: i.unit}))};
+  r.log.push({t: now, who: u.name, a: missing.length ? `Picked up. ${missing.length} item${missing.length > 1 ? 's' : ''} missing` : 'Picked up everything'});
+  store.put('requests', id, r);
+  delete S.recv[id];
+  closeSheet();
+  if (missing.length) {
+    const nr = {id: uid(), ref: mkRef(), jobId: r.jobId, jobName: r.jobName, by: u.name, byId: u.id, items: missing.map(i => ({...clone(i), id: uid()})), need: {date: today(), slot: 'ASAP'}, delivery: r.delivery, urgent: true, notes: `Missing from order #${r.ref}`, photos: [], status: 'approved', createdAt: now, updatedAt: now, log: [{t: now, who: u.name, a: `Auto re-request: ${missing.length} item${missing.length > 1 ? 's' : ''} short on #${r.ref}`}]};
+    store.put('requests', nr.id, nr);
+    toast(`${missing.length} missing item${missing.length > 1 ? 's' : ''} re-requested as #${nr.ref}`);
+  } else toast('Marked as received');
+  render();
+}
+
+/* ---------------- new / edit request ---------------- */
+function recentItems() {
+  const u = me(), seen = new Set(), out = [];
+  Object.values(D().requests).filter(r => r.byId === u.id).sort((a, b) => b.createdAt - a.createdAt)
+    .forEach(r => r.items.forEach(i => { const k = norm(i.name) + '|' + i.unit; if (!seen.has(k) && out.length < 10) { seen.add(k); out.push(i); } }));
+  return out;
+}
+function addItem(it) {
+  const d = S.draft, k = norm(it.name) + '|' + it.unit;
+  const ex = d.items.find(i => norm(i.name) + '|' + i.unit === k);
+  if (ex) ex.qty = (+ex.qty || 0) + (+it.qty || 0); else d.items.push({id: uid(), qty: it.qty, unit: it.unit, name: it.name, note: it.note || ''});
+}
+function itemRow(i) {
+  return `<div class="irow"><div class="row"><input class="iname" data-f="iname" data-id="${i.id}" value="${esc(i.name)}" aria-label="Item"><button class="iconbtn" data-a="idel" data-id="${i.id}" aria-label="Remove">${ic('trash', 18)}</button></div>
+  <div class="row" style="margin-top:8px"><div class="step"><button data-a="qty" data-d="-1" data-id="${i.id}" aria-label="Less">−</button><input data-f="iqty" data-id="${i.id}" inputmode="decimal" value="${fmtNum(i.qty)}" aria-label="Quantity"><button data-a="qty" data-d="1" data-id="${i.id}" aria-label="More">+</button></div>
+  <select class="unit" data-f="iunit" data-id="${i.id}" aria-label="Unit">${UNITS.map(u => `<option ${u === i.unit ? 'selected' : ''}>${u}</option>`).join('')}</select>
+  <input class="inote" data-f="inote" data-id="${i.id}" value="${esc(i.note || '')}" placeholder="Note (brand, color)"></div></div>`;
+}
+function vNew() {
+  const d = S.draft, n = d.items.length;
+  const jobs = Object.values(D().jobs).filter(j => j.active !== false || j.id === d.jobId).sort((a, b) => a.name.localeCompare(b.name));
+  const cat = CAT[S.cat] || CAT[0];
+  S.recent = recentItems();
+  const slot = (k, l, date) => `<button class="chip ${d.need.slot === k && d.need.date === date ? 'on' : ''}" data-a="need" data-slot="${k}" data-date="${date}">${l}</button>`;
+  const custom = d.need.slot === 'Any';
+  return `<div id="editor">
+  <div class="row"><h1 class="disp h1" style="flex:1">${d.editingId ? 'Edit request' : 'New request'}</h1>${d.editingId ? `<button class="btn sm" data-a="canceledit">Cancel</button>` : n ? `<button class="btn sm ghost" data-a="cleardraft">Clear</button>` : ''}</div>
+  <div class="lbl">Job</div>
+  <select data-f="jobId"><option value="">Pick a job…</option>${jobs.map(j => `<option value="${j.id}" ${j.id === d.jobId ? 'selected' : ''}>${esc(j.name)}</option>`).join('')}<option value="__new">+ Add a new job…</option></select>
+  <div class="lbl">What do you need?</div>
+  <div class="quick"><textarea id="qt" data-f="text" rows="4" placeholder="Type it like a text, one item per line:&#10;10 sticks 3/4 EMT&#10;20 3/4 set screw connectors&#10;250' 12/2 MC">${esc(d.text || '')}</textarea>
+  <div class="row qbar"><button class="btn sm ${S.rec ? 'rec' : ''}" id="micbtn" data-a="mic">${ic('mic', 18)}<span>${S.rec ? 'Listening… tap to stop' : 'Talk'}</span></button><span style="flex:1"></span><button class="btn sm pri" data-a="parse">${ic('plus', 18)}Add to list</button></div></div>
+  <div class="lbl">Or tap to add</div>
+  <div class="chips">${CAT.map((c, i) => `<button class="chip ${i === S.cat ? 'on' : ''}" data-a="cat" data-i="${i}">${c.label}</button>`).join('')}</div>
+  <div class="tiles">${cat.items.map((it, ii) => `<button class="tile" data-a="pick" data-ii="${ii}">${esc(it.n.replace('{s}', '').replace(/^#/, '#').replace(/\s+/g, ' ').trim())}${it.s ? `<span class="mute small">${it.s.length} sizes</span>` : ''}</button>`).join('')}</div>
+  ${S.recent.length ? `<div class="lbl">Your recent items</div><div class="chips wrap">${S.recent.map((r, i) => `<button class="chip" data-a="recent" data-i="${i}">${ic('redo', 14)}${esc(r.name)}</button>`).join('')}</div>` : ''}
+  <h2 class="disp h2" style="margin-top:26px;margin-bottom:10px">Your list <span class="count">${n}</span></h2>
+  <div id="items">${n ? d.items.map(itemRow).join('') : `<div class="empty small" style="border:1px dashed var(--line);border-radius:14px">Nothing on the list yet. Type, talk, or tap items above.</div>`}</div>
+  <div class="lbl">When do you need it?</div>
+  <div class="chips wrap">${slot('ASAP', 'ASAP', today())}${slot('PM', 'Today PM', today())}${slot('AM', 'Tomorrow AM', tomorrow())}${slot('PM', 'Tomorrow PM', tomorrow())}<input type="date" class="datein ${custom ? 'on' : ''}" data-f="date" value="${custom ? d.need.date : ''}" min="${today()}" aria-label="Pick a date"></div>
+  <div class="grid2" style="margin-top:12px"><button class="seg ${d.delivery !== 'deliver' ? 'on' : ''}" data-a="deliv" data-v="pickup">${ic('user', 18)}Pickup</button><button class="seg ${d.delivery === 'deliver' ? 'on' : ''}" data-a="deliv" data-v="deliver">${ic('truck', 18)}Deliver to job</button></div>
+  <button class="toggle ${d.urgent ? 'on' : ''}" data-a="urgent"><span class="sw"></span><div><b>Urgent</b><div class="small mute">The crew is waiting on this</div></div></button>
+  <div class="lbl">Notes</div><textarea data-f="notes" rows="2" placeholder="Brand, color, where to drop it, anything else">${esc(d.notes)}</textarea>
+  <div class="lbl">Photos</div>
+  <div class="photos">${d.photos.map((p, i) => `<div class="ph"><img src="${p}" alt=""><button data-a="phdel" data-i="${i}" aria-label="Remove photo">${ic('x', 14)}</button></div>`).join('')}${d.photos.length < 3 ? `<label class="ph add">${ic('cam', 22)}<span class="small">Add photo</span><input type="file" accept="image/*" data-f="photo" hidden></label>` : ''}</div>
+  <div class="small mute" style="margin-top:8px">Snap a handwritten list, a label, or the part you need matched.</div>
+  <div style="height:70px"></div></div>
+  <div class="submitbar"><button class="btn pri block big" data-a="submit">${ic('send', 19)}${d.editingId ? 'Save changes' : 'Send request'}${n ? ` · ${n} item${n > 1 ? 's' : ''}` : ''}</button></div>`;
+}
+function sheetPick() {
+  const p = S.pick, it = CAT[p.ci].items[p.ii];
+  const name = it.n.replace('{s}', p.size || (it.s ? '___' : '')).replace(/\s+/g, ' ').trim();
+  const qs = p.unit === 'ft' ? [25, 50, 100, 250, 500, 1000] : [1, 2, 5, 10, 20, 50];
+  return `<div class="row"><h2 class="disp h2" style="flex:1">${esc(name)}</h2><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  ${it.s ? `<div class="lbl">Size</div><div class="chips wrap">${it.s.map(s => `<button class="chip ${s === p.size ? 'on' : ''}" data-a="pksize" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''}
+  <div class="lbl">Quantity</div>
+  <div class="row"><div class="step big"><button data-a="pkq" data-d="-1">−</button><input data-f="pkqty" inputmode="decimal" value="${fmtNum(p.qty)}" aria-label="Quantity"><button data-a="pkq" data-d="1">+</button></div><select class="unit" data-f="pkunit" aria-label="Unit">${UNITS.map(u => `<option ${u === p.unit ? 'selected' : ''}>${u}</option>`).join('')}</select></div>
+  <div class="chips wrap" style="margin-top:10px">${qs.map(q => `<button class="chip ${+p.qty === q ? 'on' : ''}" data-a="pkset" data-q="${q}">${q}</button>`).join('')}</div>
+  <button class="btn pri block big" style="margin-top:20px" data-a="pkadd" ${it.s && !p.size ? 'disabled' : ''}>${it.s && !p.size ? 'Pick a size' : 'Add to list'}</button>`;
+}
+function submitDraft() {
+  const d = S.draft, u = me(), now = Date.now();
+  if (!d.jobId || !D().jobs[d.jobId]) return toast('Pick a job first');
+  const pending = $('#qt') && $('#qt').value.trim();
+  if (pending) { parseList(pending).forEach(addItem); d.text = ''; }
+  const items = d.items.filter(i => String(i.name).trim() && +i.qty > 0).map(i => ({...i, name: String(i.name).trim(), qty: +i.qty}));
+  if (!items.length) { render(); return toast('Add at least one item'); }
+  const job = D().jobs[d.jobId];
+  if (d.editingId) {
+    const r = D().requests[d.editingId];
+    if (!r) { toast('That request was deleted'); S.draft = null; S.view = 'board'; return render(); }
+    Object.assign(r, {jobId: d.jobId, jobName: job.name, items, need: d.need, delivery: d.delivery, urgent: d.urgent, notes: d.notes.trim(), photos: d.photos, updatedAt: now});
+    r.log.push({t: now, who: u.name, a: `Edited (${items.length} items)`});
+    store.put('requests', r.id, r);
+    toast('Changes saved');
+  } else {
+    const appr = isAppr(u);
+    const r = {id: uid(), ref: mkRef(), jobId: d.jobId, jobName: job.name, by: u.name, byId: u.id, items, need: d.need, delivery: d.delivery, urgent: d.urgent, notes: d.notes.trim(), photos: d.photos, status: appr ? 'approved' : 'new', createdAt: now, updatedAt: now, log: [{t: now, who: u.name, a: `Requested ${items.length} item${items.length > 1 ? 's' : ''}${appr ? ' (auto-approved, office request)' : ''}`}]};
+    store.put('requests', r.id, r);
+    notifyNewEmail(r);
+    S.tab = appr ? 'approved' : 'mine';
+    toast(appr ? `#${r.ref} added. Ready to send.` : `Request #${r.ref} sent to the office`);
+  }
+  S.draft = null; ls.del('mr-draft'); S.view = 'board'; window.scrollTo(0, 0); render();
+}
+
+/* ---------------- voice ---------------- */
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (S.rec) { S.rec.stop(); return; }
+  if (!SR) return toast(IOS ? 'Tap the box and use the mic on your keyboard instead.' : 'Voice is not supported in this browser. Use the keyboard mic.');
+  const rec = new SR(); rec.lang = 'en-US'; rec.interimResults = false; rec.continuous = true; S.rec = rec;
+  const setBtn = on => { const b = $('#micbtn'); if (b) { b.classList.toggle('rec', on); b.querySelector('span').textContent = on ? 'Listening… tap to stop' : 'Talk'; } };
+  setBtn(true);
+  rec.onresult = e => {
+    let t = ''; for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) t += e.results[i][0].transcript + ', ';
+    const lines = speechToLines(t); if (!lines) return;
+    const ta = $('#qt'); if (!ta) return;
+    ta.value = (ta.value.trim() ? ta.value.replace(/\s*$/, '\n') : '') + lines; S.draft.text = ta.value; saveDraft();
+  };
+  rec.onerror = e => { if (e.error !== 'aborted' && e.error !== 'no-speech') toast('Mic: ' + e.error); };
+  rec.onend = () => { S.rec = null; setBtn(false); };
+  try { rec.start(); toast('Say items like "10 sticks three quarter EMT, next, 20 connectors"'); } catch (e) { S.rec = null; setBtn(false); }
+}
+
+/* ---------------- sending orders ---------------- */
+function recipients() {
+  const st = settings(), out = [];
+  if (st.supply && (st.supply.name || st.supply.phone || st.supply.email)) out.push({key: 'supply', name: st.supply.name || 'Supply house', sub: st.supply.contact || 'Supply house', phone: st.supply.phone || '', email: st.supply.email || ''});
+  team().filter(isAppr).forEach(t => out.push({key: t.id, name: t.name, sub: t.role === 'owner' ? 'Owner' : 'Shop', phone: t.phone || '', email: t.email || ''}));
+  return out;
+}
+const defaultTo = () => new Set(recipients().filter(r => r.key === 'supply' || (r.key !== me().id && (team().find(t => t.id === r.key) || {}).role === 'owner')).map(r => r.key));
+function recipUI() {
+  const rs = recipients();
+  if (!rs.length) return `<div class="note small">No contacts yet. Add the supply house in More.</div>`;
+  return rs.map(r => `<label class="check"><input type="checkbox" data-f="sendto" value="${r.key}" ${S.send.to.has(r.key) ? 'checked' : ''}><div style="flex:1;min-width:0"><b>${esc(r.name)}</b> <span class="small mute">${esc(r.sub)}</span><div class="small mute ell">${r.phone ? esc(r.phone) : '<span class="warn">no cell</span>'} · ${r.email ? esc(r.email) : '<span class="warn">no email</span>'}</div></div></label>`).join('') +
+    `<button class="btn sm ghost" style="margin-top:4px" data-a="contacts">${ic('edit', 15)}Edit contacts</button>`;
+}
+const sendBtns = () => `<div class="sendgrid"><button class="btn pri" data-a="dosend" data-m="text">${ic('msg', 18)}Text</button><button class="btn pri" data-a="dosend" data-m="email">${ic('mail', 18)}Email</button><button class="btn pri wide" data-a="dosend" data-m="both">${ic('send', 18)}Text + Email</button><button class="btn" data-a="dosend" data-m="copy">${ic('copy', 18)}Copy</button><button class="btn" data-a="dosend" data-m="print">${ic('print', 18)}Print / PDF</button></div>
+  <p class="small mute">Text opens your Messages app with the order filled in, sent from your own number. Email ${emailOn() ? 'goes out automatically.' : 'opens your mail app ready to send.'}</p>`;
+function openSend(jobId) {
+  const reqs = Object.values(D().requests).filter(r => r.jobId === jobId && r.status === 'approved');
+  S.send = {jobId, sel: new Set(reqs.map(r => r.id)), to: defaultTo(), note: '', ref: mkRef()};
+  showSheet(sheetSend(), 'send');
+}
+function buildOrder() {
+  const s = S.send, job = D().jobs[s.jobId] || {name: '(job)'};
+  const reqs = [...s.sel].map(id => D().requests[id]).filter(r => r && r.status === 'approved');
+  const map = new Map();
+  reqs.forEach(r => r.items.forEach(i => {
+    const k = norm(i.name) + '|' + i.unit, e = map.get(k);
+    if (e) { e.qty += +i.qty; if (i.note && !e.note.includes(i.note)) e.note = (e.note ? e.note + '; ' : '') + i.note; }
+    else map.set(k, {name: i.name, unit: i.unit, qty: +i.qty, note: i.note || ''});
+  }));
+  const need = reqs.map(r => r.need).sort((a, b) => needKey(a).localeCompare(needKey(b)))[0] || null;
+  const order = {id: uid(), ref: s.ref, jobId: s.jobId, jobName: job.name, requestIds: reqs.map(r => r.id), items: [...map.values()], need, delivery: reqs.some(r => r.delivery === 'deliver') ? 'deliver' : 'pickup', urgent: reqs.some(r => r.urgent), note: s.note.trim(), reqNotes: reqs.filter(r => r.notes).map(r => `${r.by}: ${r.notes}`), requesters: [...new Set(reqs.map(r => r.by))], sentBy: me().name, sentAt: Date.now()};
+  return {order, job, reqs};
+}
+function sheetSend() {
+  const s = S.send, job = D().jobs[s.jobId] || {};
+  const reqs = Object.values(D().requests).filter(r => r.jobId === s.jobId && r.status === 'approved');
+  if (!reqs.length) return `<div class="row"><h2 class="disp h2" style="flex:1">${esc(job.name)}</h2><button class="iconbtn" data-a="close">${ic('x')}</button></div><div class="empty">Nothing approved for this job right now.</div>`;
+  const {order} = buildOrder();
+  return `<div class="row"><div style="flex:1;min-width:0"><div class="ref">ORDER #${esc(s.ref)}</div><h2 class="disp h2" style="font-size:26px">${esc(job.name)}</h2></div><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  <div class="lbl">Requests to include</div>
+  ${reqs.map(r => `<label class="check"><input type="checkbox" data-f="sendreq" value="${r.id}" ${s.sel.has(r.id) ? 'checked' : ''}><div style="flex:1;min-width:0"><b>#${esc(r.ref)}</b> ${esc(r.by)}${r.urgent ? ' <span class="pill urg">URGENT</span>' : ''}<div class="small mute">${r.items.length} items · ${needLabel(r.need)} · ${r.delivery === 'deliver' ? 'Deliver' : 'Pickup'}</div></div></label>`).join('')}
+  <div class="lbl">Combined order · ${order.items.length} line${order.items.length === 1 ? '' : 's'}</div>
+  <div class="ilist2">${order.items.map(i => `<div class="li"><b class="q">${esc(qtyStr(i, true))}</b><span>${esc(i.name)}${i.note ? `<span class="small mute"> · ${esc(i.note)}</span>` : ''}</span></div>`).join('') || '<div class="li mute">Nothing selected</div>'}</div>
+  <div class="metas"><div><span>Needed</span><b>${needLabel(order.need)}</b></div><div><span>How</span><b>${order.delivery === 'deliver' ? 'Deliver' : 'Pickup'}</b></div><div><span>Urgent</span><b>${order.urgent ? 'Yes' : 'No'}</b></div></div>
+  <div class="lbl">Note to supply house</div><textarea data-f="sendnote" rows="2" placeholder="PO number, call when it's ready, etc.">${esc(s.note)}</textarea>
+  <div class="lbl">Send to</div>${recipUI()}
+  ${sendBtns()}
+  <details class="preview"><summary>Preview the message</summary><pre>${esc(orderText(order, job))}</pre></details>`;
+}
+function orderText(o, job) {
+  const st = settings(), u = team().find(t => t.name === o.sentBy) || {};
+  const L = [`MATERIAL ORDER #${o.ref}`, st.company, '', `Job: ${o.jobName}`];
+  if (job && job.address) L.push(`Address: ${job.address}`);
+  L.push(`Needed: ${needLabel(o.need)}${o.urgent ? ' (URGENT)' : ''}`, o.delivery === 'deliver' ? 'Deliver to job site' : 'Pickup at the counter', `Ordered by: ${o.sentBy}${u.phone ? ' ' + u.phone : ''}`, '', 'ITEMS:');
+  o.items.forEach(i => L.push(`- ${qtyStr(i, true)}  ${i.name}${i.note ? ' (' + i.note + ')' : ''}`));
+  if (o.note) L.push('', 'Note: ' + o.note);
+  if (o.reqNotes && o.reqNotes.length) L.push('', ...o.reqNotes.map(n => 'Crew note, ' + n));
+  L.push('', `${o.items.length} line items. Please confirm. Thanks!`);
+  return L.join('\n');
+}
+function orderHtml(o, job) {
+  const st = settings(), td = 'padding:8px 10px;border-bottom:1px solid #e5e5e5';
+  const row = (k, v) => v ? `<tr><td style="padding:3px 16px 3px 0;color:#666">${k}</td><td style="padding:3px 0;font-weight:600">${esc(v)}</td></tr>` : '';
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#111;max-width:680px">
+  <div style="border-bottom:4px solid #ffc61a;padding-bottom:10px;margin-bottom:14px"><div style="font-size:12px;color:#666;text-transform:uppercase;letter-spacing:1px">${esc(st.company)}</div><div style="font-size:24px;font-weight:800">Material Order #${esc(o.ref)}</div></div>
+  <table style="font-size:14px;margin-bottom:14px;border-collapse:collapse">${row('Job', o.jobName)}${row('Address', job && job.address)}${row('Needed', needLabel(o.need) + (o.urgent ? ' (URGENT)' : ''))}${row('Delivery', o.delivery === 'deliver' ? 'Deliver to job site' : 'Pickup at the counter')}${row('Ordered by', o.sentBy)}${row('Date', fmtDate(o.sentAt))}</table>
+  <table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#111;color:#fff"><th style="padding:9px 10px;text-align:right;width:70px">Qty</th><th style="padding:9px 10px;text-align:left;width:70px">Unit</th><th style="padding:9px 10px;text-align:left">Item</th></tr></thead><tbody>
+  ${o.items.map(i => `<tr><td style="${td};text-align:right;font-weight:700">${fmtNum(i.qty)}</td><td style="${td}">${esc(i.unit)}</td><td style="${td}">${esc(i.name)}${i.note ? `<div style="color:#666;font-size:12px">${esc(i.note)}</div>` : ''}</td></tr>`).join('')}</tbody></table>
+  ${o.note ? `<p style="margin-top:14px"><b>Note:</b> ${esc(o.note)}</p>` : ''}${(o.reqNotes || []).map(n => `<p style="margin:6px 0;color:#444">Crew note, ${esc(n)}</p>`).join('')}
+  <p style="font-size:12px;color:#888;margin-top:18px">${o.items.length} line items · sent with Material Runner</p></div>`;
+}
+function smsLink(nums, body) {
+  const b = encodeURIComponent(body);
+  if (IOS) return nums.length > 1 ? `sms:/open?addresses=${nums.join(',')}&body=${b}` : `sms:${nums[0]}&body=${b}`;
+  return `sms:${nums.join(',')}?body=${b}`;
+}
+async function sendEmailJS(to, toName, subject, text, html) {
+  const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({service_id: CONFIG.emailjs.serviceId, template_id: CONFIG.emailjs.templateId, user_id: CONFIG.emailjs.publicKey, template_params: {to_email: to, to_name: toName, subject, message: text, message_html: html, from_name: settings().company, reply_to: (me() && me().email) || ''}})});
+  if (!r.ok) throw new Error(await r.text());
+}
+function planDelivery(m, o, job, rs) {
+  const text = orderText(o, job), subj = `Material order #${o.ref} - ${o.jobName}`, p = {via: [], text, subj, o, job};
+  if (m === 'text' || m === 'both') {
+    const ph = rs.map(r => r.phone).filter(Boolean).map(x => x.replace(/[^\d+]/g, ''));
+    if (!ph.length) return {err: 'Nobody you picked has a cell number. Add one under Edit contacts.'};
+    p.sms = smsLink(ph, text); p.via.push('text');
+  }
+  if (m === 'email' || m === 'both') {
+    const em = rs.filter(r => r.email);
+    if (!em.length) return {err: 'Nobody you picked has an email. Add one under Edit contacts.'};
+    if (emailOn()) p.auto = em; else p.mail = `mailto:${em.map(r => r.email).join(',')}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`;
+    p.via.push('email');
+  }
+  if (m === 'copy') { p.copy = true; p.via.push('copy'); }
+  if (m === 'print') { p.print = true; p.via.push('print'); }
+  return p;
+}
+function runPlan(p) {
+  if (p.copy) copyText(p.text).then(() => setTimeout(() => toast('Order copied. Paste it into any text or email.'), 300));
+  if (p.print) { $('#print').innerHTML = orderHtml(p.o, p.job); setTimeout(() => window.print(), 120); }
+  if (p.sms) location.href = p.sms; else if (p.mail) location.href = p.mail;
+  if (p.sms && p.mail) setTimeout(() => showSheet(`<h2 class="disp h2">Text is ready</h2><p class="mute">Send the text, then come back and tap below for the email.</p><a class="btn pri block big" href="${esc(p.mail)}" data-a="closelater">${ic('mail', 18)}Open email</a>`), 700);
+  if (p.auto) Promise.all(p.auto.map(r => sendEmailJS(r.email, r.name, p.subj, p.text, orderHtml(p.o, p.job))))
+    .then(() => setTimeout(() => toast('Emailed ' + p.auto.map(r => r.name).join(', ')), 400))
+    .catch(e => toast('Email failed. Use Copy instead. (' + String(e.message || e).slice(0, 60) + ')'));
+}
+function doSend(m) {
+  const s = S.send, rs = recipients().filter(r => s.to.has(r.key));
+  if (['text', 'email', 'both'].includes(m) && !rs.length) return toast('Pick who to send it to');
+  if (s.orderId) {
+    const o = D().orders[s.orderId]; if (!o) return;
+    const job = D().jobs[o.jobId] || {name: o.jobName};
+    const p = planDelivery(m, o, job, rs); if (p.err) return toast(p.err);
+    o.resent = (o.resent || []).concat({t: Date.now(), by: me().name, via: p.via});
+    store.put('orders', o.id, o); closeSheet(); render(); runPlan(p);
+    return;
+  }
+  const {order, job, reqs} = buildOrder();
+  if (!order.items.length) return toast('Pick at least one request');
+  const p = planDelivery(m, order, job, rs); if (p.err) return toast(p.err);
+  const prev = reqs.map(clone), now = Date.now();
+  order.via = p.via; order.to = rs.map(r => r.name);
+  store.put('orders', order.id, order);
+  reqs.forEach(r => { r.status = 'ordered'; r.orderId = order.id; r.updatedAt = now; r.log.push({t: now, who: me().name, a: `Ordered on #${order.ref} via ${p.via.join(' + ')}`}); store.put('requests', r.id, r); });
+  closeSheet(); S.tab = 'ordered'; render();
+  toast(`Order #${order.ref} marked as sent`, 'Undo', () => { prev.forEach(r => store.put('requests', r.id, r)); store.del('orders', order.id); S.tab = 'approved'; render(); toast('Undone'); });
+  runPlan(p);
+}
+function notifyNewEmail(r) {
+  if (!emailOn() || !settings().notifyEmailOnNew || r.status !== 'new') return;
+  const text = [`New material request #${r.ref}`, `From: ${r.by}`, `Job: ${r.jobName}`, `Needed: ${needLabel(r.need)}${r.urgent ? ' (URGENT)' : ''}`, '', ...r.items.map(i => `- ${qtyStr(i, true)}  ${i.name}${i.note ? ' (' + i.note + ')' : ''}`), r.notes ? '\nNotes: ' + r.notes : '', '\nOpen Material Runner to approve: ' + location.href.split('#')[0]].join('\n');
+  team().filter(t => isAppr(t) && t.email && t.id !== r.byId).forEach(t => sendEmailJS(t.email, t.name, `${r.urgent ? 'URGENT ' : ''}Material request #${r.ref} from ${r.by} - ${r.jobName}`, text, `<pre style="font:14px Arial">${esc(text)}</pre>`).catch(() => {}));
+}
+
+/* ---------------- orders ---------------- */
+function vOrders() {
+  const os = Object.values(D().orders).sort((a, b) => b.sentAt - a.sentAt);
+  return `<h1 class="disp h1">Orders</h1><p class="mute small" style="margin-top:0">Everything that went to the supply house, newest first.</p>` +
+    (os.length ? os.map(o => `<button class="card" data-a="order" data-id="${o.id}"><div class="row"><span class="ref">#${esc(o.ref)}</span><b class="ell" style="flex:1">${esc(o.jobName)}</b><span class="small mute">${ago(o.sentAt)}</span></div><div class="small mute" style="margin-top:6px">${o.items.length} lines · by ${esc(o.sentBy)} · ${esc((o.via || []).join(' + '))}${o.to && o.to.length ? ' to ' + esc(o.to.join(', ')) : ''}</div></button>`).join('')
+      : `<div class="empty"><div class="big">${ic('truck', 40)}</div>No orders sent yet.</div>`);
+}
+function sheetOrder(id) {
+  const o = D().orders[id];
+  if (!o) return `<div class="empty">Order not found.</div><button class="btn block" data-a="close">Close</button>`;
+  const job = D().jobs[o.jobId] || {name: o.jobName};
+  return `<div class="row"><div style="flex:1;min-width:0"><div class="ref">ORDER #${esc(o.ref)}</div><h2 class="disp h2" style="font-size:26px">${esc(o.jobName)}</h2></div><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  <div class="small mute" style="margin-top:6px">Sent ${fmtDate(o.sentAt)} by ${esc(o.sentBy)} via ${esc((o.via || []).join(' + '))}${o.to && o.to.length ? ' to ' + esc(o.to.join(', ')) : ''}</div>
+  ${(o.resent || []).map(x => `<div class="small mute">Resent ${fmtDate(x.t)} by ${esc(x.by)} via ${esc(x.via.join(' + '))}</div>`).join('')}
+  <div class="lbl">Items (${o.items.length})</div>
+  <div class="ilist2">${o.items.map(i => `<div class="li"><b class="q">${esc(qtyStr(i, true))}</b><span>${esc(i.name)}${i.note ? `<span class="small mute"> · ${esc(i.note)}</span>` : ''}</span></div>`).join('')}</div>
+  ${o.note ? `<div class="lbl">Note</div><div class="note">${esc(o.note)}</div>` : ''}
+  <div class="lbl">Requests on this order</div>
+  ${(o.requestIds || []).map(rid => D().requests[rid]).filter(Boolean).map(r => `<button class="linkrow" style="color:var(--text);border-color:var(--line);background:var(--panel2)" data-a="open" data-id="${r.id}">#${esc(r.ref)} · ${esc(r.by)} <span style="flex:1"></span>${stPill(r.status)}</button>`).join('') || '<div class="small mute">None</div>'}
+  ${isAppr(me()) ? `<div class="lbl">Resend</div>${recipUI()}${sendBtns()}` : `<div class="acts"><button class="btn" data-a="dosend" data-m="copy">${ic('copy', 18)}Copy</button><button class="btn" data-a="dosend" data-m="print">${ic('print', 18)}Print</button></div>`}
+  <details class="preview"><summary>Preview the message</summary><pre>${esc(orderText(o, job))}</pre></details>`;
+}
+function openOrder(id) { S.send = {orderId: id, to: defaultTo(), note: ''}; showSheet(sheetOrder(id), 'order', id); }
+
+/* ---------------- jobs ---------------- */
+function vJobs() {
+  const reqs = Object.values(D().requests);
+  const last = j => Math.max(j.createdAt || 0, ...reqs.filter(r => r.jobId === j.id).map(r => r.updatedAt));
+  const jobs = Object.values(D().jobs).filter(j => S.showArch || j.active !== false).sort((a, b) => last(b) - last(a));
+  const archived = Object.values(D().jobs).filter(j => j.active === false).length;
+  return `<div class="row"><h1 class="disp h1" style="flex:1">Jobs</h1><button class="btn sm pri" data-a="jobnew">${ic('plus', 16)}New job</button></div>` +
+    (jobs.length ? jobs.map(j => {
+      const rs = reqs.filter(r => r.jobId === j.id), c = k => rs.filter(r => r.status === k).length;
+      const chips = ['new', 'approved', 'ordered'].filter(k => c(k)).map(k => `<span class="pill ${ST[k].c}">${c(k)} ${ST[k].l.toLowerCase()}</span>`).join('');
+      return `<button class="card jobcard" data-a="job" data-id="${j.id}"><div class="row"><b style="flex:1;font-size:16px" class="ell">${esc(j.name)}</b>${j.active === false ? '<span class="pill" style="color:var(--mute)">Archived</span>' : ''}</div>${j.address ? `<div class="small mute ell" style="margin-top:2px">${ic('pin', 13)} ${esc(j.address)}</div>` : ''}<div class="cnts">${chips || `<span class="small mute">${rs.length} request${rs.length === 1 ? '' : 's'} total · nothing open</span>`}</div></button>`;
+    }).join('') : `<div class="empty"><div class="big">${ic('hat', 40)}</div>No jobs yet. Add your first one.</div>`) +
+    (archived ? `<button class="btn ghost block sm" data-a="togglearch">${S.showArch ? 'Hide' : 'Show'} ${archived} archived job${archived > 1 ? 's' : ''}</button>` : '');
+}
+function sheetJob(id) {
+  const j = D().jobs[id];
+  if (!j) return `<div class="empty">Job not found.</div><button class="btn block" data-a="close">Close</button>`;
+  const rs = Object.values(D().requests).filter(r => r.jobId === id).sort((a, b) => b.createdAt - a.createdAt);
+  const open = rs.filter(r => r.status !== 'received');
+  const map = new Map();
+  rs.filter(r => r.status === 'ordered' || r.status === 'received').forEach(r => r.items.forEach(i => {
+    const k = norm(i.name) + '|' + i.unit, e = map.get(k); if (e) e.qty += +i.qty; else map.set(k, {name: i.name, unit: i.unit, qty: +i.qty});
+  }));
+  const mat = [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+  return `<div class="row"><h2 class="disp h2" style="flex:1;font-size:26px">${esc(j.name)}</h2><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  ${j.address ? `<a class="small link" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(j.address)}">${ic('pin', 14)} ${esc(j.address)}</a>` : ''}
+  ${j.notes ? `<div class="note small" style="margin-top:10px">${esc(j.notes)}</div>` : ''}
+  <div class="acts"><button class="btn pri" data-a="reqforjob" data-id="${id}">${ic('plus', 18)}New request</button><button class="btn" data-a="jobedit" data-id="${id}">${ic('edit', 18)}Edit</button><button class="btn" data-a="jobarch" data-id="${id}">${j.active === false ? 'Reopen job' : 'Archive job'}</button></div>
+  <div class="lbl">Open requests (${open.length})</div>${open.length ? open.map(rCard).join('') : '<div class="small mute">Nothing open.</div>'}
+  <div class="lbl">Material sent to this job (${mat.length} lines)</div>
+  ${mat.length ? `<div class="ilist2"><table class="mat">${mat.map(i => `<tr><td class="q">${esc(qtyStr(i, true))}</td><td>${esc(i.name)}</td></tr>`).join('')}</table></div>` : '<div class="small mute">Nothing ordered yet.</div>'}`;
+}
+function openJobEdit(id, fromDraft) {
+  const j = id ? D().jobs[id] : {name: '', address: '', notes: ''};
+  S.jobFromDraft = !!fromDraft;
+  showSheet(`<div class="row"><h2 class="disp h2" style="flex:1">${id ? 'Edit job' : 'New job'}</h2><button class="iconbtn" data-a="close" aria-label="Close">${ic('x')}</button></div>
+  <div class="lbl">Job name</div><input id="je-name" value="${esc(j.name)}" placeholder="e.g. Miller Residence">
+  <div class="lbl">Address</div><input id="je-addr" value="${esc(j.address || '')}" placeholder="Street, town">
+  <div class="lbl">Notes</div><textarea id="je-notes" rows="3" placeholder="Gate code, GC name, where to drop material">${esc(j.notes || '')}</textarea>
+  <button class="btn pri block big" style="margin-top:18px" data-a="jobsave" data-id="${id || ''}">Save job</button>`, 'jobedit', id);
+  setTimeout(() => { const n = $('#je-name'); if (n && !id) n.focus(); }, 250);
+}
+
+/* ---------------- more / settings ---------------- */
+function vMore() {
+  const u = me(), appr = isAppr(u), st = settings();
+  if (appr && !S.teamDraft) S.teamDraft = clone(st.team);
+  const roleSel = (m) => `<select data-f="tm" data-id="${m.id}" data-k="role"><option value="field" ${m.role === 'field' ? 'selected' : ''}>Field</option><option value="shop" ${m.role === 'shop' ? 'selected' : ''}>Shop</option><option value="owner" ${m.role === 'owner' ? 'selected' : ''}>Owner / office</option></select>`;
+  const notif = 'Notification' in window ? Notification.permission : 'unsupported';
+  return `<h1 class="disp h1">More</h1>
+  <div class="panel"><div class="row"><span class="av" style="width:46px;height:46px;font-size:16px">${esc(initials(u.name))}</span><div style="flex:1"><h3>${esc(u.name)}</h3><div class="small mute">${{owner: 'Owner / office', shop: 'Shop', field: 'Field crew'}[u.role]}</div></div><button class="btn sm" data-a="switch">Switch user</button></div>
+  <div class="grid2" style="margin-top:12px"><input id="me-phone" type="tel" value="${esc(u.phone || '')}" placeholder="Your cell"><input id="me-email" type="email" value="${esc(u.email || '')}" placeholder="Your email"></div>
+  <button class="btn sm block" style="margin-top:8px" data-a="saveprofile">Save my info</button></div>
+  <div class="panel"><h3>Alerts</h3><p class="small mute" style="margin:0 0 10px">${appr ? 'Get a pop-up when someone sends a new request while the app is open.' : 'Get a pop-up when your order status changes while the app is open.'}</p>
+  ${notif === 'granted' ? `<div class="small" style="color:var(--green)">${ic('check', 14)} Phone alerts are on</div>` : notif === 'unsupported' ? `<div class="small mute">Add this app to your home screen first to turn on alerts.</div>` : `<button class="btn sm" data-a="notif">${ic('bell', 16)}Turn on alerts</button>`}
+  ${emailOn() && appr ? `<label class="check" style="margin-top:10px"><input type="checkbox" id="s-notify" data-f="snotify" ${st.notifyEmailOnNew ? 'checked' : ''}><span>Email the office every time a new request comes in</span></label>` : ''}</div>
+  <div class="panel"><h3>Put it on your home screen</h3><p class="small mute" style="margin:0">iPhone: open in Safari, tap Share, then Add to Home Screen. Android: tap the ⋮ menu, then Install app. It opens full screen like a real app.</p></div>
+  ${appr ? `
+  <div class="panel" id="contacts"><h3>Company and supply house</h3>
+  <div class="lbl">Company name</div><input id="s-company" value="${esc(st.company)}">
+  <div class="lbl">Supply house</div><input id="s-sname" value="${esc(st.supply.name || '')}" placeholder="Name">
+  <div class="grid2" style="margin-top:8px"><input id="s-scontact" value="${esc(st.supply.contact || '')}" placeholder="Contact person"><input id="s-sphone" type="tel" value="${esc(st.supply.phone || '')}" placeholder="Cell for texts"></div>
+  <input id="s-semail" type="email" style="margin-top:8px" value="${esc(st.supply.email || '')}" placeholder="Email">
+  <div class="lbl">Office PIN</div><input id="s-pin" inputmode="numeric" maxlength="8" value="${esc(st.pin || '')}" placeholder="Leave blank for no PIN">
+  <button class="btn pri block" style="margin-top:14px" data-a="savesettings">Save</button></div>
+  <div class="panel"><h3>Team</h3><p class="small mute" style="margin:0">Owners and shop can approve and send orders. Their cell and email show up as recipients when sending.</p>
+  ${S.teamDraft.map(m => `<div class="tm"><div class="row"><input data-f="tm" data-id="${m.id}" data-k="name" value="${esc(m.name)}" placeholder="Name">${m.id !== u.id ? `<button class="iconbtn" data-a="tmdel" data-id="${m.id}" aria-label="Remove">${ic('trash', 16)}</button>` : ''}</div>
+  <div class="grid2">${roleSel(m)}<input data-f="tm" data-id="${m.id}" data-k="phone" type="tel" value="${esc(m.phone || '')}" placeholder="Cell"></div>
+  <input data-f="tm" data-id="${m.id}" data-k="email" type="email" style="margin-top:8px" value="${esc(m.email || '')}" placeholder="Email"></div>`).join('')}
+  <div class="grid2" style="margin-top:10px"><button class="btn" data-a="tmadd">${ic('plus', 16)}Add person</button><button class="btn pri" data-a="saveteam">Save team</button></div></div>` : ''}
+  <div class="panel"><h3>Data</h3><div class="grid2" style="margin-top:8px"><button class="btn sm" data-a="csv">${ic('download', 16)}Export CSV</button>${store.mode === 'demo' && appr ? `<button class="btn sm danger" data-a="resetdemo">Reset demo</button>` : ''}</div>
+  <p class="small mute" style="margin:12px 0 0">Mode: ${store.mode === 'demo' ? 'Demo (this device only)' : 'Live, shared with your crew'} · Auto email: ${emailOn() ? 'on' : 'off'}</p></div>`;
+}
+function exportCSV() {
+  const rows = [['Date', 'Ref', 'Job', 'Requested by', 'Status', 'Qty', 'Unit', 'Item', 'Note']];
+  Object.values(D().requests).sort((a, b) => a.createdAt - b.createdAt).forEach(r => r.items.forEach(i => rows.push([new Date(r.createdAt).toLocaleString(), r.ref, r.jobName, r.by, (ST[r.status] || {}).l || r.status, i.qty, i.unit, i.name, i.note || ''])));
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = `material-requests-${today()}.csv`; document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------------- new request alerts ---------------- */
+function detectNew() {
+  const reqs = D().requests, ids = Object.keys(reqs);
+  if (!S.seen) { S.seen = new Set(ids); S.seenSt = Object.fromEntries(ids.map(i => [i, reqs[i].status])); return; }
+  const u = me(); if (!u) return;
+  ids.forEach(id => {
+    const r = reqs[id];
+    if (!S.seen.has(id)) {
+      S.seen.add(id);
+      if (isAppr(u) && r.byId !== u.id && r.status === 'new') ping(`New request from ${r.by}`, `${r.jobName} · ${r.items.length} items${r.urgent ? ' · URGENT' : ''}`, id);
+    } else if (S.seenSt[id] !== r.status && r.byId === u.id && r.status === 'ordered') ping(`Your order is in`, `#${r.ref} for ${r.jobName} was sent to the supply house`, id);
+    S.seenSt[id] = r.status;
+  });
+}
+function ping(title, body, id) {
+  toast(`${title}: ${body}`, 'View', () => openReq(id));
+  try { navigator.vibrate && navigator.vibrate([60, 40, 60]); } catch (e) {}
+  try { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) new Notification(title, {body, icon: 'apple-touch-icon.png'}); } catch (e) {}
+}
+
+/* ---------------- actions ---------------- */
+const A = {
+  go(el) { S.view = el.dataset.v; if (S.view !== 'more') S.teamDraft = null; if (S.view === 'new' && !S.draft) S.draft = ls.get('mr-draft', null) || newDraft(); window.scrollTo(0, 0); render(); },
+  tab(el) { S.tab = el.dataset.t; render(); },
+  open(el) { openReq(el.dataset.id); },
+  close() { closeSheet(); if (S.view === 'new') render(); },
+  closelater() { setTimeout(closeSheet, 300); },
+  bgclose() { closeSheet(); if (S.view === 'new') render(); },
+  approve(el) { setStatus(el.dataset.id, 'approved', 'Approved'); toast('Approved'); refreshSheet(true); render(); },
+  approveall(el) { const rs = Object.values(D().requests).filter(r => r.jobId === el.dataset.job && r.status === 'new'); rs.forEach(r => setStatus(r.id, 'approved', 'Approved')); toast(`Approved ${rs.length} requests`); render(); },
+  hold(el) { setStatus(el.dataset.id, 'hold', 'Put on hold'); toast('On hold'); refreshSheet(true); render(); },
+  unapprove(el) { setStatus(el.dataset.id, 'new', 'Moved back to approval'); refreshSheet(true); render(); },
+  edit(el) {
+    const r = D().requests[el.dataset.id];
+    S.draft = {editingId: r.id, jobId: r.jobId, items: clone(r.items), need: clone(r.need), delivery: r.delivery, urgent: !!r.urgent, notes: r.notes || '', photos: [...(r.photos || [])], text: ''};
+    closeSheet(); S.view = 'new'; window.scrollTo(0, 0); render();
+  },
+  delreq(el) { const id = el.dataset.id, r = D().requests[id]; askConfirm(`Delete #${r.ref}?`, 'This removes the request for everyone. It cannot be undone.', 'Delete', () => { store.del('requests', id); toast('Deleted'); render(); }); },
+  confirmyes() { const f = S.confirmFn; S.confirmFn = null; closeSheet(); f && f(); },
+  gotall(el) { const r = D().requests[el.dataset.id]; receive(r.id, r.items.map(i => i.id)); },
+  recv(el) { const id = el.dataset.id, got = S.recv[id] || []; if (!got.length) return toast('Check off what you got first, or tap Got everything'); const r = D().requests[id], miss = r.items.length - got.length; if (miss) askConfirm(`${miss} item${miss > 1 ? 's' : ''} missing?`, 'The missing items will be re-requested right away as an urgent order.', 'Confirm', () => receive(id, got)); else receive(id, got); },
+  again(el) { const r = D().requests[el.dataset.id]; S.draft = newDraft(); S.draft.jobId = r.jobId; S.draft.items = r.items.map(i => ({...clone(i), id: uid()})); saveDraft(); closeSheet(); S.view = 'new'; window.scrollTo(0, 0); render(); toast('Copied into a new request. Change anything you need.'); },
+  send(el) { openSend(el.dataset.job); },
+  dosend(el) { doSend(el.dataset.m); },
+  contacts() { closeSheet(); S.view = 'more'; render(); setTimeout(() => { const c = $('#contacts'); c && c.scrollIntoView({behavior: 'smooth'}); }, 60); },
+  order(el) { openOrder(el.dataset.id); },
+  photo(el) { const r = D().requests[el.dataset.id]; S.photoBack = el.dataset.id; showSheet(`<div class="row" style="margin-bottom:10px"><button class="btn sm" data-a="photoback">Back</button></div><img src="${r.photos[+el.dataset.i]}" style="width:100%;border-radius:14px" alt="">`, 'photo'); },
+  photoback() { openReq(S.photoBack); },
+  job(el) { showSheet(sheetJob(el.dataset.id), 'job', el.dataset.id); },
+  jobnew() { openJobEdit(null, false); },
+  jobedit(el) { openJobEdit(el.dataset.id, false); },
+  jobsave(el) {
+    const name = $('#je-name').value.trim(); if (!name) { $('#je-name').classList.add('shake'); return toast('Give the job a name'); }
+    const id = el.dataset.id || uid(), ex = D().jobs[id] || {active: true, createdAt: Date.now()};
+    store.put('jobs', id, {...ex, id, name, address: $('#je-addr').value.trim(), notes: $('#je-notes').value.trim()});
+    if (S.jobFromDraft && S.draft) { S.draft.jobId = id; ls.set('mr-lastjob', id); saveDraft(); closeSheet(); render(); }
+    else { showSheet(sheetJob(id), 'job', id); render(); }
+    toast('Job saved');
+  },
+  jobarch(el) { const j = D().jobs[el.dataset.id]; j.active = j.active === false; store.put('jobs', j.id, j); toast(j.active ? 'Job reopened' : 'Job archived'); closeSheet(); render(); },
+  togglearch() { S.showArch = !S.showArch; render(); },
+  reqforjob(el) { if (!S.draft || S.draft.editingId) S.draft = ls.get('mr-draft', null) || newDraft(); S.draft.jobId = el.dataset.id; S.draft.editingId = null; saveDraft(); closeSheet(); S.view = 'new'; window.scrollTo(0, 0); render(); },
+  cat(el) { S.cat = +el.dataset.i; render(); },
+  pick(el) { const it = CAT[S.cat].items[+el.dataset.ii]; S.pick = {ci: S.cat, ii: +el.dataset.ii, size: '', qty: it.u === 'ft' ? 100 : 1, unit: it.u || 'ea'}; showSheet(sheetPick(), 'pick'); },
+  pksize(el) { S.pick.size = el.dataset.s; refreshSheet(true); },
+  pkq(el) { const st = S.pick.unit === 'ft' ? 25 : 1; S.pick.qty = Math.max(st === 25 ? 25 : 1, (+S.pick.qty || 0) + st * +el.dataset.d); refreshSheet(true); },
+  pkset(el) { S.pick.qty = +el.dataset.q; refreshSheet(true); },
+  pkadd() { const p = S.pick, it = CAT[p.ci].items[p.ii]; if (it.s && !p.size) return; const name = it.n.replace('{s}', p.size).replace(/\s+/g, ' ').trim(); addItem({qty: +p.qty || 1, unit: p.unit, name}); saveDraft(); closeSheet(); render(); toast(`Added ${qtyStr({qty: +p.qty || 1, unit: p.unit}, true)} ${name}`); },
+  recent(el) { const it = S.recent[+el.dataset.i]; addItem({qty: it.qty, unit: it.unit, name: it.name, note: it.note}); saveDraft(); render(); toast(`Added ${it.name}`); },
+  parse() { const ta = $('#qt'), items = parseList(ta.value); if (!items.length) return toast('Type or say your list first'); items.forEach(addItem); S.draft.text = ''; saveDraft(); render(); toast(`Added ${items.length} item${items.length > 1 ? 's' : ''}. Double-check sizes and counts below.`); },
+  mic() { toggleMic(); },
+  qty(el) { const i = S.draft.items.find(x => x.id === el.dataset.id); const st = i.unit === 'ft' ? 25 : 1; i.qty = Math.max(st === 25 ? 25 : 1, (+i.qty || 0) + st * +el.dataset.d); saveDraft(); render(); },
+  idel(el) { S.draft.items = S.draft.items.filter(x => x.id !== el.dataset.id); saveDraft(); render(); },
+  need(el) { S.draft.need = {date: el.dataset.date, slot: el.dataset.slot}; saveDraft(); render(); },
+  deliv(el) { S.draft.delivery = el.dataset.v; saveDraft(); render(); },
+  urgent() { S.draft.urgent = !S.draft.urgent; saveDraft(); render(); },
+  phdel(el) { S.draft.photos.splice(+el.dataset.i, 1); saveDraft(); render(); },
+  submit() { submitDraft(); },
+  canceledit() { S.draft = null; S.view = 'board'; render(); },
+  cleardraft() { askConfirm('Clear this list?', 'Everything on the list will be removed.', 'Clear', () => { S.draft = newDraft(); ls.del('mr-draft'); render(); }); },
+  login(el) {
+    const m = team().find(t => t.id === el.dataset.id);
+    if (isAppr(m) && settings().pin) {
+      showSheet(`<h2 class="disp h2">Hi ${esc(m.name)}</h2><p class="mute">Enter the office PIN.</p><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="font-size:24px;text-align:center;letter-spacing:8px"><button class="btn pri block big" style="margin-top:14px" data-a="pinok" data-id="${m.id}">Unlock</button>`, 'login');
+      setTimeout(() => { const p = $('#pin'); p && p.focus(); }, 250);
+    } else { ls.set('mr-me', m.id); S.tab = null; S.seen = null; detectNew(); render(); }
+  },
+  pinok(el) { const p = $('#pin'); if (p.value === String(settings().pin)) { ls.set('mr-me', el.dataset.id); closeSheet(); S.tab = null; render(); } else { p.value = ''; p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); toast('Wrong PIN'); } },
+  joinself() { showSheet(`<h2 class="disp h2">Add yourself</h2><div class="lbl">Your name</div><input id="j-name" placeholder="First name"><div class="lbl">Your cell</div><input id="j-phone" type="tel"><button class="btn pri block big" style="margin-top:16px" data-a="joinok">Join</button>`, 'join'); },
+  joinok() { const name = $('#j-name').value.trim(); if (!name) return toast('Enter your name'); const st = settings(), m = {id: uid(), name, role: 'field', phone: $('#j-phone').value.trim(), email: ''}; st.team.push(m); store.put('meta', 'settings', st); ls.set('mr-me', m.id); closeSheet(); render(); toast(`Welcome, ${name}`); },
+  setup() {
+    const v = id => $('#' + id).value.trim();
+    if (!v('su-company') || !v('su-name')) return toast('Company and your name are required');
+    const meM = {id: uid(), name: v('su-name'), role: v('su-role'), phone: v('su-phone'), email: ''};
+    ls.set('mr-me', meM.id);
+    store.put('meta', 'settings', {company: v('su-company'), pin: v('su-pin'), team: [meM], supply: {name: v('su-sname'), contact: v('su-scontact'), phone: v('su-sphone'), email: v('su-semail')}, notifyEmailOnNew: true, createdAt: Date.now()});
+    toast('All set. Add your jobs and crew next.');
+  },
+  switch() { ls.del('mr-me'); S.teamDraft = null; S.view = 'board'; S.tab = null; render(); },
+  saveprofile() { const st = settings(), m = st.team.find(t => t.id === me().id); m.phone = $('#me-phone').value.trim(); m.email = $('#me-email').value.trim(); store.put('meta', 'settings', st); S.teamDraft = null; toast('Saved'); render(); },
+  savesettings() {
+    const st = settings(), v = id => $('#' + id).value.trim();
+    st.company = v('s-company') || st.company; st.supply = {name: v('s-sname'), contact: v('s-scontact'), phone: v('s-sphone'), email: v('s-semail')}; st.pin = v('s-pin');
+    store.put('meta', 'settings', st); toast('Saved'); render();
+  },
+  tmadd() { S.teamDraft.push({id: uid(), name: '', role: 'field', phone: '', email: ''}); render(); },
+  tmdel(el) { S.teamDraft = S.teamDraft.filter(m => m.id !== el.dataset.id); render(); },
+  saveteam() {
+    const t = S.teamDraft.filter(m => m.name.trim()).map(m => ({...m, name: m.name.trim()}));
+    if (!t.some(isAppr)) return toast('Keep at least one owner or shop person');
+    if (!t.find(m => m.id === me().id)) return toast('You cannot remove yourself');
+    const st = settings(); st.team = t; store.put('meta', 'settings', st); S.teamDraft = null; toast('Team saved'); render();
+  },
+  notif() { Notification.requestPermission().then(() => render()); },
+  csv() { exportCSV(); },
+  resetdemo() { askConfirm('Reset the demo?', 'All demo data on this device goes back to the sample jobs and requests.', 'Reset', () => { store.reset(); ls.del('mr-draft'); S.draft = null; S.seen = null; toast('Demo reset'); }); }
+};
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  const a = el.dataset.a;
+  if (a === 'bgclose' && e.target !== el) return;
+  if (el.tagName === 'BUTTON') e.preventDefault();
+  if (A[a]) A[a](el, e);
+});
+document.addEventListener('input', e => {
+  const t = e.target, f = t.dataset && t.dataset.f; if (!f) return;
+  const d = S.draft, v = t.value, item = () => d && d.items.find(i => i.id === t.dataset.id);
+  if (f === 'text') d.text = v;
+  else if (f === 'notes') d.notes = v;
+  else if (f === 'iname') { const i = item(); if (i) i.name = v; }
+  else if (f === 'inote') { const i = item(); if (i) i.note = v; }
+  else if (f === 'iqty') { const i = item(); if (i) i.qty = parseFloat(v) || 0; }
+  else if (f === 'sendnote') { S.send.note = v; return; }
+  else if (f === 'pkqty') { S.pick.qty = parseFloat(v) || 0; return; }
+  else if (f === 'tm') { const m = S.teamDraft.find(x => x.id === t.dataset.id); if (m) m[t.dataset.k] = v; return; }
+  else return;
+  saveDraft();
+});
+document.addEventListener('change', async e => {
+  const t = e.target, f = t.dataset && t.dataset.f; if (!f) return;
+  const d = S.draft;
+  if (f === 'jobId') { if (t.value === '__new') { openJobEdit(null, true); t.value = d.jobId || ''; } else { d.jobId = t.value; ls.set('mr-lastjob', t.value); saveDraft(); } }
+  else if (f === 'iunit') { const i = d.items.find(x => x.id === t.dataset.id); if (i) i.unit = t.value; saveDraft(); }
+  else if (f === 'date') { if (t.value) { d.need = {date: t.value, slot: 'Any'}; saveDraft(); render(); } }
+  else if (f === 'photo') {
+    const file = t.files && t.files[0]; if (!file) return;
+    try { d.photos.push(await compress(file)); saveDraft(); render(); } catch (err) { toast('Could not read that photo'); }
+  }
+  else if (f === 'sendreq') { t.checked ? S.send.sel.add(t.value) : S.send.sel.delete(t.value); refreshSheet(true); }
+  else if (f === 'sendto') { t.checked ? S.send.to.add(t.value) : S.send.to.delete(t.value); }
+  else if (f === 'recv') { const l = S.recv[t.dataset.r] || (S.recv[t.dataset.r] = []); if (t.checked) { if (!l.includes(t.value)) l.push(t.value); } else l.splice(l.indexOf(t.value), 1); refreshSheet(true); }
+  else if (f === 'pkunit') { S.pick.unit = t.value; refreshSheet(true); }
+  else if (f === 'tm') { const m = S.teamDraft.find(x => x.id === t.dataset.id); if (m) m[t.dataset.k] = t.value; }
+  else if (f === 'snotify') { const st = settings(); st.notifyEmailOnNew = t.checked; store.put('meta', 'settings', st); }
+});
+window.addEventListener('online', () => { S.online = true; if (S.view !== 'new') render(); });
+window.addEventListener('offline', () => { S.online = false; if (S.view !== 'new') render(); });
+setInterval(() => { if (S.view !== 'new' && !S.sheet && me()) render(); }, 60000);
+
+function onData() {
+  detectNew();
+  if (S.view === 'new' && $('#editor')) { refreshSheet(); return; }
+  if (S.view === 'more' && document.activeElement && /INPUT|SELECT/.test(document.activeElement.tagName) && $('main').contains(document.activeElement)) return;
+  render();
+}
+async function boot() {
+  try {
+    store = CONFIG.firebase ? new FireStore(CONFIG.firebase) : new LocalStore();
+    store.on(onData);
+    await store.init();
+  } catch (e) {
+    console.error(e);
+    $('#app').innerHTML = `<div class="login"><div class="logo big">${ic('bolt', 36)}</div><h2 class="disp h2" style="margin-top:16px">Could not connect</h2><p class="mute">${esc(e.message || e)}</p><p class="small mute">Check the Firebase settings at the top of index.html, and that Anonymous sign-in and Firestore are turned on.</p><button class="btn pri" onclick="location.reload()">Try again</button></div>`;
+  }
+}
+boot();
+</script>
+</body>
+</html>
