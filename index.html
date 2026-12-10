@@ -1862,7 +1862,7 @@ function vMore() {
   <label class="btn sm ghost block" style="margin-top:8px">${ic('upload', 16)}Restore from a downloaded file<input type="file" accept="application/json" data-f="restorefile" hidden></label>` : ''}</div></details>
   ${isOffice(u) ? `<div class="grid2" style="margin-top:12px"><button class="btn sm" data-a="csv">${ic('download', 16)}Requests CSV</button><button class="btn sm" data-a="ordcsv">${ic('download', 16)}Orders CSV</button></div>` : ''}
   ${store.mode === 'demo' && isOwner(u) ? `<button class="btn sm danger block" style="margin-top:8px" data-a="resetdemo">Reset demo data</button>` : ''}
-  <p class="tiny mute" style="text-align:center;margin-top:18px">LoadOut v2 · ${store.mode === 'demo' ? 'Demo on this device' : 'Live, shared with your crew'} · Auto email ${emailOn() ? 'on' : 'off'}</p>`;
+  <p class="tiny mute" style="text-align:center;margin-top:18px">LoadOut ${APP_VERSION} · ${store.mode === 'demo' ? 'Demo on this device' : 'Live, shared with your crew'} · Auto email ${emailOn() ? 'on' : 'off'}</p>`;
 }
 function csvOf(rows) { return rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\n'); }
 function exportCSV() {
@@ -2343,12 +2343,23 @@ function migrate() {
   }
   ensureShop();
 }
+/* ---------------- auto update: always run the newest version ---------------- */
+const APP_VERSION = '2026.12.09.6';
+async function checkUpdate() {
+  try {
+    const t = await (await fetch(location.pathname + '?check=' + Date.now(), {cache: 'no-store'})).text();
+    const m = t.match(/APP_VERSION = '([^']+)'/);
+    if (m && m[1] !== APP_VERSION && !(store && store.pending)) { const busy = S.view === 'new' || S.view === 'count' || S.view === 'left' || S.view === 'run' || S.sheet; if (busy) toast('A new version of LoadOut is ready', 'Update', () => location.replace(location.pathname + '?u=' + Date.now())); else location.replace(location.pathname + '?u=' + Date.now()); }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
 async function boot() {
   try {
     store = CONFIG.firebase ? new FireStore(CONFIG.firebase) : new LocalStore();
     store.on(onData);
     await store.init();
     migrate();
+    setTimeout(checkUpdate, 1500);
     try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
     autoBackup();
   } catch (e) {
